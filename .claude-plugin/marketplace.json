@@ -1,0 +1,15 @@
+{
+  "name": "aquinas",
+  "description": "Students of Local open-source academic research and learning skills",
+  "owner": {
+    "name": "Students of Local",
+    "url": "https://github.com/Students-of-Local"
+  },
+  "plugins": [
+    {
+      "name": "aquinas",
+      "source": "./",
+      "description": "Open-source academic research, scholarly writing, citation hygiene, academic presentations, open textbook and anatomy source discovery, and Socratic tutoring and study skill suite."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "aquinas",
+  "interface": {
+    "displayName": "Students of Local"
+  },
+  "plugins": [
+    {
+      "name": "aquinas",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Research"
+    }
+  ]
+}

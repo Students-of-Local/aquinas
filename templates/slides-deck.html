@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CONTENT: deck title (also the print footer title) -->
+<title>Topic slides</title>
+<!--
+  Aquinas slide deck template (see skills/presentations/SKILL.md).
+  1. Replace everything between SLIDES:START and SLIDES:END. Keep the classes.
+  2. One idea per slide. At least 30 percent of slides carry a .recall block.
+  3. Screen: arrows or swipe move, R or the Reveal button shows the hidden answer, P toggles nothing else.
+  4. Print: python3 scripts/make_slides_pdf.py deck.html deck.pdf  (one slide per Letter landscape page).
+     Print hides every .answer and shows the .key slides (the answer key) after a page break.
+  Rules kept here: no answers in alt, title, aria-label or id before reveal; answers live only inside
+  .answer elements (hidden attribute) and in the .key slides; meaning never in color alone;
+  no gradients, no auto-play, no looping motion.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f3e9; --paper-raised: #fffcf5; --paper-sunken: #efe8d8;
+    --ink: #16313b; --muted: #4c6269; --rule: #e3dccb; --rule-strong: #c9c1ad;
+    --accent: #a54320; --teal: #165d78;
+    --serif: Newsreader, Georgia, 'Times New Roman', 'DejaVu Serif', serif;
+    --sans: Inter, 'IBM Plex Sans', 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    --bar: 88px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #0f1e24; --paper-raised: #15282f; --paper-sunken: #0b171c; --ink: #ece6d8; --muted: #a3b3b2;
+            --rule: #23383f; --rule-strong: #34505a; --accent: #e8835a; --teal: #7cc0d6; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); display: flex; flex-direction: column; }
+  .stage-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px; }
+  /* The stage is 16:9 on wide screens and fills the viewport on a phone. All type scales from the stage. */
+  .stage { container-type: size; position: relative; width: min(100%, calc((100dvh - var(--bar)) * 16 / 9)); aspect-ratio: 16 / 9;
+           background: var(--paper-raised); border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; }
+  @media (max-aspect-ratio: 1/1) { .stage { width: 100%; aspect-ratio: auto; height: calc(100dvh - var(--bar)); } }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; gap: 3cqmin;
+           padding: 7cqmin 8cqmin; overflow: hidden; }
+  .slide.active { display: flex; }
+  .kicker { font: 700 2.2cqmin/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.02em; margin: 0; line-height: 1.08; }
+  h1 { font-size: clamp(22px, 9cqmin, 120px); }
+  h2 { font-size: clamp(20px, 7cqmin, 96px); }
+  p, li { font-size: clamp(14px, 3.6cqmin, 52px); line-height: 1.35; margin: 0; }
+  ul { margin: 0; padding-left: 1.1em; display: grid; gap: 1.6cqmin; }
+  .rust { color: var(--accent); }
+  .lede { color: var(--muted); }
+  .mono { font-family: var(--mono); }
+  table { border-collapse: collapse; width: 100%; font-size: clamp(13px, 3cqmin, 44px); }
+  th, td { border: 1px solid var(--rule-strong); padding: 1.2cqmin 1.8cqmin; text-align: left; vertical-align: top; }
+  th { font-weight: 700; background: var(--paper-sunken); }
+  .figure svg { width: 100%; height: auto; max-height: 36cqh; display: block; }
+  .recall { border: 2px solid var(--accent); border-radius: 6px; padding: 2.4cqmin 3cqmin; display: grid; gap: 1.6cqmin; background: var(--paper); }
+  .recall .tag { font: 700 2cqmin/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .answer { border-left: 4px solid var(--teal); padding-left: 2cqmin; color: var(--ink); }
+  .answer[hidden] { display: none; }
+  .reveal-note { font-size: 2.2cqmin; color: var(--muted); }
+  .key { display: none; }
+  /* Chrome */
+  .bar { height: var(--bar); display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 12px; flex-wrap: wrap; }
+  .dots { display: flex; gap: 8px; align-items: center; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; padding: 0; cursor: pointer; }
+  .dot.recall-dot { border-radius: 2px; border-color: var(--accent); }
+  .dot.on { background: var(--ink); }
+  .dot.recall-dot.on { background: var(--accent); }
+  button.ctl { font: 600 14px var(--sans); color: var(--ink); background: var(--paper-raised); border: 1px solid var(--rule-strong);
+               border-radius: 6px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
+  button.ctl.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.ctl:focus-visible, .dot:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  @media (max-width: 640px) { :root { --bar: 132px; } .bar { gap: 8px 10px; align-content: center; } .dots { order: -1; width: 100%; justify-content: center; } .count { display: none; } }
+  .count { font: 600 13px var(--sans); color: var(--muted); min-width: 56px; text-align: center; }
+  @media (prefers-reduced-motion: no-preference) { .slide.active { animation: enter .18s ease-out; } }
+  @keyframes enter { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Print: one slide per Letter landscape page, answers off, key on. */
+  @page { size: 11in 8.5in; margin: 0.4in; }
+  @media print {
+    html, body { height: auto; background: #fff; display: block; }
+    body { color: #16313b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .bar, .reveal-note { display: none !important; }
+    .stage-wrap { display: block; padding: 0; }
+    .stage { width: 100%; aspect-ratio: auto; height: auto; border: 0; border-radius: 0; background: #fff; overflow: visible; container-type: normal; }
+    .slide, .slide.active { position: relative; display: flex; inset: auto; height: 7.6in; break-after: page; break-inside: avoid; padding: 0.3in 0.4in;
+                            border: 1px solid #8f9c9f; animation: none; gap: 0.18in; }
+    .slide:last-child { break-after: auto; }
+    .kicker { font-size: 9pt; } h1 { font-size: 40pt; } h2 { font-size: 30pt; } p, li { font-size: 16pt; } table { font-size: 14pt; }
+    .recall { border: 2px solid #16313b; background: #fff; } .recall .tag { color: #16313b; }
+    .answer { display: none !important; }
+    .key { display: flex !important; }
+    .key.first { break-before: page; }
+    th { background: #fff; border-width: 2px; }
+    .rust { color: #16313b; font-weight: 700; }
+  }
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <main class="stage" id="stage" aria-live="polite">
+<!-- SLIDES:START -->
+    <section class="slide" aria-label="Slide 1">
+      <p class="kicker">Topic</p>
+      <h1>One idea as a full sentence</h1>
+      <p class="lede">Course, source, date.</p>
+    </section>
+    <section class="slide" aria-label="Slide 2">
+      <p class="kicker">Idea</p>
+      <h2>The claim, in one line</h2>
+      <ul><li>One supporting fact.</li><li>One more, at most three.</li></ul>
+    </section>
+    <section class="slide" aria-label="Slide 3">
+      <p class="kicker">Check</p>
+      <div class="recall">
+        <span class="tag">Predict before you look</span>
+        <p>The question, answerable from the last slide.</p>
+        <p class="reveal-note">Commit to an answer first. Press R to reveal.</p>
+        <div class="answer" hidden><p>The answer and the reason it is right.</p></div>
+      </div>
+    </section>
+    <section class="slide key first" aria-label="Answer key">
+      <p class="kicker">Answer key</p>
+      <h2>Slide 3</h2>
+      <p>The answer and the reason it is right.</p>
+    </section>
+<!-- SLIDES:END -->
+  </main>
+</div>
+<nav class="bar" aria-label="Slide controls">
+  <button class="ctl" id="prev" type="button">Back</button>
+  <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
+  <span class="count" id="count"></span>
+  <button class="ctl primary" id="reveal" type="button">Reveal (R)</button>
+  <button class="ctl" id="next" type="button">Next</button>
+</nav>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide:not(.key)'));
+  var dots = document.getElementById('dots'), count = document.getElementById('count');
+  var revealBtn = document.getElementById('reveal'), i = 0;
+  slides.forEach(function (s, n) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'dot' + (s.querySelector('.recall') ? ' recall-dot' : '');
+    b.setAttribute('aria-label', 'Go to slide ' + (n + 1));
+    b.addEventListener('click', function () { go(n); });
+    dots.appendChild(b);
+  });
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    revealBtn.style.visibility = slides[i].querySelector('.answer') ? 'visible' : 'hidden';
+  }
+  function reveal() { var a = slides[i].querySelector('.answer'); if (a) { a.hidden = !a.hidden; } }
+  document.getElementById('prev').onclick = function () { go(i - 1); };
+  document.getElementById('next').onclick = function () { go(i + 1); };
+  revealBtn.onclick = reveal;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(i - 1); }
+    else if (e.key === 'r' || e.key === 'R') { reveal(); }
+    else if (e.key === 'Home') { go(0); } else if (e.key === 'End') { go(slides.length - 1); }
+  });
+  var x0 = null, stage = document.getElementById('stage');
+  stage.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (x0 === null) { return; } var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); }
+  });
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('.recall')) { return; }
+    var r = stage.getBoundingClientRect(); go(i + (e.clientX - r.left > r.width / 2 ? 1 : -1));
+  });
+  go(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "aquinas",
+  "version": "1.0.0",
+  "description": "Open-source academic research, scholarly writing, citation hygiene, academic presentations, open textbook and anatomy source discovery, and Socratic tutoring and study skill suite.",
+  "author": {
+    "name": "Students of Local",
+    "url": "https://github.com/Students-of-Local"
+  },
+  "homepage": "https://github.com/Students-of-Local/aquinas",
+  "repository": "https://github.com/Students-of-Local/aquinas",
+  "license": "MIT",
+  "skills": "./skills",
+  "interface": {
+    "displayName": "Aquinas",
+    "shortDescription": "Academic research, writing, citations, slides, and Socratic study",
+    "longDescription": "Open-source academic research, scholarly writing, citation hygiene, academic presentations, open textbook and anatomy source discovery, and Socratic tutoring and study skill suite. Combines deep primary-source research, IMRaD reporting, 12+ citation styles with deterministic BibTeX checking, conference and teaching slide decks, academic writing diagnostics, open textbooks and anatomy atlases, and the complete Socratic learning suite.",
+    "developerName": "Students of Local",
+    "category": "Education & Research",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Run deep scholarly research on this question and verify primary sources",
+      "Audit my bibliography and manuscript citations in APA 7th",
+      "Tutor me for my exam using my study guide, one step at a time"
+    ],
+    "websiteURL": "https://github.com/Students-of-Local/aquinas",
+    "brandColor": "#16313B",
+    "brandColorDark": "#E8835A",
+    "supportURL": "https://github.com/Students-of-Local/aquinas/issues"
+  }
+}

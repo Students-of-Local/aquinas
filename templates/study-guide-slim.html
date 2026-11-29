@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CONTENT: guide title (also the footer title below) -->
+<title>Topic study guide</title>
+<!--
+  Aquinas slim study guide (see skills/print/SKILL.md).
+  At most 4 question pages and 2 key pages for one lecture. Questions first; every model, diagram and
+  answer sits after the page break in the key. Render: python3 scripts/make_pdf.py guide.html guide.pdf
+  Rules: Letter, 11pt body, break-inside avoid on every item, no background fills, meaning never in color alone,
+  no answers in alt, title or aria text before the key.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #16313b; --muted: #4c6269; --rule: #b9b2a0; --line: #8f9c9f; --accent: #a54320;
+          --serif: Newsreader, Georgia, 'Times New Roman', 'DejaVu Serif', serif;
+          --sans: Inter, 'IBM Plex Sans', 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif; }
+  @page { size: letter; margin: 0.8in 0.75in 0.9in;
+          @bottom-center { content: "Topic study guide  |  Page " counter(page) " of " counter(pages); font: 8pt Inter, Arial, sans-serif; color: #16313b; } }
+  @page key { @top-right { content: "ANSWER KEY"; font: 700 8pt Inter, Arial, sans-serif; letter-spacing: 0.12em; color: #a54320; } }
+  body { margin: 0; color: var(--ink); font: 11pt/1.45 var(--sans); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; break-after: avoid; margin: 0 0 6pt; }
+  h1 { font-size: 22pt; } h2 { font-size: 15pt; margin-top: 14pt; } h3 { font-size: 12pt; }
+  .meta { color: var(--muted); margin: 0 0 10pt; }
+  .q { break-inside: avoid; margin: 0 0 12pt; }
+  .q .n { color: var(--accent); font-weight: 700; margin-right: 6pt; }
+  .q .type { font: 700 8pt var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-left: 6pt; }
+  .lines { border-bottom: 1px solid var(--line); height: 20pt; }
+  .box { border: 1px solid var(--line); height: 1.6in; margin-top: 4pt; }
+  .qpage-end { break-after: page; }
+  .key { page: key; break-before: page; }
+  table { border-collapse: collapse; width: 100%; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { border-bottom-width: 2px; }
+  figure { margin: 8pt 0; break-inside: avoid; } figure svg { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<!-- CONTENT:START question pages. Questions only. No models, no diagrams, no answers. At most 4 pages. -->
+<h1>Topic study guide</h1>
+<p class="meta">Course, lecture, objectives covered. Closed book first: answer every item before you open the key.</p>
+
+<h2>Objective 1: the objective as a sentence</h2>
+<div class="q"><span class="n">1</span>Recall question.<span class="type">Recall</span><div class="lines"></div><div class="lines"></div></div>
+<div class="q"><span class="n">2</span>Explain-why question.<span class="type">Explain</span><div class="lines"></div><div class="lines"></div></div>
+<div class="q"><span class="n">3</span>Compare question: A versus B, what is the one deciding feature?<span class="type">Compare</span><div class="lines"></div></div>
+<div class="q"><span class="n">4</span>Apply question with a new case.<span class="type">Apply</span><div class="lines"></div><div class="lines"></div></div>
+<div class="q"><span class="n">5</span>Draw the structure or process from memory.<span class="type">Draw</span><div class="box"></div></div>
+<div class="qpage-end"></div>
+<!-- CONTENT:END question pages -->
+
+<!-- CONTENT:START key pages. At most 2 pages. Models, diagrams, contrast tables, rubrics live here. -->
+<section class="key">
+  <h1>Answer key</h1>
+  <h2>Objective 1</h2>
+  <div class="q"><span class="n">1</span>Answer and the reason it is right.</div>
+  <div class="q"><span class="n">3</span>Contrast table with the deciding feature named.
+    <table><tr><th></th><th>A</th><th>B</th></tr><tr><th>Deciding feature</th><td>...</td><td>...</td></tr></table></div>
+  <figure><!-- model diagram as vector SVG with real text and a neutral alt --></figure>
+</section>
+<!-- CONTENT:END key pages -->
+</body>
+</html>

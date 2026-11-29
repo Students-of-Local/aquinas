@@ -1,0 +1,29 @@
+{
+  "name": "aquinas",
+  "displayName": "Aquinas",
+  "version": "1.0.0",
+  "description": "Open-source academic research, scholarly writing, citation hygiene, academic presentations, open textbook and anatomy source discovery, and Socratic tutoring and study skill suite.",
+  "author": {
+    "name": "Students of Local",
+    "url": "https://github.com/Students-of-Local"
+  },
+  "homepage": "https://github.com/Students-of-Local/aquinas",
+  "repository": "https://github.com/Students-of-Local/aquinas",
+  "license": "MIT",
+  "documentationUrl": "https://github.com/Students-of-Local/aquinas#readme",
+  "supportUrl": "https://github.com/Students-of-Local/aquinas/issues",
+  "keywords": [
+    "academic",
+    "research",
+    "deep-research",
+    "citations",
+    "bibtex",
+    "writing",
+    "presentations",
+    "open-education",
+    "tutoring",
+    "study",
+    "flashcards",
+    "socratic"
+  ]
+}

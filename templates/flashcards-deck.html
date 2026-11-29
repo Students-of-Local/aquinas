@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards | Learning deck template</title>
+<style>
+:root { color-scheme: light dark; --ground:#f7f8f6; --panel:#fff; --ink:#17252a; --muted:#4d5f63; --edge:#9bafb0; --accent:#176d65; --focus:#a34108; --soft:#e6f2ef; --warn:#9b2c2c; --warnsoft:#fbeaea; }
+@media (prefers-color-scheme: dark) { :root { --ground:#111b1e; --panel:#1c2a2e; --ink:#f0f6f3; --muted:#c2d0ce; --edge:#718b8a; --accent:#8ee0c4; --focus:#ffbf71; --soft:#28433f; --warn:#ffb4a8; --warnsoft:#3b2422; } }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { background:var(--ground); color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
+body { margin:0; }
+main { max-width:860px; margin:auto; padding:clamp(12px,4vw,32px); }
+h1 { font-size:clamp(1.45rem,5vw,2rem); line-height:1.2; margin:0 0 4px; overflow-wrap:anywhere; }
+h2 { font-size:1.2rem; margin:0 0 8px; }
+h3 { font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+p { max-width:65ch; }
+.meta { margin:0; color:var(--muted); overflow-wrap:anywhere; }
+.card { background:var(--panel); border:1px solid var(--edge); border-radius:14px; padding:clamp(14px,3vw,24px); margin:16px 0; min-width:0; }
+.error { border-color:var(--warn); background:var(--warnsoft); }
+.toolbar { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+.toolbar label { display:flex; align-items:center; gap:8px; margin:0; font-weight:650; }
+.seg { display:flex; gap:8px; }
+.pill { border:1px solid var(--edge); border-radius:999px; padding:4px 12px; background:var(--soft); font-weight:650; white-space:nowrap; }
+label { display:block; font-weight:650; margin:18px 0 6px; }
+textarea,select { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--edge); border-radius:7px; padding:10px; min-width:0; }
+textarea { width:100%; resize:vertical; }
+select { min-height:44px; max-width:100%; }
+input[type=checkbox] { width:22px; height:22px; accent-color:var(--accent); }
+button { font:inherit; font-weight:650; min-height:44px; padding:9px 16px; border:1px solid var(--accent); border-radius:8px; background:var(--accent); color:var(--ground); cursor:pointer; }
+button[disabled] { opacity:.5; cursor:not-allowed; }
+button.secondary { background:var(--panel); color:var(--ink); }
+button[aria-pressed=true].secondary { background:var(--soft); border-width:2px; }
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+[tabindex="-1"]:focus:not(:focus-visible) { outline:none; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.status { min-height:1.5em; color:var(--muted); margin:8px 0; }
+.small { font-size:.88rem; color:var(--muted); }
+.tagline { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:.85rem; color:var(--muted); }
+.chip { border:1px solid var(--edge); border-radius:6px; padding:1px 8px; }
+.face { font-size:1.2rem; line-height:1.6; overflow-wrap:anywhere; min-width:0; }
+.face p,.rich p { margin:.4em 0; }
+.compare { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px; margin-top:18px; }
+.side { border-left:4px solid var(--accent); padding:2px 0 2px 14px; min-width:0; overflow-wrap:anywhere; }
+.side.typed { border-left-color:var(--edge); }
+.side .empty { color:var(--muted); font-style:italic; }
+.typed-text { white-space:pre-wrap; margin:0; }
+.hint { margin:10px 0 0; color:var(--muted); }
+.rate { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:20px; }
+.rate button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; line-height:1.2; padding:8px 4px; }
+.rate .key { font-size:.75rem; font-weight:500; opacity:.85; }
+.rate .again { background:var(--panel); color:var(--warn); border-color:var(--warn); }
+.rate .hard,.rate .easy { background:var(--panel); color:var(--ink); border-color:var(--edge); }
+.rate .good { background:var(--accent); }
+mark.cloze-answer { background:var(--soft); color:inherit; border-bottom:2px solid var(--accent); border-radius:3px; padding:0 .25em; font-weight:650; }
+.cloze-blank { display:inline-block; min-width:3.5em; text-align:center; border-bottom:2px dashed var(--muted); color:var(--muted); }
+math { font-size:1.12em; font-family:"STIX Two Math","Latin Modern Math","Cambria Math","Noto Sans Math",math,serif; }
+.math-block { display:block; max-width:100%; overflow-x:auto; padding:.3em 0; text-align:center; }
+.math-error { font:.9em ui-monospace,monospace; color:var(--warn); background:var(--warnsoft); border:1px dashed var(--warn); border-radius:4px; padding:0 4px; overflow-wrap:anywhere; }
+#app[data-mode=study] #browse,#app[data-mode=browse] #study { display:none; }
+.browse-list { list-style:none; margin:0; padding:0; }
+.bcard { border:1px solid var(--edge); border-radius:12px; padding:14px 16px; margin:12px 0; background:var(--panel); min-width:0; overflow-wrap:anywhere; }
+.bcard .q { font-weight:650; }
+.bcard .a { margin-top:8px; padding-left:12px; border-left:4px solid var(--accent); }
+.bcard .h { margin-top:6px; color:var(--muted); font-size:.92rem; }
+.done-card h2 { margin-top:0; }
+@media (max-width:420px) { .seg { flex:1 1 100%; } .rate { grid-template-columns:repeat(2,minmax(0,1fr)); } .controls button,.toolbar .seg button { flex:1 1 130px; } .face { font-size:1.08rem; } }
+@media (prefers-reduced-motion: no-preference) { .side { animation:appear .25s ease-out; } @keyframes appear { from { opacity:.2; } to { opacity:1; } } }
+@media print {
+  :root { --ground:#fff; --panel:#fff; --ink:#000; --muted:#333; --edge:#888; --accent:#000; --soft:#eee; }
+  html { background:#fff; color:#000; font-size:11pt; }
+  main { max-width:none; padding:0; }
+  .toolbar,.tools,#study,#deck-error,button,.status,noscript { display:none !important; }
+  #app #browse { display:block !important; }
+  .browse-list { columns:2; column-gap:1.5rem; }
+  .bcard { break-inside:avoid; margin:0 0 .6rem; }
+  .math-block { overflow:visible; }
+}
+</style>
+</head>
+<body>
+<main>
+<!-- To make a deck: copy this file and replace ONLY the JSON in script#deck below. Build the JSON with a serializer (json.dumps or JSON.stringify), because every TeX backslash is doubled in JSON ("\\frac"), and then replace every "<" in its output with \u003c so a card can never close the script tag. A card with no "id" gets one from its front text. -->
+<header>
+<h1 id="deck-title">Flashcards</h1>
+<p id="deck-meta" class="meta"></p>
+</header>
+<div id="deck-error" class="card error" role="alert" hidden></div>
+<div id="deck-skipped" class="card error" role="status" hidden></div>
+<noscript><section class="card"><h2>JavaScript is off</h2><p>This study deck needs JavaScript to show cards and math. The deck text is stored in the page source inside the element with id "deck".</p></section></noscript>
+<div id="app" data-mode="study" hidden>
+<section class="card toolbar" aria-label="Deck controls">
+<div class="seg"><button id="mode-study" type="button" class="secondary" aria-pressed="true">Study</button><button id="mode-browse" type="button" class="secondary" aria-pressed="false">Browse all</button></div>
+<label for="tag-filter">Tag <select id="tag-filter"></select></label>
+<label for="shuffle"><input id="shuffle" type="checkbox"> Shuffle</label>
+<span id="due-count" class="pill">Due today: 0</span>
+</section>
+<section id="study" aria-label="Study">
+<p id="progress" class="status" role="status" aria-live="polite"></p>
+<article id="card" class="card" aria-label="Flashcard">
+<div class="tagline"><span id="card-tag" class="chip"></span><span id="card-type" class="chip"></span></div>
+<div id="front" class="face" tabindex="-1"></div>
+<label for="answer">Your answer (say it or type it)</label>
+<textarea id="answer" rows="3" autocomplete="off" spellcheck="false" placeholder="Commit to an answer before you look"></textarea>
+<div class="controls"><button id="show" type="button">Show answer</button></div>
+<div id="back-panel" hidden tabindex="-1">
+<div class="compare">
+<div class="side typed"><h3>Your answer</h3><p id="typed" class="typed-text"></p></div>
+<div class="side"><h3>Answer</h3><div id="back" class="rich"></div><p id="hint" class="hint" hidden></p></div>
+</div>
+<div class="rate" role="group" aria-label="How well did you recall it?">
+<button id="rate-again" type="button" class="again" data-rating="again" aria-keyshortcuts="1">Again<span class="key" aria-hidden="true">1</span></button>
+<button id="rate-hard" type="button" class="hard" data-rating="hard" aria-keyshortcuts="2">Hard<span class="key" aria-hidden="true">2</span></button>
+<button id="rate-good" type="button" class="good" data-rating="good" aria-keyshortcuts="3">Good<span class="key" aria-hidden="true">3</span></button>
+<button id="rate-easy" type="button" class="easy" data-rating="easy" aria-keyshortcuts="4">Easy<span class="key" aria-hidden="true">4</span></button>
+</div>
+</div>
+</article>
+<section id="done" class="card done-card" hidden><h2>Round complete</h2><p id="done-text"></p><div class="controls"><button id="again-session" type="button">Study again</button></div></section>
+</section>
+<section id="browse" aria-label="All cards"><ol id="browse-list" class="browse-list"></ol></section>
+<section class="card tools" aria-label="Export and reset">
+<h2>Take it with you</h2>
+<div class="controls">
+<button id="export-quizlet" type="button" class="secondary">Quizlet (.txt)</button>
+<button id="export-anki" type="button" class="secondary">Anki (.txt)</button>
+<button id="export-anki-cloze" type="button" class="secondary" hidden>Anki cloze (.txt)</button>
+<button id="reset-progress" type="button" class="secondary">Reset progress</button>
+</div>
+<p class="small">Progress is saved only in this browser. Quizlet: Import, then paste the file (tab between term and definition).</p>
+</section>
+<p id="notice" class="status" role="status" aria-live="polite"></p>
+</div>
+</main>
+<script type="application/json" id="deck">
+{"title":"Example Deck","course":"BIOL 101 · Exam 3","source":"Study guide, Nov 2026","cards":[
+{"id":"hw1","type":"fact","tag":"Population genetics","front":"State the Hardy to Weinberg equation for a gene with two alleles, and say what each term stands for.","back":"\\[p^2 + 2pq + q^2 = 1\\]\n\\(p^2\\) is the frequency of homozygous dominant (AA), \\(2pq\\) heterozygotes (Aa), and \\(q^2\\) homozygous recessive (aa). It holds only with random mating and no selection, mutation, migration, or drift.","hint":"Genotypes add to 1, just as $p + q = 1$ for the alleles."},
+{"id":"af1","type":"procedure","tag":"Population genetics","front":"A population of 100 diploid individuals has 36 AA, 48 Aa, and 16 aa. Find the frequency \\(p\\) of allele A.","back":"There are \\(2 \\times 100 = 200\\) alleles. A alleles: \\(2(36) + 48 = 120\\).\n\\[p = \\frac{120}{200} = 0.6\\]\nSo \\(q = 1 - p = 0.4\\).","hint":"\\(p = \\dfrac{2n_{\\mathrm{AA}} + n_{\\mathrm{Aa}}}{2N}\\)"},
+{"id":"exp1","type":"fact","tag":"Population growth","front":"Write the differential equation for exponential growth and say when it applies.","back":"\\[\\frac{dN}{dt} = rN\\]\nSolution: \\(N_t = N_0 e^{rt}\\). It applies when resources are unlimited, so the per-capita rate \\(r\\) stays constant and the curve is J-shaped.","hint":"Growth rate is proportional to how many are already there."},
+{"id":"log1","type":"fact","tag":"Population growth","front":"Write the logistic growth equation and name each symbol.","back":"\\[\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right)\\]\n\\(r\\) is the intrinsic rate of increase, \\(N\\) the population size, \\(K\\) the carrying capacity. Growth is fastest at \\(N = K/2\\) and falls to zero at \\(N = K\\).","hint":"The factor \\(1 - N/K\\) is the brake."},
+{"id":"lam1","type":"why","tag":"Population growth","front":"In the discrete model \\(N_{t+1} = \\lambda N_t\\), what does \\(\\lambda\\) mean, and what does \\(\\lambda < 1\\) imply?","back":"\\(\\lambda = N_{t+1}/N_t\\) is the multiplier per time step. \\(\\lambda > 1\\): the population grows; \\(\\lambda = 1\\): stable; \\(\\lambda < 1\\): it declines. Related: \\(\\lambda = e^{r}\\), and the change per step is \\(\\Delta N = N_{t+1} - N_t\\).","hint":"λ is the multiplier; ΔN is the change."},
+{"id":"rk1","type":"contrast","tag":"Life history","front":"Contrast r-selected and K-selected species.","back":"**r-selected:** many small offspring, little parental care, early maturity, short lives, unstable environments, populations kept well below \\(K\\) (insects, weeds).\n**K-selected:** few large offspring, heavy parental care, late maturity, long lives, stable environments, populations near \\(K\\) with density-dependent competition (elephants, oaks).\nMost species fall between the two.","hint":"*r* = reproduce fast; *K* = keep up with the crowd."},
+{"id":"app1","type":"application","tag":"Population growth","front":"A population of 500 insects has \\(r = 0.2\\) per day with unlimited food. Using \\(N_t = N_0 e^{rt}\\), about how many are there after 5 days?","back":"\\(rt = 0.2 \\times 5 = 1\\), so \\(N_5 = 500e^{1} \\approx 500 \\times 2.718 \\approx 1359\\) insects.","hint":"Work out the exponent \\(rt\\) first."},
+{"id":"clz1","type":"cloze","tag":"Population genetics","front":"Hardy to Weinberg equilibrium needs random mating, no migration or mutation, no natural selection, and a {{c1::very large}} population, which prevents {{c2::genetic drift}}.","back":"In a small population, allele frequencies change by chance from one generation to the next.","hint":"Big population, no chance swings."}
+]}
+</script>
+<script>
+(() => {
+  'use strict';
+  // ---- Text helpers -------------------------------------------------------
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  // ---- TeX subset -> AST --------------------------------------------------
+  const GREEK = {};
+  'alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega'.split(' ').forEach((n, k) => { GREEK[n] = 'αβγδεζηθικλμνξοπρστυφχψω'[k]; });
+  'Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi Psi Omega'.split(' ').forEach((n, k) => { GREEK[n] = 'ΓΔΘΛΞΠΣΥΦΨΩ'[k]; });
+  Object.assign(GREEK, { varepsilon: 'ε', vartheta: 'ϑ', varpi: 'ϖ', varrho: 'ϱ', varsigma: 'ς', varphi: 'ϕ' });
+  const SYMBOL = {
+    cdot: '·', times: '×', div: '÷', pm: '±', mp: '∓', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈', sim: '∼', propto: '∝',
+    infty: '∞', to: '→', rightarrow: '→', leftarrow: '←', leftrightarrow: '↔', rightleftharpoons: '⇌', Rightarrow: '⇒', degree: '°',
+    cdots: '⋯', ldots: '…', dots: '…', in: '∈', notin: '∉', subset: '⊂', cup: '∪', cap: '∩', lt: '<', gt: '>', ll: '≪', gg: '≫',
+    longrightarrow: '⟶', Longrightarrow: '⟹', iff: '⟺', implies: '⟹', prime: '′',
+    equiv: '≡', cong: '≅', perp: '⊥', langle: '⟨', rangle: '⟩', mid: '|', lvert: '|', rvert: '|', uparrow: '↑', downarrow: '↓', therefore: '∴'
+  };
+  const IDENT = { partial: '∂', nabla: '∇', ell: 'ℓ' };
+  const BIGOP = { sum: '∑', prod: '∏' };
+  const FUNCS = new Set(['ln', 'log', 'exp', 'sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'sinh', 'cosh', 'tanh', 'max', 'min', 'det']);
+  const ACCENT = { overline: ['‾', '̅'], bar: ['¯', '̄'], hat: ['ˆ', '̂'], vec: ['→', '⃗'], dot: ['˙', '̇'], ddot: ['¨', '̈'], tilde: ['˜', '̃'] };
+  const SPACE = { ',': 0.17, ':': 0.22, ';': 0.28, ' ': 0.28, quad: 1, qquad: 2, '!': 0 };
+  // Every command name the parser accepts, used to spot a JSON escape (\n, \t) that swallowed a command's backslash.
+  const OTHER_COMMANDS = ['left', 'right', 'int', 'hbar', 'displaystyle', 'lim', 'binom', 'circ', 'frac', 'dfrac', 'tfrac', 'sqrt', 'text', 'mathrm', 'operatorname', 'mathbf'];
+  const COMMAND_NAMES = [...new Set([GREEK, SYMBOL, IDENT, BIGOP, ACCENT, SPACE].flatMap(o => Object.keys(o)).concat([...FUNCS], OTHER_COMMANDS))].filter(k => /^[a-zA-Z]+$/.test(k));
+  // Stems of the engine's own commands that start with ch (\\nabla -> abla), optionally only those of a given length range.
+  const lostStem = (ch, ctrl, min = 1, max = 99) => new RegExp(ctrl + '(?:' + COMMAND_NAMES.filter(k => k[0] === ch && k.length - 1 >= min && k.length - 1 <= max).map(k => k.slice(1)).sort((a, b) => b.length - a.length).join('|') + ')(?![A-Za-z])');
+  const LOST_N_LONG = lostStem('n', '\\n', 2), LOST_N_SHORT = lostStem('n', '\\n', 1, 1), LOST_T = lostStem('t', '\\t'), LOST_R_LONE = lostStem('r', '\\r(?!\\n)');
+  const COMMON_TEX = ['textbf', 'textit', 'mathbb', 'mathcal', 'begin', 'end', 'ce', 'pu', 'boldsymbol', 'overrightarrow', 'underbrace', 'overbrace', 'cfrac', 'frac', 'sqrt', 'left', 'right'];
+  const LITERAL = new Set(['{', '}', '_', '$', '#', '&', '%', '|']);
+
+  // MathML Core ignores mathvariant="bold", so \mathbf maps letters, digits and Greek to the Unicode Mathematical Bold block.
+  const boldChar = ch => {
+    const cp = ch.codePointAt(0);
+    let b = null;
+    if (cp >= 65 && cp <= 90) b = 0x1D400 + cp - 65;
+    else if (cp >= 97 && cp <= 122) b = 0x1D41A + cp - 97;
+    else if (cp >= 48 && cp <= 57) b = 0x1D7CE + cp - 48;
+    else if (cp >= 0x391 && cp <= 0x3A1) b = 0x1D6A8 + cp - 0x391;
+    else if (cp >= 0x3A3 && cp <= 0x3A9) b = 0x1D6A8 + cp - 0x391;
+    else if (cp >= 0x3B1 && cp <= 0x3C9) b = 0x1D6C2 + cp - 0x3B1;
+    return b === null ? ch : String.fromCodePoint(b);
+  };
+  const boldText = v => Array.from(v).map(boldChar).join('');
+
+  // Letters inside \mathrm and \operatorname render upright.
+  function upright(x, bold) {
+    if (!x || typeof x !== 'object') return;
+    if (Array.isArray(x)) { x.forEach(y => upright(y, bold)); return; }
+    if (x.t === 'mi') { if (bold) x.bold = true; else x.nv = true; }
+    if (bold && x.t === 'mn') x.bold = true;
+    Object.keys(x).forEach(k => { if (x[k] && typeof x[k] === 'object') upright(x[k], bold); });
+  }
+  function parseTeX(src) {
+    let i = 0;
+    const n = src.length;
+    const fail = m => { throw new Error(m); };
+    const ws = () => { while (i < n && /\s/.test(src[i])) i++; };
+    function row(stop) {
+      const c = [];
+      for (;;) {
+        ws();
+        if (i >= n) { if (stop) fail('unbalanced braces'); break; }
+        const ch = src[i];
+        if (ch === '}') { if (stop) { i++; break; } fail('unbalanced braces'); }
+        let a;
+        if (ch === '^' || ch === '_') a = { t: 'row', c: [] };
+        else { a = atom(); if (a === null) continue; }
+        c.push(scripts(a));
+      }
+      return { t: 'row', c };
+    }
+    function atom() {
+      const ch = src[i];
+      if (ch === '{') { i++; return row(true); }
+      if (ch === '\\') return command();
+      if (/\d/.test(ch)) { const m = /^\d+(?:\.\d+)?/.exec(src.slice(i)); i += m[0].length; return { t: 'mn', v: m[0] }; }
+      if (/\p{L}/u.test(ch)) { i++; return { t: 'mi', v: ch }; }
+      i++;
+      return { t: 'mo', v: ch === "'" ? '′' : ch };
+    }
+    function arg() {
+      ws();
+      if (i >= n || src[i] === '}') fail('missing argument');
+      const ch = src[i];
+      if (ch === '{') { i++; return row(true); }
+      if (/\d/.test(ch)) { const m = /^\d/.exec(src.slice(i)); i += m[0].length; return { t: 'mn', v: m[0] }; }
+      const a = atom();
+      if (a === null) fail('missing argument');
+      return a;
+    }
+    function raw() {
+      ws();
+      if (src[i] !== '{') fail('missing argument');
+      let d = 0;
+      for (let j = i; j < n; j++) {
+        if (src[j] === '{') d++;
+        else if (src[j] === '}') { d--; if (d === 0) { const s = src.slice(i + 1, j); i = j + 1; return s; } }
+      }
+      return fail('unbalanced braces');
+    }
+    function command() {
+      const m = /^\\([a-zA-Z]+|[\s\S])/.exec(src.slice(i));
+      if (!m) fail('unsupported: \\');
+      i += m[0].length;
+      const name = m[1];
+      if (name === 'left' || name === 'right') { if (src[i] === '.') i++; return null; }
+      if (GREEK[name]) return { t: 'mi', v: GREEK[name], nv: name[0] !== name[0].toLowerCase() };
+      if (SYMBOL[name]) return { t: 'mo', v: SYMBOL[name] };
+      if (IDENT[name]) return { t: 'mi', v: IDENT[name], nv: true };
+      if (BIGOP[name]) return { t: 'mo', v: BIGOP[name], big: true };
+      if (name === 'int') return { t: 'mo', v: '∫' };
+      if (name === 'hbar') return { t: 'mi', v: 'ℏ' };
+      if (name === 'displaystyle') return null;
+      if (name === 'lim') return { t: 'mo', v: 'lim', big: true, lim: true, fn: true };
+      if (name === 'binom') { const a = arg(); const b = arg(); return { t: 'binom', n: a, d: b }; }
+      if (name === 'circ') return { t: 'mo', v: '\u2218', circ: true };
+      if (FUNCS.has(name)) return { t: 'mi', v: name, fn: true };
+      if (name === 'frac' || name === 'dfrac' || name === 'tfrac') { const a = arg(); const b = arg(); return { t: 'frac', n: a, d: b, style: name }; }
+      if (name === 'sqrt') {
+        ws();
+        let idx = null;
+        if (src[i] === '[') { const close = src.indexOf(']', i); if (close < 0) fail('unbalanced brackets'); idx = parseTeX(src.slice(i + 1, close)); i = close + 1; }
+        return { t: 'sqrt', x: arg(), idx };
+      }
+      if (name === 'text') return { t: 'mtext', v: raw() };
+      if (name === 'mathrm' || name === 'operatorname') { const body = parseTeX(raw()); upright(body); if (name === 'operatorname') body.fn = true; return body; }
+      if (name === 'mathbf') { const body = parseTeX(raw()); upright(body, true); return body; }
+      if (ACCENT[name]) return { t: 'over', b: arg(), mark: ACCENT[name][0], comb: ACCENT[name][1] };
+      if (name in SPACE) return { t: 'space', w: SPACE[name] };
+      if (name.length === 1 && LITERAL.has(name)) return { t: 'mo', v: name };
+      return fail('unsupported: \\' + name);
+    }
+    function scripts(base) {
+      let sub = null, sup = null, deg = false;
+      for (;;) {
+        ws();
+        const ch = src[i];
+        if (ch === '_') { if (sub) fail('double subscript'); i++; sub = arg(); }
+        else if (ch === '^') {
+          if (sup) fail('double superscript');
+          i++; sup = arg();
+          const one = sup.t === 'row' && sup.c.length === 1 ? sup.c[0] : sup;
+          if (one.circ) { sup = null; deg = true; }
+        } else break;
+      }
+      let out = base;
+      if (sub || sup) {
+        if (base.big) out = { t: 'under', b: base, lo: sub, hi: sup };
+        else if (sub && sup) out = { t: 'subsup', b: base, s: sub, e: sup };
+        else if (sub) out = { t: 'sub', b: base, s: sub };
+        else out = { t: 'sup', b: base, e: sup };
+      }
+      if (out !== base && base.fn) out.fn = true;
+      if (deg) out = { t: 'row', c: [out, { t: 'mo', v: '°' }] };
+      return out;
+    }
+    const result = row(false);
+    return result;
+  }
+
+  // ---- AST -> MathML -------------------------------------------------------
+  function mml(x) {
+    if (!x) return '';
+    switch (x.t) {
+      case 'mi': return '<mi' + (x.bold || x.nv ? ' mathvariant="normal"' : '') + '>' + esc(x.bold ? boldText(x.v) : x.v) + '</mi>';
+      case 'mn': return '<mn>' + esc(x.bold ? boldText(x.v) : x.v) + '</mn>';
+      case 'mo': {
+        const v = x.v === '-' ? '−' : x.v === '*' ? '∗' : x.v;
+        const form = v === '(' || v === '[' ? ' form="prefix" lspace="0" rspace="0"' : v === ')' || v === ']' ? ' form="postfix" lspace="0" rspace="0"' : v === '/' ? ' lspace="0.08em" rspace="0.08em"' : '';
+        return '<mo' + form + (x.lim ? ' movablelimits="true"' : '') + '>' + esc(v) + '</mo>';
+      }
+      case 'mtext': return '<mtext>' + esc(x.v).replace(/^ +| +$/g, m => '\u00a0'.repeat(m.length)) + '</mtext>';
+      case 'space': return '<mspace width="' + x.w + 'em"></mspace>';
+      case 'row': return '<mrow>' + x.c.map((e, k) => mml(e) + (e.fn && !(x.c[k + 1] && x.c[k + 1].t === 'mo' && x.c[k + 1].v === '(') ? '<mo lspace="0" rspace="0.1667em">&#x2061;</mo>' : '')).join('') + '</mrow>';
+      case 'sup': return '<msup>' + mml(x.b) + mml(x.e) + '</msup>';
+      case 'sub': return '<msub>' + mml(x.b) + mml(x.s) + '</msub>';
+      case 'subsup': return '<msubsup>' + mml(x.b) + mml(x.s) + mml(x.e) + '</msubsup>';
+      case 'under':
+        if (x.lo && x.hi) return '<munderover>' + mml(x.b) + mml(x.lo) + mml(x.hi) + '</munderover>';
+        return x.lo ? '<munder>' + mml(x.b) + mml(x.lo) + '</munder>' : '<mover>' + mml(x.b) + mml(x.hi) + '</mover>';
+      case 'frac': {
+        const f = '<mfrac>' + mml(x.n) + mml(x.d) + '</mfrac>';
+        return x.style === 'dfrac' ? '<mstyle displaystyle="true">' + f + '</mstyle>' : x.style === 'tfrac' ? '<mstyle displaystyle="false">' + f + '</mstyle>' : f;
+      }
+      case 'binom': return '<mrow><mo form="prefix" lspace="0" rspace="0">(</mo><mfrac linethickness="0">' + mml(x.n) + mml(x.d) + '</mfrac><mo form="postfix" lspace="0" rspace="0">)</mo></mrow>';
+      case 'sqrt': return x.idx ? '<mroot>' + mml(x.x) + mml(x.idx) + '</mroot>' : '<msqrt>' + mml(x.x) + '</msqrt>';
+      case 'over': return '<mover accent="true">' + mml(x.b) + '<mo>' + x.mark + '</mo></mover>';
+      default: return '';
+    }
+  }
+
+  // ---- AST -> readable Unicode text ----------------------------------------
+  const SUPCH = {}, SUBCH = {};
+  (function () {
+    const sup = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁼⁽⁾ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ';
+    '0123456789+-−=()abcdefghijklmnoprstuvwxyz'.split('').forEach((ch, k) => { SUPCH[ch] = sup[k]; });
+    const sub = '₀₁₂₃₄₅₆₇₈₉₊₋₋₌₍₎ₐ';
+    '0123456789+-−=()a'.split('').forEach((ch, k) => { SUBCH[ch] = sub[k]; });
+    Object.assign(SUBCH, { e: 'ₑ', h: 'ₕ', i: 'ᵢ', j: 'ⱼ', k: 'ₖ', l: 'ₗ', m: 'ₘ', n: 'ₙ', o: 'ₒ', p: 'ₚ', r: 'ᵣ', s: 'ₛ', t: 'ₜ', u: 'ᵤ', v: 'ᵥ', x: 'ₓ', 'β': 'ᵦ', 'γ': 'ᵧ', 'ρ': 'ᵨ', 'ϕ': 'ᵩ', 'φ': 'ᵩ', 'χ': 'ᵪ' });
+  })();
+  const BIN = new Set(['+', '-', '−', '±', '∓', '×', '÷']);
+  const REL = new Set(['=', '<', '>', '≤', '≥', '≠', '≈', '∼', '∝', '→', '←', '↔', '⇌', '⇒', '⟶', '⟹', '⟺', '≡', '≅', '∈', '∉', '⊂', '≪', '≫']);
+  function script(node, map, mark) {
+    const s = plain(node, true);
+    const chars = Array.from(s);
+    if (chars.every(ch => map[ch])) return chars.map(ch => map[ch]).join('');
+    return chars.length === 1 ? mark + s : mark + '(' + plain(node) + ')';
+  }
+  function plain(x, compact) {
+    if (!x) return '';
+    switch (x.t) {
+      case 'mi': case 'mn': case 'mtext': return x.v;
+      case 'mo': return x.v;
+      case 'space': return compact || !x.w ? '' : ' ';
+      case 'row': {
+        let out = '';
+        const c = x.c;
+        for (let k = 0; k < c.length; k++) {
+          const e = c[k];
+          const s = plain(e, compact);
+          if (compact) { out += s; continue; }
+          if (e.t === 'mo' && (BIN.has(e.v) || REL.has(e.v))) {
+            const p = c[k - 1];
+            const unary = !p || (p.t === 'mo' && (BIN.has(p.v) || REL.has(p.v) || '([,'.includes(p.v)));
+            out += unary ? s : ' ' + s + ' ';
+          } else if (e.t === 'mo' && e.v === ',') out += ', ';
+          else if (e.fn && !(c[k + 1] && c[k + 1].t === 'mo' && c[k + 1].v === '(')) out += s + ' ';
+          else out += s;
+        }
+        return compact ? out : out.replace(/ {2,}/g, ' ').trim();
+      }
+      case 'sup': return plain(x.b, compact) + script(x.e, SUPCH, '^');
+      case 'sub': return plain(x.b, compact) + script(x.s, SUBCH, '_');
+      case 'subsup': return plain(x.b, compact) + script(x.s, SUBCH, '_') + script(x.e, SUPCH, '^');
+      case 'under': return plain(x.b, compact) + (x.lo ? script(x.lo, SUBCH, '_') : '') + (x.hi ? script(x.hi, SUPCH, '^') : '');
+      case 'frac': return '(' + plain(x.n) + ')/(' + plain(x.d) + ')';
+      case 'binom': return '(' + plain(x.n) + ' choose ' + plain(x.d) + ')';
+      case 'sqrt': {
+        const body = plain(x.x);
+        const wrapped = Array.from(body).length === 1 ? body : '(' + body + ')';
+        if (!x.idx) return '√' + wrapped;
+        const idx = plain(x.idx, true);
+        return (idx === '3' ? '∛' : idx === '4' ? '∜' : script(x.idx, SUPCH, '^') + '√') + wrapped;
+      }
+      case 'over': { const b = plain(x.b); return Array.from(b).length === 1 ? b + x.comb : '(' + b + ')' + x.comb; }
+      default: return '';
+    }
+  }
+
+  function mathHTML(tex, display) {
+    try {
+      const ast = parseTeX(tex);
+      const alt = plain(ast);
+      const m = '<math xmlns="http://www.w3.org/1998/Math/MathML" display="' + (display ? 'block' : 'inline') + '" alttext="' + esc(alt) + '">' + mml(ast) + '</math>';
+      return display ? '<span class="math-block">' + m + '</span>' : m;
+    } catch (e) {
+      const why = /^(unsupported|unbalanced|missing|double)/.test(e.message) ? e.message : 'could not parse';
+      console.warn('math ' + why + ' in: ' + tex);
+      return '<code class="math-error" title="' + esc(why) + '">' + esc(tex) + '</code>';
+    }
+  }
+  function mathPlain(tex) {
+    try { return plain(parseTeX(tex)); } catch (e) { return tex; }
+  }
+
+  // ---- Rich text: escape first, then tiny markup, math, cloze ---------------
+  const PANDOC = /(?<![\\$])\$(?![\s$])((?:[^$\\\n]|\\.)+?)(?<![\s\\])\$(?!\d)/g;
+  function replaceClozes(t, fn) {
+    let out = '', i = 0;
+    for (;;) {
+      const s = t.indexOf('{{c', i);
+      if (s < 0) { out += t.slice(i); break; }
+      const m = /^\{\{c(\d+)::/.exec(t.slice(s));
+      if (!m) { out += t.slice(i, s + 3); i = s + 3; continue; }
+      let j = s + m[0].length, d = 0, end = -1;
+      for (; j < t.length; j++) {
+        const ch = t[j];
+        if (ch === '{') d++;
+        else if (ch === '}') { if (d === 0 && t[j + 1] === '}') { end = j; break; } if (d > 0) d--; }
+      }
+      if (end < 0) { out += t.slice(i, s + 3); i = s + 3; continue; }
+      out += t.slice(i, s) + fn(t.slice(s + m[0].length, end), +m[1]);
+      i = end + 2;
+    }
+    return out;
+  }
+  const OPEN = '\uE000', CLOSE = '\uE001';
+  const SENTINEL_ANY = new RegExp('[' + OPEN + CLOSE + ']', 'g');
+  const SENTINEL_REF = new RegExp(OPEN + '(\\d+)' + CLOSE, 'g');
+  function transform(text, h) {
+    const store = [];
+    const ph = s => { store.push(s); return OPEN + (store.length - 1) + CLOSE; };
+    let t = String(text == null ? '' : text).replace(SENTINEL_ANY, '');
+    t = replaceClozes(t, (a, k) => ph(h.cloze(a, k)));
+    t = t.replace(/[ \t]*\n?[ \t]*\\\[([\s\S]+?)\\\][ \t]*\n?[ \t]*/g, (m, x) => ph(h.display(h.math(x.trim(), true))));
+    t = t.replace(/\\\(([\s\S]+?)\\\)/g, (m, x) => ph(h.math(x.trim(), false)));
+    t = t.replace(PANDOC, (m, x) => ph(h.math(x, false)));
+    t = t.replace(/\\\$/g, () => ph(h.dollar));
+    t = h.text(t);
+    return t.replace(SENTINEL_REF, (m, k) => store[+k]);
+  }
+  const BOLD = /\*\*(?!\s)([\s\S]+?)(?<!\s)\*\*/g;
+  const ITAL = /(?<![*\w])\*(?![\s*])([^*\n]+?)(?<![\s*])\*(?![*\w])/g;
+  const htmlHandlers = reveal => ({
+    dollar: '$',
+    cloze: a => reveal
+      ? '<mark class="cloze-answer">' + transform(a.split('::')[0], htmlHandlers(true)) + '</mark>'
+      : '<span class="cloze-blank" role="img" aria-label="blank">[ … ]</span>',
+    math: mathHTML,
+    display: x => x,
+    text: s => esc(s).replace(BOLD, '<strong>$1</strong>').replace(ITAL, '<em>$1</em>').replace(/\r?\n/g, '<br>')
+  });
+  const stripMarks = s => s.replace(BOLD, '$1').replace(ITAL, '$1').replace(/\s*\n\s*/g, ' ').replace(/\t/g, ' ');
+  const plainHandlers = reveal => ({
+    dollar: '$',
+    cloze: a => reveal ? transform(a.split('::')[0], plainHandlers(true)) : '[ … ]',
+    math: x => mathPlain(x),
+    display: x => ' ' + x + ' ',
+    text: stripMarks
+  });
+  const ankiHandlers = {
+    dollar: '$',
+    cloze: (a, k) => '{{c' + k + '::' + transform(a, ankiHandlers).replace(/\}\}/g, '} }') + '}}',
+    display: x => x,
+    math: (x, d) => (d ? '\\[' : '\\(') + esc(x) + (d ? '\\]' : '\\)'),
+    text: s => esc(s).replace(BOLD, '<strong>$1</strong>').replace(ITAL, '<em>$1</em>').replace(/\s*\n\s*/g, '<br>').replace(/\t/g, ' ')
+  };
+  const rich = (text, reveal) => transform(text, htmlHandlers(!!reveal));
+  window.renderMath = (text, opts) => (opts && opts.tex) ? mathHTML(String(text), false) : rich(text, opts && opts.reveal);
+  window.renderMath.plain = text => transform(text, plainHandlers(true));
+
+  // ---- Load the deck --------------------------------------------------------
+  const $ = id => document.getElementById(id);
+  function fatal(message) {
+    $('deck-error').hidden = false;
+    $('deck-error').textContent = message;
+    $('app').hidden = true;
+    window.deckAudit = () => ({ cards: 0, skipped: [], mathErrors: [], rawTeX: [], possibleLostBackslash: [], fatal: message });
+  }
+  function loadDeck() {
+    const el = $('deck');
+    if (!el) throw new Error('This page has no deck data: the script element with id "deck" is missing.');
+    let d;
+    try { d = JSON.parse(el.textContent); } catch (e) { throw new Error('The deck JSON is not valid (' + e.message + '). Fix the JSON in the element with id "deck".'); }
+    if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error('The deck JSON must be an object with "title" and "cards".');
+    if (typeof d.title !== 'string' || !d.title.trim()) throw new Error('The deck needs a non-empty "title".');
+    if (!Array.isArray(d.cards) || !d.cards.length) throw new Error('The deck needs a non-empty "cards" list.');
+    const seen = new Set();
+    const skipped = [];
+    const good = [];
+    const CTRL = /[\u0000-\u0008\u000B-\u001F]/;
+    const norm = t => t.replace(/\r\n?/g, '\n');
+    const hash = str => { let h = 0x811c9dc5; for (let j = 0; j < str.length; j++) { h ^= str.charCodeAt(j); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); };
+    // JSON turns an undoubled \n, \t or \r into a line break, tab or carriage return and eats the backslash.
+    // Checked on the raw text, before norm(), so a lone CR is still visible. Returns { skip: message } or { warn: [messages] }.
+    // Only unambiguous cases skip a card; anything that could be ordinary text or code only warns.
+    // $...$ as PANDOC reads it, but allowing the line break that a lost \n leaves inside it.
+    const DOLLAR_ANY = /(?<![\\$])\$(?![\s$])([^$]+?)(?<![\s\\])\$(?!\d)/g;
+    const MATH = /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g;
+    const T_STEM = new RegExp('^' + lostStem('t', '').source), R_STEM = new RegExp('^' + lostStem('r', '').source);
+    // n-commands the engine doesn't render, whose stems a lost \n would leave at a line start.
+    const UNKNOWN_N = /\n(?:eg|mid|leq|geq|exists|subseteq|supseteq|parallel|cong|sim|prec|succ|eqslant)(?![A-Za-z])/;
+    // A lone CR is a line break (classic Mac text) unless a \r command's stem follows it; a tab is a lost \t command
+    // mid-line, or indentation after a line break unless a \t command's stem follows it.
+    const lostTabCR = s => [...s.matchAll(/(\t|\r(?!\n))(?=[A-Za-z])/g)].some(m => {
+      const rest = s.slice(m.index + 1);
+      if (m[1] === '\r') return R_STEM.test(rest);
+      const before = s.slice(0, m.index);
+      const brk = Math.max(before.lastIndexOf('\n'), before.lastIndexOf('\r'));
+      return !(brk >= 0 && /^[ \t]*$/.test(before.slice(brk + 1))) || T_STEM.test(rest);
+    });
+    const lostBackslash = raw => {
+      const spans = [...raw.matchAll(MATH)].map(m => [m[1] != null ? 'inline' : 'display', m[1] != null ? m[1] : m[2]]);
+      // A skip anywhere in the field wins over any warning, so check every delimited span for one first.
+      for (const [kind, s] of spans) {
+        if (lostTabCR(s)) return { skip: 'a tab or carriage return before a letter inside math (write \\\\theta, \\\\textbf, \\\\rho)' };
+        const lf = s.replace(/\r(?!\n)/g, '\n');
+        if (LOST_N_LONG.test(lf) || (kind === 'inline' && LOST_N_SHORT.test(lf))) return { skip: 'a line break before a command name inside ' + kind + ' math (write \\\\nabla, \\\\neq, \\\\nu)' };
+      }
+      const warn = [];
+      for (const [kind, s] of spans) {
+        const lf = s.replace(/\r(?!\n)/g, '\n');
+        // A display line may start with a variable (e^{rt}, u = v - at), so a lost \ne, \nu or unknown \neg there only warns.
+        if (kind === 'display' && (LOST_N_SHORT.test(lf) || UNKNOWN_N.test(lf))) warn.push('a line inside display math starts like a lost \\\\n command (\\\\ne, \\\\nu, \\\\neg)');
+        else if (kind === 'inline' && /\n[A-Za-z]/.test(lf)) warn.push('a line break before a letter inside inline math; check it is not a lost backslash (\\\\neg, \\\\nmid)');
+        // An indented line whose word isn't a known command (\textbf, \tfrac at a line start) may still be a lost \t.
+        if (/[\n\r][ \t]*\t[A-Za-z]{2,}/.test(s) && !lostTabCR(s)) warn.push('an indented line inside math starts with letters that could be a lost \\\\t command (\\\\textbf)');
+      }
+      // $...$ can be shell or code ($1, ${x}), so anything found there only warns.
+      for (const m of raw.replace(MATH, ' ').matchAll(DOLLAR_ANY))
+        if (lostTabCR(m[1]) || /\n[A-Za-z]/.test(m[1])) { warn.push('a tab, carriage return or line break before a letter between $ signs; if it is math, check for a lost backslash'); break; }
+      // Outside math "Term:<tab>an organism" or a line starting "eq" is ordinary text that can look like a lost command, so these only warn.
+      const outside = raw.replace(MATH, ' ').replace(DOLLAR_ANY, ' ');
+      if (LOST_T.test(outside) || LOST_R_LONE.test(outside) || LOST_N_LONG.test(outside) || LOST_N_SHORT.test(outside) || UNKNOWN_N.test(outside) || /\t(?:ext|frac|imes|heta)/.test(outside)) warn.push('a tab, carriage return or line break before what could be a command name outside math; check it is not a lost \\\\times, \\\\rightarrow or \\\\neq, and put math in \\\\( \\\\)');
+      return { warn };
+    };
+    const warnings = [];
+    d.cards.forEach((c, k) => {
+      const skip = why => skipped.push('Card ' + (k + 1) + ' skipped: ' + why);
+      if (!c || typeof c !== 'object' || typeof c.front !== 'string' || !c.front.trim()) return skip('it needs text in "front".');
+      if (c.back != null && typeof c.back !== 'string') return skip('"back" must be text.');
+      const cardWarnings = [];
+      for (const [name, text] of [['front', c.front], ['back', c.back || ''], ['hint', typeof c.hint === 'string' ? c.hint : '']]) {
+        const lost = lostBackslash(text);
+        // A guess never drops a card: only \f and \b below are certain enough to skip.
+        if (lost.skip) cardWarnings.push({ field: name, note: lost.skip + '; a TeX backslash was probably not doubled in the JSON' });
+        (lost.warn || []).forEach(note => cardWarnings.push({ field: name, note }));
+      }
+      const back = c.back == null ? '' : norm(c.back);
+      c = Object.assign({}, c, { front: norm(c.front) });
+      const cloze = c.type === 'cloze' || /\{\{c\d+::/.test(c.front);
+      if (!back.trim() && !cloze) return skip('it needs text in "back" (only a cloze card may leave it empty).');
+      if (cloze && !/\{\{c\d+::/.test(c.front)) return skip('a cloze card needs {{c1::answer}} in its front.');
+      const hint = typeof c.hint === 'string' ? norm(c.hint) : '';
+      for (const [name, text] of [['front', c.front], ['back', back], ['hint', hint]]) {
+        if (CTRL.test(text)) return skip('"' + name + '" has a control character; a TeX backslash was probably not doubled in the JSON (write \\\\frac, \\\\beta).');
+      }
+      let id = c.id == null || c.id === '' ? 'h' + hash(c.front.trim()) : String(c.id);
+      const base = id;
+      for (let n = 2; seen.has(id); n++) id = base + '_' + n;
+      seen.add(id);
+      const tabs = t => t.replace(/\t/g, ' ');
+      cardWarnings.forEach(w => warnings.push(Object.assign({ card: id }, w)));
+      good.push({ id, front: tabs(c.front), back: tabs(back), hint: tabs(hint), tag: typeof c.tag === 'string' ? c.tag.trim() : '', type: typeof c.type === 'string' ? c.type : '' });
+    });
+    if (!good.length) throw new Error('The deck has no valid cards. ' + skipped.join(' '));
+    d.cards = good;
+    d.skipped = skipped;
+    d.warnings = warnings;
+    return d;
+  }
+  let deck;
+  try { deck = loadDeck(); } catch (e) { fatal(e.message); return; }
+  const cards = deck.cards;
+  const KEY = 'aquinas-deck:' + (typeof deck.course === 'string' ? deck.course : '') + '|' + deck.title;
+  const OLD_KEY = 'aquinas-deck:' + deck.title;
+  const LADDER = [1, 3, 7, 14, 30];
+  const REQUIRED = 3;
+  const isCloze = c => c.type === 'cloze' || /\{\{c\d+::/.test(c.front);
+  const tagOf = c => c.tag || 'Untagged';
+
+  document.title = deck.title + ' | Flashcards';
+  $('deck-title').textContent = deck.title;
+  $('deck-meta').textContent = [deck.course, deck.source, cards.length + (cards.length === 1 ? ' card' : ' cards')].filter(Boolean).join(' · ');
+  $('app').hidden = false;
+  if (deck.skipped.length) { $('deck-skipped').hidden = false; $('deck-skipped').textContent = deck.skipped.join(' '); }
+
+  // ---- Saved schedule ---------------------------------------------------------
+  let store = { v: 1, cards: {} };
+  function notice(m) { $('notice').textContent = m; }
+  try { const o = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY) || 'null'); if (o && typeof o.cards === 'object' && o.cards) store = o; } catch (e) { notice('Progress cannot be saved in this browser; it will reset when you close the page.'); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch (e) { notice('Progress cannot be saved in this browser; it will reset when you close the page.'); return false; } }
+  // Schedules are looked up by own property only, so ids such as "constructor" or "__proto__" behave like any other.
+  const getSched = id => (Object.prototype.hasOwnProperty.call(store.cards, id) ? store.cards[id] : undefined);
+  const setSched = (id, st) => Object.defineProperty(store.cards, id, { value: st, enumerable: true, writable: true, configurable: true });
+  // Reviews are scheduled by local day, and the day rolls over at 04:00 like Anki: before 04:00 it is still yesterday.
+  const ROLLOVER_HOUR = 4;
+  const dayStart = (ts, plusDays) => { const d = new Date(ts); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getHours() < ROLLOVER_HOUR ? 1 : 0) + (plusDays || 0), ROLLOVER_HOUR).getTime(); };
+  // Due means due before the next rollover, so "Due today" and the session queue agree.
+  const dueNow = (c, now) => { const s = getSched(c.id); return !s || s.due < dayStart(now, 1); };
+  function climb(current, rungs) {
+    let k = LADDER.findIndex(v => v > current);
+    k = k < 0 ? LADDER.length - 1 : Math.min(LADDER.length - 1, k + rungs - 1);
+    return LADDER[k];
+  }
+  function updateDueCount() {
+    const now = Date.now();
+    $('due-count').textContent = 'Due today: ' + cards.filter(c => dueNow(c, now)).length;
+  }
+
+  // ---- Session ----------------------------------------------------------------
+  let sess = null;
+  let revealed = false;
+  const shuffleArr = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  const pool = () => { const t = $('tag-filter').value; return cards.filter(c => !t || tagOf(c) === t); };
+  function startSession() {
+    const now = Date.now();
+    const due = [], later = [];
+    pool().forEach(c => (dueNow(c, now) ? due : later).push(c));
+    const byDue = (a, b) => ((getSched(a.id) || {}).due || 0) - ((getSched(b.id) || {}).due || 0);
+    due.sort(byDue); later.sort(byDue);
+    if ($('shuffle').checked) { shuffleArr(due); shuffleArr(later); }
+    const queue = due.concat(later);
+    const wasDue = Object.create(null), isNew = Object.create(null);
+    queue.forEach(c => { const s = getSched(c.id); wasDue[c.id] = dueNow(c, now); isNew[c.id] = !s || !s.reps || !s.interval; });
+    sess = { queue, next: [], round: 1, roundTotal: queue.length, correct: Object.create(null), advanced: Object.create(null), recalled: 0, liveRated: 0, saveFailed: false, wasDue, isNew };
+    renderStudy(false);
+    renderBrowse();
+    updateDueCount();
+  }
+  function renderStudy(focusFront) {
+    revealed = false;
+    const done = !sess.queue.length;
+    $('card').hidden = done;
+    $('done').hidden = !done;
+    if (done) {
+      const n = sess.recalled;
+      $('progress').textContent = 'Round complete.';
+      $('done-text').textContent = pool().length ? 'You recalled ' + n + ' ' + (n === 1 ? 'card' : 'cards') + (REQUIRED > 1 ? ' (new cards ' + REQUIRED + ' times)' : '') + ' in this session. ' + (sess.saveFailed ? 'Review dates were updated but couldn\'t be saved in this browser; they reset when you close the page.' : sess.liveRated > 0 ? 'Their next review dates are saved.' : 'Practice only: no review dates changed.') : 'No cards match this tag.';
+      return;
+    }
+    const c = sess.queue[0];
+    $('front').innerHTML = rich(c.front, false);
+    $('card-tag').textContent = tagOf(c);
+    $('card-type').textContent = c.type ? c.type[0].toUpperCase() + c.type.slice(1) : '';
+    $('card-type').hidden = !c.type;
+    $('answer').value = '';
+    $('answer').disabled = false;
+    $('show').hidden = false;
+    $('back-panel').hidden = true;
+    const pos = sess.roundTotal - sess.queue.length + 1;
+    $('progress').textContent = 'Card ' + pos + ' of ' + sess.roundTotal + ' · ' + (sess.queue.length - 1) + ' left this round' + (sess.round > 1 ? ' · Round ' + sess.round : '');
+    if (focusFront) $('front').focus();
+  }
+  function reveal() {
+    if (!sess || !sess.queue.length || revealed) return;
+    const c = sess.queue[0];
+    revealed = true;
+    const typed = $('answer').value.trim();
+    const typedEl = $('typed');
+    typedEl.textContent = typed || 'Nothing written. Say it aloud next time to commit before you look.';
+    typedEl.classList.toggle('empty', !typed);
+    $('back').innerHTML = (isCloze(c) ? rich(c.front, true) + (c.back ? '<hr>' : '') : '') + rich(c.back, true);
+    $('hint').hidden = !c.hint;
+    $('hint').innerHTML = c.hint ? '<strong>Hint:</strong> ' + rich(c.hint, true) : '';
+    $('answer').disabled = true;
+    $('show').hidden = true;
+    $('back-panel').hidden = false;
+    $('back-panel').focus();
+    $('progress').textContent += ' · How well did you recall it?';
+  }
+  function rate(r) {
+    if (!sess || !sess.queue.length || !revealed) return;
+    const c = sess.queue.shift();
+    const now = Date.now();
+    // A miss is always real evidence, so Again lapses any card and makes it live for the rest of the session.
+    if (r === 'again') sess.wasDue[c.id] = true;
+    const live = sess.wasDue[c.id];
+    const st = getSched(c.id) || { interval: 0, due: 0, reps: 0 };
+    if (r === 'again') {
+      st.interval = 0; st.due = now + 10 * 60000; sess.advanced[c.id] = false;
+      sess.queue.push(c);
+      sess.roundTotal += 1;
+    } else {
+      sess.correct[c.id] = (sess.correct[c.id] || 0) + 1;
+      if (live && !sess.advanced[c.id]) {
+        st.interval = r === 'hard' ? Math.max(1, st.interval / 2) : climb(st.interval, r === 'easy' ? 2 : 1);
+        sess.advanced[c.id] = true;
+      }
+      if (live) st.due = dayStart(now, Math.max(1, Math.ceil(st.interval)));
+      if (sess.correct[c.id] >= (sess.isNew[c.id] ? REQUIRED : 1)) sess.recalled += 1;
+      else sess.next.push(c);
+    }
+    // Cards that were not due when the session began are practice only: their schedule stays as it was.
+    if (live) { st.reps = (st.reps || 0) + 1; st.last = now; setSched(c.id, st); sess.liveRated += 1; if (!save()) sess.saveFailed = true; }
+    if (!sess.queue.length && sess.next.length) {
+      sess.queue = sess.next; sess.next = []; sess.round += 1; sess.roundTotal = sess.queue.length;
+    }
+    updateDueCount();
+    renderStudy(true);
+  }
+  document.querySelectorAll('.rate button').forEach(b => b.addEventListener('click', () => rate(b.dataset.rating)));
+  $('show').addEventListener('click', reveal);
+  $('again-session').addEventListener('click', () => { startSession(); $('front').focus(); });
+  document.addEventListener('keydown', e => {
+    if (e.altKey || $('app').dataset.mode !== 'study' || !sess) return;
+    const t = e.target;
+    const tag = t && t.tagName;
+    if (tag === 'TEXTAREA') { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); reveal(); } return; }
+    if (e.metaKey || e.ctrlKey || tag === 'INPUT' || tag === 'SELECT') return;
+    if ((e.key === ' ' || e.key === 'Enter') && tag !== 'BUTTON' && tag !== 'A') {
+      if (!revealed && sess.queue.length) { e.preventDefault(); reveal(); }
+      return;
+    }
+    const map = { 1: 'again', 2: 'hard', 3: 'good', 4: 'easy' };
+    if (revealed && map[e.key]) { e.preventDefault(); rate(map[e.key]); }
+  });
+
+  // ---- Browse, filter, mode ---------------------------------------------------
+  function renderBrowse() {
+    const list = $('browse-list');
+    list.replaceChildren();
+    pool().forEach((c, k) => {
+      const li = document.createElement('li');
+      li.className = 'bcard';
+      li.innerHTML = '<div class="tagline"><span class="chip"></span>' + (c.type ? '<span class="chip"></span>' : '') + '</div><div class="q"></div><div class="a"></div>' + (c.hint ? '<div class="h"></div>' : '');
+      const chips = li.querySelectorAll('.chip');
+      chips[0].textContent = (k + 1) + '. ' + tagOf(c);
+      if (c.type) chips[1].textContent = c.type;
+      li.querySelector('.q').innerHTML = rich(c.front, true);
+      li.querySelector('.a').innerHTML = rich(c.back, true);
+      if (c.hint) li.querySelector('.h').innerHTML = rich(c.hint, true);
+      list.append(li);
+    });
+  }
+  function setMode(mode) {
+    $('app').dataset.mode = mode;
+    $('mode-study').setAttribute('aria-pressed', String(mode === 'study'));
+    $('mode-browse').setAttribute('aria-pressed', String(mode === 'browse'));
+    notice(mode === 'browse' ? 'Showing all ' + pool().length + ' cards.' : '');
+  }
+  $('mode-study').addEventListener('click', () => setMode('study'));
+  $('mode-browse').addEventListener('click', () => setMode('browse'));
+  const tags = [];
+  cards.forEach(c => { if (!tags.includes(tagOf(c))) tags.push(tagOf(c)); });
+  const filter = $('tag-filter');
+  filter.append(new Option('All tags (' + cards.length + ')', ''));
+  tags.forEach(t => filter.append(new Option(t + ' (' + cards.filter(c => tagOf(c) === t).length + ')', t)));
+  filter.addEventListener('change', () => { startSession(); notice(pool().length + ' cards in this view.'); });
+  $('shuffle').addEventListener('change', startSession);
+  $('reset-progress').addEventListener('click', () => {
+    if (!window.confirm('Reset all saved progress for "' + deck.title + '"? This cannot be undone.')) return;
+    store = { v: 1, cards: {} };
+    try { localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY); } catch (e) { /* storage unavailable */ }
+    startSession();
+    notice('Progress reset.');
+  });
+
+  // ---- Exports ----------------------------------------------------------------
+  const field = s => s.replace(/[\t\r\n]+/g, ' ').trim();
+  const ankiBack = c => transform(c.back, ankiHandlers) + (c.hint ? '<br><i>Hint: ' + transform(c.hint, ankiHandlers) + '</i>' : '');
+  const exportsApi = {
+    quizlet() {
+      return cards.map(c => {
+        const term = field(transform(c.front, plainHandlers(false)));
+        const def = isCloze(c)
+          ? field(transform(c.front, plainHandlers(true)) + (c.back ? ' ' + transform(c.back, plainHandlers(true)) : ''))
+          : field(transform(c.back, plainHandlers(true)));
+        return term + '\t' + (c.hint ? def + ' (Hint: ' + field(transform(c.hint, plainHandlers(true))) + ')' : def);
+      }).join('\n') + '\n';
+    },
+    anki() {
+      const rows = cards.filter(c => !isCloze(c)).map(c => [transform(c.front, ankiHandlers), ankiBack(c), tagOf(c).replace(/\s+/g, '_')].map(field).join('\t'));
+      return '#separator:tab\n#html:true\n#notetype:Basic\n#tags column:3\n' + rows.join('\n') + '\n';
+    },
+    ankiCloze() {
+      const rows = cards.filter(isCloze).map(c => [transform(c.front, ankiHandlers), ankiBack(c), tagOf(c).replace(/\s+/g, '_')].map(field).join('\t'));
+      return '#separator:tab\n#html:true\n#notetype:Cloze\n#tags column:3\n' + rows.join('\n') + '\n';
+    }
+  };
+  window.deckExports = exportsApi;
+  const slug = deck.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'deck';
+  function download(name, text) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notice('Downloaded ' + name + '.');
+  }
+  $('export-quizlet').addEventListener('click', () => download(slug + '-quizlet.txt', exportsApi.quizlet()));
+  $('export-anki').addEventListener('click', () => download(slug + '-anki.txt', exportsApi.anki()));
+  $('export-anki-cloze').addEventListener('click', () => download(slug + '-anki-cloze.txt', exportsApi.ankiCloze()));
+  $('export-anki-cloze').hidden = !cards.some(isCloze);
+  $('export-anki').hidden = !cards.some(c => !isCloze(c));
+
+  // Headless check: render every card off-screen and list the math the engine could not draw.
+  window.deckAudit = () => {
+    const mathErrors = [], rawTeX = [];
+    const box = document.createElement('div');
+    cards.forEach(c => ['front', 'back', 'hint'].forEach(f => {
+      if (!c[f]) return;
+      box.innerHTML = rich(c[f], true);
+      box.querySelectorAll('.math-error').forEach(el => mathErrors.push({ card: c.id, field: f, source: el.textContent }));
+      // TeX left in the text around the math: missing delimiters, a missing closing delimiter, a lost command.
+      const rest = box.cloneNode(true);
+      rest.querySelectorAll('math, .math-error').forEach(el => el.remove());
+      const text = rest.textContent;
+      // Only names the engine knows or common TeX, so a code card's \\n or C:\\Users isn't reported.
+      const named = [...text.matchAll(/\\([A-Za-z]+)/g)].some(m => COMMAND_NAMES.includes(m[1]) || COMMON_TEX.includes(m[1]));
+      // \name{ is TeX; \( or \[ counts only when math-like content follows; ^{ and _{ only after a short symbol
+      // (x, dx, CO, KE, 10), so regex cards ([^{}]) and code templates (report_{year}, {a}_{b}, '{}_{}') stay clean.
+      if (named || /\\[A-Za-z]{2,}\{|\\[([][^)\]]{0,40}?(?:\^|_|=|\\[A-Za-z])|(?<![A-Za-z0-9_])(?:[A-Z][A-Za-z0-9]{0,3}|[a-z]{1,2}|\d+)[\^_]\{/.test(text)) rawTeX.push({ card: c.id, field: f, rawTeX: text.trim() });
+    }));
+    return { cards: cards.length, skipped: deck.skipped.slice(), mathErrors, rawTeX, possibleLostBackslash: deck.warnings.slice() };
+  };
+
+  startSession();
+})();
+</script>
+</body>
+</html>
