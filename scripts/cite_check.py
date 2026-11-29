@@ -45,7 +45,7 @@ PLACEHOLDER_RE = re.compile(
 )
 
 LATEX_CITE_RE = re.compile(
-    r"\\(?:no|parent|text|auto|foot|full|cite|parencite|textcite|autocite|footcite|citep|citet|citealp|citealt|citeauthor|citeyear|cites|parencites|textcites)\w*(?:\[[^\]]*\])*\{([^}]*)\}"
+    r"\\(?:(?:no|paren|text|auto|foot|full|super|smart)?cite[a-zA-Z]*)\*?(?:\[[^\]]*\])*\{([^}]*)\}"
 )
 PANDOC_BRACKET_RE = re.compile(r"\[([^\]]*@[A-Za-z0-9_:.#$%&\-+?<>~/][^\]]*)\]")
 PANDOC_KEY_RE = re.compile(r"(?<![A-Za-z0-9._%+-])@([A-Za-z0-9_][A-Za-z0-9_:.#$%&\-+?<>~/]*)")
@@ -132,7 +132,7 @@ def parse_bibtex(text: str, errors: list[str]) -> list[BibEntry]:
         if ch == "\\":
             escaped = True
             continue
-        if ch == '"' and depth >= 1:
+        if ch == '"' and depth == 1:
             in_quote = not in_quote
             continue
         if not in_quote:
@@ -221,43 +221,67 @@ def parse_bibtex(text: str, errors: list[str]) -> list[BibEntry]:
             fpos += fm.end()
             if fpos >= flen:
                 break
-            if fields_str[fpos] == "{":
-                fpos += 1
-                vstart = fpos
-                vd = 1
-                vesc = False
-                while fpos < flen and vd > 0:
-                    ch = fields_str[fpos]
-                    if vesc:
-                        vesc = False
-                    elif ch == "\\":
-                        vesc = True
-                    elif ch == "{":
-                        vd += 1
-                    elif ch == "}":
-                        vd -= 1
+            parts: list[str] = []
+            while fpos < flen:
+                while fpos < flen and fields_str[fpos] in " \t\r\n":
                     fpos += 1
-                val = fields_str[vstart : fpos - 1].strip()
-            elif fields_str[fpos] == '"':
-                fpos += 1
-                vstart = fpos
-                vesc = False
-                while fpos < flen:
-                    ch = fields_str[fpos]
-                    if vesc:
-                        vesc = False
-                    elif ch == "\\":
-                        vesc = True
-                    elif ch == '"':
+                if fpos >= flen or fields_str[fpos] == ",":
+                    break
+                if fields_str[fpos] == "{":
+                    fpos += 1
+                    vstart = fpos
+                    vd = 1
+                    vesc = False
+                    while fpos < flen and vd > 0:
+                        ch = fields_str[fpos]
+                        if vesc:
+                            vesc = False
+                        elif ch == "\\":
+                            vesc = True
+                        elif ch == "{":
+                            vd += 1
+                        elif ch == "}":
+                            vd -= 1
                         fpos += 1
+                    vend = fpos - 1 if vd == 0 else fpos
+                    parts.append(fields_str[vstart:vend])
+                elif fields_str[fpos] == '"':
+                    fpos += 1
+                    vstart = fpos
+                    vd = 0
+                    vesc = False
+                    vend = flen
+                    while fpos < flen:
+                        ch = fields_str[fpos]
+                        if vesc:
+                            vesc = False
+                        elif ch == "\\":
+                            vesc = True
+                        elif ch == "{":
+                            vd += 1
+                        elif ch == "}" and vd > 0:
+                            vd -= 1
+                        elif ch == '"' and vd == 0:
+                            vend = fpos
+                            fpos += 1
+                            break
+                        fpos += 1
+                    parts.append(fields_str[vstart:vend])
+                else:
+                    vstart = fpos
+                    while fpos < flen and fields_str[fpos] not in ",#\t\r\n ":
+                        fpos += 1
+                    if fpos == vstart:
                         break
+                    parts.append(fields_str[vstart:fpos])
+
+                while fpos < flen and fields_str[fpos] in " \t\r\n":
                     fpos += 1
-                val = fields_str[vstart : fpos - 1].strip()
-            else:
-                vstart = fpos
-                while fpos < flen and fields_str[fpos] not in ",\r\n":
+                if fpos < flen and fields_str[fpos] == "#":
                     fpos += 1
-                val = fields_str[vstart:fpos].strip()
+                    continue
+                break
+            val = "".join(parts).strip()
             fields[fname] = val
 
         entries.append(BibEntry(entry_type=etype, key=key, fields=fields, line=start_line))

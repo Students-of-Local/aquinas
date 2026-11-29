@@ -171,6 +171,63 @@ class TestCiteCheck(unittest.TestCase):
             self.assertEqual(res.errors, [])
             self.assertEqual(res.warnings, [])
 
+    def test_latex_non_cite_macros_ignored_and_starred_cites_matched(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            bib = p / "refs.bib"
+            tex = p / "paper.tex"
+            bib.write_text(
+                "@article{smith2024,\n"
+                "  author = {Smith, Jane},\n"
+                "  title = {Field Study},\n"
+                "  journal = {Journal of Testing},\n"
+                "  year = {2024}\n"
+                "}\n"
+                "@article{jones2023,\n"
+                "  author = {Jones, Lee},\n"
+                "  title = {Methods Note},\n"
+                "  journal = {Journal of Testing},\n"
+                "  year = {2023}\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            tex.write_text(
+                "\\section{\\textbf{Introduction}}\n"
+                "Define \\textit{term} with units $\\text{mg/L}$\\footnote{See appendix.}.\n"
+                "See \\autoref{fig:1} alongside \\citep[p.~1]{smith2024} and \\citet*{smith2024}.\n"
+                "Also \\parencite{smith2024, jones2023} and \\nocite{jones2023}.\n",
+                encoding="utf-8",
+            )
+            res = cite_check.audit(bib, tex)
+            self.assertEqual(res.errors, [], res.errors)
+            self.assertEqual(res.warnings, [], res.warnings)
+            self.assertEqual(set(res.cited_keys), {"smith2024", "jones2023"})
+
+    def test_bibtex_inch_marks_and_hash_concatenation_parse_cleanly(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            bib = p / "refs.bib"
+            bib.write_text(
+                "@article{disk1995,\n"
+                "  author = \"Smith, A.\" # \" and Jones, B.\",\n"
+                "  title = {3.5\" Disk Storage Benchmarks},\n"
+                "  journal = {Systems Review},\n"
+                "  month = jan # \" 1\",\n"
+                "  year = {1995},\n"
+                "  doi = {10.1145/123456.789012}\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            res = cite_check.audit(bib, None)
+            self.assertEqual(res.errors, [], res.errors)
+            self.assertEqual(res.bib_keys, ["disk1995"])
+            entries = cite_check.parse_bibtex(bib.read_text(encoding="utf-8"), [])
+            self.assertEqual(len(entries), 1)
+            self.assertEqual(entries[0].fields["author"], "Smith, A. and Jones, B.")
+            self.assertEqual(entries[0].fields["title"], '3.5" Disk Storage Benchmarks')
+            self.assertEqual(entries[0].fields["month"], "jan 1")
+            self.assertEqual(entries[0].fields["year"], "1995")
+
     def test_missing_citation_key_fails(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             p = Path(td)
@@ -448,6 +505,194 @@ class TestGrantCheck(unittest.TestCase):
             fail_data = json.loads(proc_fail.stdout)
             self.assertFalse(fail_data["ok"])
             self.assertGreaterEqual(fail_data["error_count"], 1)
+
+    def test_max_indirect_rate_enforced_with_indirect_amount_only(self) -> None:
+        pkt = self._sample_packet()
+        pkt["budget"] = {
+            "max_budget": 5000,
+            "max_indirect_rate": 0.10,
+            "indirect_amount": 500,
+            "claimed_total": 4500,
+            "items": [
+                {"name": "Student stipend", "amount": 4000},
+            ],
+        }
+        res = grant_check.audit_packet(pkt, today=dt.date(2026, 11, 29))
+        self.assertTrue(any("max_indirect_rate" in e for e in res.errors), res.errors)
+
+        pkt_zero_base = self._sample_packet()
+        pkt_zero_base["budget"] = {
+            "max_budget": 5000,
+            "max_indirect_rate": 0.10,
+            "indirect_amount": 100,
+            "claimed_total": 4100,
+            "items": [
+                {"name": "Equipment", "amount": 4000, "indirect_exempt": True},
+            ],
+        }
+        res_zero = grant_check.audit_packet(pkt_zero_base, today=dt.date(2026, 11, 29))
+        self.assertTrue(any("zero indirect base" in e for e in res_zero.errors), res_zero.errors)
+
+        pkt_ok = self._sample_packet()
+        pkt_ok["budget"] = {
+            "max_budget": 5000,
+            "max_indirect_rate": 0.10,
+            "indirect_amount": 400,
+            "claimed_total": 4400,
+            "items": [
+                {"name": "Student stipend", "amount": 4000},
+            ],
+        }
+        res_ok = grant_check.audit_packet(pkt_ok, today=dt.date(2026, 11, 29))
+        self.assertEqual(res_ok.errors, [], res_ok.errors)
+
+    def test_prompt_file_and_id_path_traversal_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            outside = root / "secret.txt"
+            outside.write_text("secret content\n", encoding="utf-8")
+            work = root / "packet_dir" / "nested"
+            drafts = work / "drafts"
+            drafts.mkdir(parents=True)
+
+            pkt_abs = self._sample_packet()
+            pkt_abs["prompts"] = [{"id": "abstract", "required": True, "file": "/etc/passwd"}]
+            res_abs = grant_check.audit_packet(pkt_abs, base_dir=work, responses_dir=drafts, today=dt.date(2026, 11, 29))
+            self.assertTrue(any("disallowed path" in e for e in res_abs.errors), res_abs.errors)
+
+            pkt_rel = self._sample_packet()
+            pkt_rel["prompts"] = [{"id": "abstract", "required": True, "file": "../../secret.txt"}]
+            res_rel = grant_check.audit_packet(pkt_rel, base_dir=work, responses_dir=drafts, today=dt.date(2026, 11, 29))
+            self.assertTrue(any("disallowed path" in e for e in res_rel.errors), res_rel.errors)
+
+            pkt_pid = self._sample_packet()
+            pkt_pid["prompts"] = [{"id": "../../secret", "required": True}]
+            res_pid = grant_check.audit_packet(pkt_pid, base_dir=work, responses_dir=drafts, today=dt.date(2026, 11, 29))
+            self.assertTrue(any("path separators or '..'" in e for e in res_pid.errors), res_pid.errors)
+
+            pkt_pid_abs = self._sample_packet()
+            pkt_pid_abs["prompts"] = [{"id": "/etc/passwd", "required": True}]
+            res_pid_abs = grant_check.audit_packet(pkt_pid_abs, base_dir=work, responses_dir=drafts, today=dt.date(2026, 11, 29))
+            self.assertTrue(any("path separators or '..'" in e for e in res_pid_abs.errors), res_pid_abs.errors)
+
+            # Symlink escaping responses_dir is rejected
+            escape_link = drafts / "escape.md"
+            escape_link.symlink_to(outside)
+            pkt_sym = self._sample_packet()
+            pkt_sym["prompts"] = [{"id": "abstract", "required": True, "file": "escape.md"}]
+            res_sym = grant_check.audit_packet(pkt_sym, base_dir=work, responses_dir=drafts, today=dt.date(2026, 11, 29))
+            self.assertTrue(any("escapes allowed directory" in e for e in res_sym.errors), res_sym.errors)
+
+            # Unconfined CWD fallback is dropped when base_dir and responses_dir are None
+            pkt_cwd = self._sample_packet()
+            pkt_cwd["prompts"] = [{"id": "abstract", "required": True, "file": "SKILL.md"}]
+            res_cwd = grant_check.audit_packet(pkt_cwd, base_dir=None, responses_dir=None, today=dt.date(2026, 11, 29))
+            self.assertTrue(any("without base_dir or responses_dir" in e for e in res_cwd.errors), res_cwd.errors)
+
+            # Explicit CLI --response override outside base_dir remains allowed
+            pkt_override = self._sample_packet()
+            pkt_override["prompts"] = [{"id": "abstract", "required": True, "max_words": 20}]
+            res_ovr = grant_check.audit_packet(
+                pkt_override,
+                base_dir=work,
+                responses_dir=drafts,
+                response_overrides={"abstract": outside},
+                today=dt.date(2026, 11, 29),
+            )
+            self.assertEqual(res_ovr.errors, [], res_ovr.errors)
+
+    def test_malformed_packet_values_and_unused_response_exit_cleanly(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            extra = p / "extra.md"
+            extra.write_text("Unused override text.\n", encoding="utf-8")
+
+            cases: list[tuple[str, dict[str, object], list[str]]] = [
+                ("null_fields", {"fields": None, "required_fields": ["applicant_name"]}, []),
+                (
+                    "nan_amount",
+                    {"budget": {"items": [{"name": "Stipend", "amount": "NaN"}]}},
+                    [],
+                ),
+                (
+                    "inf_amount",
+                    {"budget": {"items": [{"name": "Stipend", "amount": "Infinity"}]}},
+                    [],
+                ),
+                (
+                    "huge_exp",
+                    {"budget": {"max_budget": "1e1000", "items": [{"name": "Stipend", "amount": "1e1000"}]}},
+                    [],
+                ),
+                (
+                    "bool_max_words",
+                    {"prompts": [{"id": "abstract", "text": "Hello world.", "max_words": True}]},
+                    [],
+                ),
+                (
+                    "str_max_words",
+                    {"prompts": [{"id": "abstract", "text": "Hello world.", "max_words": "500 words"}]},
+                    [],
+                ),
+                (
+                    "unused_response",
+                    {"prompts": [{"id": "abstract", "text": "Hello world.", "max_words": 20}]},
+                    ["--response", f"bogus={extra}"],
+                ),
+            ]
+
+            for label, payload, extra_args in cases:
+                with self.subTest(case=label):
+                    spec_path = p / f"{label}.json"
+                    spec_path.write_text(json.dumps(payload), encoding="utf-8")
+                    proc = subprocess.run(
+                        [
+                            sys.executable,
+                            str(REPO_ROOT / "scripts/grant_check.py"),
+                            str(spec_path),
+                            "--today",
+                            "2026-11-29",
+                            "--json",
+                            *extra_args,
+                        ],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    self.assertEqual(proc.returncode, 1, f"{label}: stderr={proc.stderr!r} stdout={proc.stdout!r}")
+                    self.assertNotIn("Traceback", proc.stderr)
+                    data = json.loads(proc.stdout)
+                    self.assertFalse(data["ok"])
+                    self.assertGreaterEqual(data["error_count"], 1)
+
+
+class TestMakeSlidesPdf(unittest.TestCase):
+    def test_missing_output_arg_exits_2_and_help_exits_0(self) -> None:
+        script = str(REPO_ROOT / "scripts/make_slides_pdf.py")
+        proc_missing = subprocess.run(
+            [sys.executable, script, "deck.html"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc_missing.returncode, 2)
+
+        proc_none = subprocess.run(
+            [sys.executable, script],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc_none.returncode, 2)
+
+        for flag in ("-h", "--help"):
+            proc_help = subprocess.run(
+                [sys.executable, script, flag],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc_help.returncode, 0, flag)
 
 
 if __name__ == "__main__":

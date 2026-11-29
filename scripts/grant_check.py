@@ -26,7 +26,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass, field
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import Decimal, DecimalException, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
 
@@ -76,14 +76,69 @@ def _to_decimal(val: Any, label: str, errors: list[str]) -> Decimal | None:
         errors.append(f"Invalid numeric value for {label}: {val!r}")
         return None
     try:
-        return Decimal(str(val))
+        dec = Decimal(str(val))
     except (InvalidOperation, ValueError):
         errors.append(f"Invalid numeric value for {label}: {val!r}")
         return None
+    if not dec.is_finite():
+        errors.append(f"Non-finite numeric value for {label}: {val!r}")
+        return None
+    return dec
 
 
-def _round_money(val: Decimal) -> Decimal:
-    return val.quantize(PENNY, rounding=ROUND_HALF_UP)
+def _round_money(
+    val: Decimal,
+    label: str = "monetary value",
+    errors: list[str] | None = None,
+) -> Decimal | None:
+    if not val.is_finite():
+        if errors is not None:
+            errors.append(f"Non-finite monetary value for {label}: {val}")
+        return None
+    try:
+        return val.quantize(PENNY, rounding=ROUND_HALF_UP)
+    except (InvalidOperation, DecimalException):
+        if errors is not None:
+            errors.append(f"Monetary value out of range for {label}: {val}")
+        return None
+
+
+def _mul_money(a: Decimal, b: Decimal, label: str, errors: list[str]) -> Decimal | None:
+    try:
+        product = a * b
+    except (InvalidOperation, DecimalException):
+        errors.append(f"Monetary calculation overflow for {label}")
+        return None
+    return _round_money(product, label, errors)
+
+
+def _to_int_limit(val: Any, label: str, errors: list[str]) -> int | None:
+    if val is None:
+        return None
+    if isinstance(val, bool):
+        errors.append(f"Invalid integer limit for {label}: {val!r}")
+        return None
+    if isinstance(val, int):
+        if val < 0:
+            errors.append(f"Negative integer limit for {label}: {val}")
+            return None
+        return val
+    if isinstance(val, str):
+        s = val.strip()
+        if s.isdigit():
+            return int(s)
+        errors.append(f"Invalid integer limit for {label}: {val!r}")
+        return None
+    errors.append(f"Invalid integer limit for {label}: {val!r}")
+    return None
+
+
+def _is_safe_prompt_id_filename(prompt_id: str) -> bool:
+    if not prompt_id or prompt_id in {".", ".."}:
+        return False
+    if "/" in prompt_id or "\\" in prompt_id or ".." in prompt_id:
+        return False
+    return True
 
 
 def _scan_text_hygiene(
@@ -131,17 +186,28 @@ def _resolve_prompt_text(
         return rp.read_text(encoding="utf-8")
 
     if "file" in entry and entry["file"]:
-        raw_path = Path(str(entry["file"]))
-        candidates: list[Path] = []
-        if raw_path.is_absolute():
-            candidates.append(raw_path)
-        else:
-            if responses_dir is not None:
-                candidates.append(responses_dir / raw_path)
-            if base_dir is not None:
-                candidates.append(base_dir / raw_path)
-            candidates.append(raw_path)
-        for cand in candidates:
+        raw_str = str(entry["file"])
+        raw_path = Path(raw_str)
+        norm_parts = Path(raw_str.replace("\\", "/")).parts
+        if raw_path.is_absolute() or raw_str.startswith(("/", "\\")) or ".." in norm_parts:
+            errors.append(
+                f"Prompt '{prompt_id}': disallowed path outside allowed directory: {entry['file']!r}"
+            )
+            return ""
+        roots = [r for r in (responses_dir, base_dir) if r is not None]
+        if not roots:
+            errors.append(
+                f"Prompt '{prompt_id}': cannot resolve relative file without base_dir or responses_dir: {entry['file']!r}"
+            )
+            return ""
+        for root in roots:
+            root_resolved = root.resolve()
+            cand = (root / raw_path).resolve()
+            if not cand.is_relative_to(root_resolved):
+                errors.append(
+                    f"Prompt '{prompt_id}': referenced file escapes allowed directory: {entry['file']!r}"
+                )
+                return ""
             if cand.is_file():
                 return cand.read_text(encoding="utf-8")
         errors.append(f"Prompt '{prompt_id}': referenced file not found: {entry['file']}")
@@ -151,8 +217,20 @@ def _resolve_prompt_text(
         return str(entry["text"])
 
     if responses_dir is not None:
+        if not _is_safe_prompt_id_filename(prompt_id):
+            errors.append(
+                f"Prompt '{prompt_id}': prompt id contains path separators or '..' and cannot be used for file lookup"
+            )
+            return ""
+        root_resolved = responses_dir.resolve()
         for ext in (".md", ".txt"):
-            cand = responses_dir / f"{prompt_id}{ext}"
+            raw_cand = responses_dir / f"{prompt_id}{ext}"
+            cand = raw_cand.resolve()
+            if not cand.is_relative_to(root_resolved):
+                errors.append(
+                    f"Prompt '{prompt_id}': response file escapes responses_dir: {raw_cand.name}"
+                )
+                return ""
             if cand.is_file():
                 return cand.read_text(encoding="utf-8")
 
@@ -202,7 +280,7 @@ def _audit_budget(budget: dict[str, Any], result: AuditResult, dash_policy: str)
                 result.errors.append(f"Budget item '{name}' has negative quantity or unit_cost")
                 has_item_error = True
                 continue
-            amt = _round_money(q * uc)
+            amt = _mul_money(q, uc, f"budget item '{name}' amount", result.errors)
         else:
             result.errors.append(f"Budget item '{name}' missing 'amount' (or 'quantity' and 'unit_cost')")
             has_item_error = True
@@ -217,6 +295,11 @@ def _audit_budget(budget: dict[str, Any], result: AuditResult, dash_policy: str)
             has_item_error = True
             continue
 
+        amt_rounded = _round_money(amt, f"budget item '{name}' amount", result.errors)
+        if amt_rounded is None:
+            has_item_error = True
+            continue
+
         if "quantity" in item and "unit_cost" in item and "amount" in item:
             q = _to_decimal(item["quantity"], f"budget item '{name}' quantity", result.errors)
             uc = _to_decimal(item["unit_cost"], f"budget item '{name}' unit_cost", result.errors)
@@ -224,78 +307,126 @@ def _audit_budget(budget: dict[str, Any], result: AuditResult, dash_policy: str)
                 if q < 0 or uc < 0:
                     result.errors.append(f"Budget item '{name}' has negative quantity or unit_cost")
                 else:
-                    expected_line = _round_money(q * uc)
-                    if abs(_round_money(amt) - expected_line) > PENNY:
+                    expected_line = _mul_money(q, uc, f"budget item '{name}' line total", result.errors)
+                    if expected_line is not None and abs(amt_rounded - expected_line) > PENNY:
                         result.errors.append(
                             f"Budget item '{name}' math mismatch: quantity ({q}) * unit_cost ({uc}) = {expected_line}, got amount {amt}"
                         )
 
-        amt_rounded = _round_money(amt)
-        direct_total += amt_rounded
+        direct_total_next = _round_money(direct_total + amt_rounded, "budget.direct_total", result.errors)
+        if direct_total_next is None:
+            has_item_error = True
+            continue
+        direct_total = direct_total_next
         if not item.get("indirect_exempt", False):
-            indirect_base += amt_rounded
+            indirect_base_next = _round_money(indirect_base + amt_rounded, "budget.indirect_base", result.errors)
+            if indirect_base_next is None:
+                has_item_error = True
+                continue
+            indirect_base = indirect_base_next
 
     indirect_amount = Decimal("0.00")
     indirect_rate_dec: Decimal | None = None
+    max_ir_dec: Decimal | None = None
+
+    if "max_indirect_rate" in budget and budget["max_indirect_rate"] is not None:
+        max_ir_dec = _to_decimal(budget["max_indirect_rate"], "budget.max_indirect_rate", result.errors)
+        if max_ir_dec is not None and max_ir_dec < 0:
+            result.errors.append(f"Budget max_indirect_rate cannot be negative: {max_ir_dec}")
+            max_ir_dec = None
 
     if "indirect_rate" in budget and budget["indirect_rate"] is not None:
         indirect_rate_dec = _to_decimal(budget["indirect_rate"], "budget.indirect_rate", result.errors)
         if indirect_rate_dec is not None:
             if indirect_rate_dec < 0:
                 result.errors.append(f"Budget indirect_rate cannot be negative: {indirect_rate_dec}")
-            if "max_indirect_rate" in budget and budget["max_indirect_rate"] is not None:
-                max_ir = _to_decimal(budget["max_indirect_rate"], "budget.max_indirect_rate", result.errors)
-                if max_ir is not None and indirect_rate_dec > max_ir:
-                    result.errors.append(
-                        f"Budget indirect_rate ({indirect_rate_dec}) exceeds max_indirect_rate ({max_ir})"
-                    )
-            indirect_amount = _round_money(indirect_base * indirect_rate_dec)
+            if max_ir_dec is not None and indirect_rate_dec > max_ir_dec:
+                result.errors.append(
+                    f"Budget indirect_rate ({indirect_rate_dec}) exceeds max_indirect_rate ({max_ir_dec})"
+                )
+            computed_ind = _mul_money(indirect_base, indirect_rate_dec, "budget.indirect_rate", result.errors)
+            if computed_ind is not None:
+                indirect_amount = computed_ind
+            else:
+                has_item_error = True
 
     if "indirect_amount" in budget and budget["indirect_amount"] is not None:
         claimed_indirect = _to_decimal(budget["indirect_amount"], "budget.indirect_amount", result.errors)
         if claimed_indirect is not None:
             if claimed_indirect < 0:
                 result.errors.append(f"Budget indirect_amount cannot be negative: {claimed_indirect}")
-            elif indirect_rate_dec is not None:
-                if abs(_round_money(claimed_indirect) - indirect_amount) > PENNY:
-                    result.errors.append(
-                        f"Budget indirect_amount mismatch: expected {indirect_amount} "
-                        f"({indirect_rate_dec} * {indirect_base}), got {claimed_indirect}"
-                    )
             else:
-                indirect_amount = _round_money(claimed_indirect)
+                claimed_ind_rounded = _round_money(claimed_indirect, "budget.indirect_amount", result.errors)
+                if claimed_ind_rounded is None:
+                    has_item_error = True
+                elif indirect_rate_dec is not None:
+                    if abs(claimed_ind_rounded - indirect_amount) > PENNY:
+                        result.errors.append(
+                            f"Budget indirect_amount mismatch: expected {indirect_amount} "
+                            f"({indirect_rate_dec} * {indirect_base}), got {claimed_indirect}"
+                        )
+                else:
+                    indirect_amount = claimed_ind_rounded
+                    if max_ir_dec is not None:
+                        if indirect_base == 0 and claimed_indirect > 0:
+                            result.errors.append(
+                                f"Budget indirect_amount ({claimed_ind_rounded}) exceeds max_indirect_rate "
+                                f"({max_ir_dec}) on zero indirect base"
+                            )
+                        else:
+                            max_allowed_ind = _mul_money(
+                                indirect_base, max_ir_dec, "budget.max_indirect_rate", result.errors
+                            )
+                            if max_allowed_ind is not None and claimed_ind_rounded > max_allowed_ind:
+                                result.errors.append(
+                                    f"Budget indirect_amount ({claimed_ind_rounded}) exceeds max_indirect_rate "
+                                    f"cap ({max_allowed_ind} = {max_ir_dec} * {indirect_base})"
+                                )
 
-    computed_total = _round_money(direct_total + indirect_amount)
+    computed_total_opt = _round_money(direct_total + indirect_amount, "budget.computed_total", result.errors)
+    if computed_total_opt is None:
+        has_item_error = True
+        computed_total = Decimal("0.00")
+    else:
+        computed_total = computed_total_opt
 
     claimed_key = "claimed_total" if "claimed_total" in budget else ("total" if "total" in budget else None)
-    claimed_total_dec: Decimal | None = None
+    claimed_total_rounded: Decimal | None = None
     if claimed_key is not None and budget[claimed_key] is not None:
         claimed_total_dec = _to_decimal(budget[claimed_key], f"budget.{claimed_key}", result.errors)
         if claimed_total_dec is not None:
             if claimed_total_dec < 0:
                 result.errors.append(f"Budget {claimed_key} cannot be negative: {claimed_total_dec}")
-            elif not has_item_error and abs(_round_money(claimed_total_dec) - computed_total) > PENNY:
-                result.errors.append(
-                    f"Budget total mismatch: items + indirect = {computed_total}, but {claimed_key} = {claimed_total_dec}"
-                )
+            else:
+                claimed_total_rounded = _round_money(claimed_total_dec, f"budget.{claimed_key}", result.errors)
+                if (
+                    claimed_total_rounded is not None
+                    and not has_item_error
+                    and abs(claimed_total_rounded - computed_total) > PENNY
+                ):
+                    result.errors.append(
+                        f"Budget total mismatch: items + indirect = {computed_total}, but {claimed_key} = {claimed_total_dec}"
+                    )
 
-    max_budget_dec: Decimal | None = None
+    max_budget_rounded: Decimal | None = None
     if "max_budget" in budget and budget["max_budget"] is not None:
         max_budget_dec = _to_decimal(budget["max_budget"], "budget.max_budget", result.errors)
         if max_budget_dec is not None:
             if max_budget_dec < 0:
                 result.errors.append(f"Budget max_budget cannot be negative: {max_budget_dec}")
-            elif computed_total > _round_money(max_budget_dec):
-                result.errors.append(
-                    f"Budget total ({computed_total}) exceeds max_budget ({_round_money(max_budget_dec)})"
-                )
+            else:
+                max_budget_rounded = _round_money(max_budget_dec, "budget.max_budget", result.errors)
+                if max_budget_rounded is not None and computed_total > max_budget_rounded:
+                    result.errors.append(
+                        f"Budget total ({computed_total}) exceeds max_budget ({max_budget_rounded})"
+                    )
 
     result.budget_summary = {
         "direct_total": float(direct_total),
         "indirect_amount": float(indirect_amount),
         "computed_total": float(computed_total),
-        "claimed_total": float(claimed_total_dec) if claimed_total_dec is not None else None,
-        "max_budget": float(max_budget_dec) if max_budget_dec is not None else None,
+        "claimed_total": float(claimed_total_rounded) if claimed_total_rounded is not None else None,
+        "max_budget": float(max_budget_rounded) if max_budget_rounded is not None else None,
         "item_count": len(items),
     }
 
@@ -324,8 +455,10 @@ def audit_packet(
             _scan_text_hygiene(val, meta_key, dash_policy, result.errors, result.warnings)
 
     # 2. Required fields and form fields check
-    fields_obj = packet.get("fields", {})
-    if fields_obj is not None and not isinstance(fields_obj, dict):
+    fields_obj = packet.get("fields")
+    if fields_obj is None:
+        fields_obj = {}
+    elif not isinstance(fields_obj, dict):
         result.errors.append("'fields' must be a JSON object")
         fields_obj = {}
 
@@ -375,10 +508,10 @@ def audit_packet(
 
     # 4. Prompt responses check (required, word/char limits, placeholders, dashes)
     prompts = packet.get("prompts", [])
+    seen_ids: set[str] = set()
     if not isinstance(prompts, list):
         result.errors.append("'prompts' must be a list")
     else:
-        seen_ids: set[str] = set()
         for idx, entry in enumerate(prompts, 1):
             if not isinstance(entry, dict):
                 result.errors.append(f"Prompt entry #{idx} must be an object")
@@ -396,10 +529,10 @@ def audit_packet(
             words = len(stripped.split()) if stripped else 0
             chars = len(stripped) if count_spaces else len(re.sub(r"\s+", "", stripped))
 
-            max_words = entry.get("max_words")
-            min_words = entry.get("min_words")
-            max_chars = entry.get("max_chars")
-            min_chars = entry.get("min_chars")
+            max_words = _to_int_limit(entry.get("max_words"), f"prompt '{pid}' max_words", result.errors)
+            min_words = _to_int_limit(entry.get("min_words"), f"prompt '{pid}' min_words", result.errors)
+            max_chars = _to_int_limit(entry.get("max_chars"), f"prompt '{pid}' max_chars", result.errors)
+            min_chars = _to_int_limit(entry.get("min_chars"), f"prompt '{pid}' min_chars", result.errors)
 
             result.prompts.append(
                 {
@@ -421,22 +554,28 @@ def audit_packet(
             if stripped:
                 _scan_text_hygiene(text, f"prompt '{pid}'", dash_policy, result.errors, result.warnings)
 
-            if max_words is not None and words > int(max_words):
+            if max_words is not None and words > max_words:
                 result.errors.append(
-                    f"Prompt '{pid}' exceeds max_words: {words} > {int(max_words)}"
+                    f"Prompt '{pid}' exceeds max_words: {words} > {max_words}"
                 )
-            if min_words is not None and stripped and words < int(min_words):
+            if min_words is not None and stripped and words < min_words:
                 result.errors.append(
-                    f"Prompt '{pid}' is below min_words: {words} < {int(min_words)}"
+                    f"Prompt '{pid}' is below min_words: {words} < {min_words}"
                 )
-            if max_chars is not None and chars > int(max_chars):
+            if max_chars is not None and chars > max_chars:
                 result.errors.append(
-                    f"Prompt '{pid}' exceeds max_chars: {chars} > {int(max_chars)}"
+                    f"Prompt '{pid}' exceeds max_chars: {chars} > {max_chars}"
                 )
-            if min_chars is not None and stripped and chars < int(min_chars):
+            if min_chars is not None and stripped and chars < min_chars:
                 result.errors.append(
-                    f"Prompt '{pid}' is below min_chars: {chars} < {int(min_chars)}"
+                    f"Prompt '{pid}' is below min_chars: {chars} < {min_chars}"
                 )
+
+    for override_id in sorted(overrides):
+        if override_id not in seen_ids:
+            result.errors.append(
+                f"Unused --response override: prompt id '{override_id}' not found in packet"
+            )
 
     # 5. Budget check
     if "budget" in packet and packet["budget"] is not None:

@@ -12,5 +12,5 @@ from pathlib import Path
 
 if len(sys.argv) < 3 or sys.argv[1] in ("-h", "--help"):
     print(__doc__)
-    sys.exit(0 if len(sys.argv) > 1 else 2)
+    sys.exit(0 if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help") else 2)
 sys.exit(subprocess.call([sys.executable, str(Path(__file__).with_name("make_pdf.py")), *sys.argv[1:]]))

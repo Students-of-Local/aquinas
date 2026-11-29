@@ -16,7 +16,7 @@ description: >-
 
 # Aquinas
 
-Version 1.1.0 | https://github.com/Students-of-Local/aquinas | MIT
+Version 1.1.1 | https://github.com/Students-of-Local/aquinas | MIT
 
 Aquinas is a complete open-source academic research, scholarly writing, grant and scholarship application, presentation, citation, open-source discovery, and Socratic learning suite. It combines and supersedes the Myelinate study suite with deep academic research, research reporting, citation hygiene, academic presentations, writing craft, grants and scholarships preparation, and open textbook/media sourcing.
 
