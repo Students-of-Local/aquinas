@@ -1,7 +1,7 @@
 {
   "name": "aquinas",
-  "version": "1.0.0",
-  "description": "Open-source academic research, scholarly writing, citation hygiene, academic presentations, open textbook and anatomy source discovery, and Socratic tutoring and study skill suite.",
+  "version": "1.1.0",
+  "description": "Open-source academic research, scholarly writing, grants and scholarships, citation hygiene, academic presentations, open textbook and anatomy source discovery, and Socratic tutoring and study skill suite.",
   "author": {
     "name": "Students of Local",
     "url": "https://github.com/Students-of-Local"
@@ -12,8 +12,8 @@
   "skills": "./skills",
   "interface": {
     "displayName": "Aquinas",
-    "shortDescription": "Academic research, writing, citations, slides, and Socratic study",
-    "longDescription": "Open-source academic research, scholarly writing, citation hygiene, academic presentations, open textbook and anatomy source discovery, and Socratic tutoring and study skill suite. Combines deep primary-source research, IMRaD reporting, 12+ citation styles with deterministic BibTeX checking, conference and teaching slide decks, academic writing diagnostics, open textbooks and anatomy atlases, and the complete Socratic learning suite.",
+    "shortDescription": "Academic research, writing, grants, citations, slides, and Socratic study",
+    "longDescription": "Open-source academic research, scholarly writing, grants and scholarships, citation hygiene, academic presentations, open textbook and anatomy source discovery, and Socratic tutoring and study skill suite. Combines deep primary-source research, IMRaD reporting, 12+ citation styles with deterministic BibTeX checking, conference and teaching slide decks, academic writing diagnostics, vetted grant and scholarship packet auditing, open textbooks and anatomy atlases, and the complete Socratic learning suite.",
     "developerName": "Students of Local",
     "category": "Education & Research",
     "capabilities": [

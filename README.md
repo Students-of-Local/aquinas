@@ -2,7 +2,7 @@
 
 An open-source academic research, scholarly writing, citation, presentation, open-source discovery, and Socratic learning skill suite for AI coding and chat assistants.
 
-Aquinas combines and supersedes [`Students-of-Local/myelinate`](https://github.com/Students-of-Local/myelinate), unifying the complete 21-skill Socratic study suite with 6 new academic research, reporting, citation, presentation, writing, and open-source discovery skills plus deterministic Python checkers.
+Aquinas combines and supersedes [`Students-of-Local/myelinate`](https://github.com/Students-of-Local/myelinate), unifying the complete 21-skill Socratic study suite with 7 academic research, reporting, citation, presentation, writing, grants/scholarships, and open-source discovery skills (29 skills total including the `aquinas` router) plus deterministic Python checkers.
 
 ## What Aquinas covers
 
@@ -11,6 +11,7 @@ Aquinas combines and supersedes [`Students-of-Local/myelinate`](https://github.c
 - **Citations and bibliography hygiene (`citations` + `scripts/cite_check.py`)**: exact formatting rules and examples for APA 7th, MLA 9th, Chicago 17th/18th (Notes-Bibliography and Author-Date), IEEE, AMA 11th, Vancouver/ICMJE, Harvard, Turabian, ACS, CSE, Bluebook, OSCOLA, and BibTeX/BibLaTeX/CSL/Zotero, backed by a stdlib Python auditor.
 - **Academic presentations and teaching decks (`presentations`)**: conference talks, thesis/dissertation defenses, seminar talks, journal clubs, academic posters (assertion-evidence design, timing budgets, Q&A backup slides), and retrieval-driven HTML/PDF teaching decks.
 - **Academic writing craft (`writing`)**: reverse outlining, claim-evidence-warrant audits, citation-passage checks, AI-slop cleanup, peer-review rebuttals, grant proposals, thesis architecture, and LaTeX/Typst/Pandoc/Quarto build hygiene, with strict non-ghostwriting integrity on graded work.
+- **Grants, fellowships, and scholarships (`grants-scholarships` + `scripts/grant_check.py`)**: scam-filtered funding discovery (institutional, local, state, society, federal Grants.gov/NIH/NSF/NEH/DoD/DOE, major fellowships, private foundations), rubric and form-field decoding, authentic essay drafting, budget and F&A checks, recommender brag sheets, deterministic packet auditing, and a hard stop before personal submission.
 - **Open academic sources (`open-sources`)**: license-explicit catalog of free textbooks, primary classics, anatomy and histology atlases (Michigan Histology, BlueLink, OpenStax A&P 2e, Wikimedia Commons, Servier Medical Art, BodyParts3D, Visible Human, Open-i, Radiopaedia, CDC PHIL), museums, scientific SVG libraries, and open research datasets.
 - **Complete Socratic study suite (21 sub-skills)**: course tutoring, homework coaching (never writing submittable answers), self-directed teaching, code comprehension, interactive learning labs, printable practice tests, FSRS-lite flashcards, study games, mnemonics, exam study plans, media vetting, active video learning, narrated teaching videos, exam debriefs, progress tracking, teacher prep, and independent verification.
 
@@ -49,6 +50,7 @@ Paste the contents of [`SKILL.md`](SKILL.md) (and any sub-skill file you need fr
 | `citations` | Formatting across 12+ styles, BibTeX/Zotero, and `cite_check.py` audits | `skills/citations/SKILL.md` |
 | `presentations` | Conference talks, defenses, posters, and retrieval teaching slide decks | `skills/presentations/SKILL.md` |
 | `writing` | Academic draft diagnostics, peer-review rebuttals, grants, LaTeX/Typst | `skills/writing/SKILL.md` |
+| `grants-scholarships` | Funding discovery, vetting, rubric decoding, essays, budgets, and `grant_check.py` audits | `skills/grants-scholarships/SKILL.md` |
 | `open-sources` | Open textbooks, anatomy/histology atlases, museums, and open datasets | `skills/open-sources/SKILL.md` |
 
 ### Study and tutoring suite
@@ -87,6 +89,9 @@ python3 scripts/check.py
 
 # Audit a BibTeX bibliography and Markdown/LaTeX manuscript
 python3 scripts/cite_check.py --bib references.bib --manuscript paper.md
+
+# Audit a scholarship, fellowship, or research grant application packet
+python3 scripts/grant_check.py packet.json
 
 # Run the unit test suite
 python3 -m unittest discover -s tests

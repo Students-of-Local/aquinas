@@ -6,17 +6,19 @@ description: >-
   or teaching slide decks, formatting or checking citations and bibliographies
   (APA, MLA, Chicago, IEEE, AMA, Vancouver, Harvard, BibTeX), reviewing or
   improving academic writing (essays, papers, theses, peer-review rebuttals,
-  grants, LaTeX, Typst), finding open textbooks, anatomy or histology atlases,
-  and licensed academic media, or studying, tutoring, coaching homework,
-  preparing for exams, building flashcards, interactive labs, study plans, or
-  tracking learning progress, even if only a plan or quick check is wanted.
+  grants, LaTeX, Typst), finding, vetting, tracking, preparing, or checking
+  academic scholarships, fellowships, and research or project grants, finding
+  open textbooks, anatomy or histology atlases, and licensed academic media, or
+  studying, tutoring, coaching homework, preparing for exams, building
+  flashcards, interactive labs, study plans, or tracking learning progress,
+  even if only a plan or quick check is wanted.
 ---
 
 # Aquinas
 
-Version 1.0.0 | https://github.com/Students-of-Local/aquinas | MIT
+Version 1.1.0 | https://github.com/Students-of-Local/aquinas | MIT
 
-Aquinas is a complete open-source academic research, scholarly writing, presentation, citation, open-source discovery, and Socratic learning suite. It combines and supersedes the Myelinate study suite with deep academic research, research reporting, citation hygiene, academic presentations, writing craft, and open textbook/media sourcing.
+Aquinas is a complete open-source academic research, scholarly writing, grant and scholarship application, presentation, citation, open-source discovery, and Socratic learning suite. It combines and supersedes the Myelinate study suite with deep academic research, research reporting, citation hygiene, academic presentations, writing craft, grants and scholarships preparation, and open textbook/media sourcing.
 
 This file routes every academic and learning request to the right sub-skill and holds the shared rules that govern all of them. It works standalone in plain chat or installed as a plugin across Claude Code, Antigravity, Cursor, and Codex.
 
@@ -24,7 +26,7 @@ This file routes every academic and learning request to the right sub-skill and 
 
 1. Identify the user's actual task from the Route table (§1) and load the matching `skills/<name>/SKILL.md` directly by path (not only by skill name, because other installed skills may share short names like `research` or `verify`).
 2. Keep the boundary clean:
-   - **Academic research, reporting, citations, presentations, writing review, open sources:** deliver rigorous, primary-source-verified academic work directly (respecting the graded-coursework boundary in §2.2).
+   - **Academic research, reporting, citations, presentations, writing review, grants/scholarships, open sources:** deliver rigorous, primary-source-verified academic work directly (respecting the graded-coursework boundary in §2.2 and never submitting applications autonomously).
    - **Studying, tutoring, and skill building:** follow Socratic learning rules (§2.3) so the learner does the thinking and leaves more capable, not more dependent.
    - **No false starts:** ordinary software delivery or non-academic work stays outside Aquinas unless the user explicitly asks to learn from it.
 3. Start the work immediately. Do not summarize the repository back to the user or announce internal skill names unless asked.
@@ -40,6 +42,7 @@ This file routes every academic and learning request to the right sub-skill and 
 | Citation formatting and bibliography conversion (APA 7th, MLA 9th, Chicago 17th/18th NB & AD, IEEE, AMA 11th, Vancouver, Harvard, Turabian, ACS, CSE, Bluebook, OSCOLA, BibTeX/BibLaTeX/CSL/Zotero), `.bib`/manuscript audits | **citations** | `skills/citations/SKILL.md` |
 | Conference talks, thesis/dissertation defenses, seminar talks, lab meetings, journal clubs, academic posters, OR retrieval-driven teaching/study slide decks (HTML/PDF/Beamer/Quarto/PPTX) | **presentations** | `skills/presentations/SKILL.md` |
 | Checking, diagnosing, and improving academic writing (essays, papers, theses, abstracts, claim-evidence-warrant, AI-slop cleanup), peer-review rebuttals, grant/fellowship proposals, LaTeX/Typst/Pandoc/Quarto builds | **writing** | `skills/writing/SKILL.md` |
+| Finding, vetting, and tracking scholarships, fellowships, and research/project grants, decoding funder rubrics and formatting specs, filling out forms, drafting statements, budgets, and recommender brag sheets, auditing packets before personal submission | **grants-scholarships** | `skills/grants-scholarships/SKILL.md` |
 | Free/open textbooks, primary classic texts, anatomy and histology photos/atlases, scientific icons, museum collections, open research datasets, license and TASL attribution checks | **open-sources** | `skills/open-sources/SKILL.md` |
 
 ### Studying, Tutoring, and Active Learning (Combined Study Suite)
@@ -68,12 +71,18 @@ This file routes every academic and learning request to the right sub-skill and 
 | Teachers, professors, or trainers preparing lesson plans, rubrics, and quizzes for their students | **teacher** | `skills/teacher/SKILL.md` |
 | Independent accuracy, citation, and alignment verification before shipping high-stakes material | **verify** | `skills/verify/SKILL.md` |
 
+### Typical Multi-Skill Flows
+
+- **Research to publication:** `skills/research/SKILL.md` -> `skills/research-report/SKILL.md` -> `skills/citations/SKILL.md` + `scripts/cite_check.py` -> `skills/writing/SKILL.md` -> `skills/verify/SKILL.md`.
+- **Grants, fellowships, and scholarships:** `skills/grants-scholarships/SKILL.md` (`references/funding-sources.md`, `templates/funding-tracker.md`) -> `skills/writing/SKILL.md` -> `skills/citations/SKILL.md` (when citing literature) -> `scripts/grant_check.py` -> applicant personal review and submission.
+- **Course study and exam prep:** `skills/tutor/SKILL.md` -> `skills/study-plan/SKILL.md` -> `skills/flashcards/SKILL.md` or `skills/lab/SKILL.md` -> `skills/assess/SKILL.md` -> `skills/debrief/SKILL.md`.
+
 ### Shared References, Templates, and Scripts (Repository Root)
 
-- **Academic references:** `references/citation-formats.md`, `references/academic-writing-checklist.md`, `references/latex-typst-guide.md`, `references/open-academic-sources.md`, `references/research-method.md`, `references/skill-map.md`.
+- **Academic references:** `references/citation-formats.md`, `references/academic-writing-checklist.md`, `references/latex-typst-guide.md`, `references/funding-sources.md`, `references/open-academic-sources.md`, `references/research-method.md`, `references/skill-map.md`.
 - **Learning references:** `references/how-the-mind-learns.md`, `references/teaching-methods.md`, `references/subject-playbooks.md`, `references/visual-teaching.md`, `references/media-sources.md`, `references/evidence.md`, `references/first-session.md`, `references/personalization.md`, `references/learn-anything.md`, `references/learner-record.md`, `references/inclusive-teaching.md`, `references/production-lessons.md`, `references/narration.md`, `references/video-finder.md`, `references/session-template.md`.
-- **Templates:** `templates/slides-deck.html`, `templates/study-guide-slim.html`, `templates/practice-test.html`, `templates/diagram-worksheet.html`, `templates/lab-standalone.html`, `templates/lab-spec.md`, `templates/flashcards-deck.html`, `templates/exam-game.html`, `templates/inline-widgets.html`, `templates/visual-stepper.html`, `templates/video-player.html`, `templates/video-lesson.json`, `templates/learner-profile.md`, `templates/study-plan.md`, `templates/gradebook.md`, `templates/verification-report.md`, `templates/course-intake.md`, `templates/course-project-prompt.md`, `templates/learning-path.md`, `templates/session-log.md`.
-- **Scripts:** `scripts/cite_check.py`, `scripts/check.py`, `scripts/make_slides_pdf.py`, `scripts/make_pdf.py`, `scripts/fsrs.py`, `scripts/yt.py`, `scripts/video_check.py`, `scripts/voice_check.py`, `scripts/video_voice.py`, `scripts/video_export.py`.
+- **Templates:** `templates/funding-tracker.md`, `templates/slides-deck.html`, `templates/study-guide-slim.html`, `templates/practice-test.html`, `templates/diagram-worksheet.html`, `templates/lab-standalone.html`, `templates/lab-spec.md`, `templates/flashcards-deck.html`, `templates/exam-game.html`, `templates/inline-widgets.html`, `templates/visual-stepper.html`, `templates/video-player.html`, `templates/video-lesson.json`, `templates/learner-profile.md`, `templates/study-plan.md`, `templates/gradebook.md`, `templates/verification-report.md`, `templates/course-intake.md`, `templates/course-project-prompt.md`, `templates/learning-path.md`, `templates/session-log.md`.
+- **Scripts:** `scripts/cite_check.py`, `scripts/grant_check.py`, `scripts/check.py`, `scripts/make_slides_pdf.py`, `scripts/make_pdf.py`, `scripts/fsrs.py`, `scripts/yt.py`, `scripts/video_check.py`, `scripts/voice_check.py`, `scripts/video_voice.py`, `scripts/video_export.py`.
 
 ## 2. Core Rules (Everywhere)
 
@@ -99,6 +108,6 @@ This file routes every academic and learning request to the right sub-skill and 
 8. **Respect the person.** Ask what helps in everyday terms; never diagnose or label a learner's condition; adapt the route, never the standard.
 
 ### 2.4 Verification Before Shipping
-1. **Run deterministic checks.** Run `scripts/cite_check.py` on bibliographies and manuscripts, `scripts/make_slides_pdf.py` / `scripts/make_pdf.py` + visual inspection on slides and printables, and `skills/verify/SKILL.md` before delivering graded, clinical, defense, or publication-bound artifacts.
+1. **Run deterministic checks.** Run `scripts/cite_check.py` on bibliographies and manuscripts, `scripts/grant_check.py` on scholarship, fellowship, and grant packets, `scripts/make_slides_pdf.py` / `scripts/make_pdf.py` + visual inspection on slides and printables, and `skills/verify/SKILL.md` before delivering graded, clinical, defense, or publication-bound artifacts.
 2. **Report real state.** Never claim you verified, read, rendered, or tested something you did not run in this session. Distinguish drafted, self-checked, rendered and visually inspected, and tested.
 3. **Plain, direct prose.** Use clear American English, short sentences, concrete verbs, exact numbers, zero AI-slop filler, and no em or en dashes.

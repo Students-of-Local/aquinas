@@ -12,7 +12,7 @@ description: >-
 
 Diagnose structural, evidential, and stylistic flaws in academic manuscripts and guide concrete revisions while preserving authorship and academic integrity.
 
-Diagnostic rubric: `references/academic-writing-checklist.md`. Typesetting and compilation pipelines: `references/latex-typst-guide.md`. Citation rules: `skills/citations/SKILL.md`. Paths live at the repository root (two levels up from `skills/writing/SKILL.md`).
+Diagnostic rubric: `references/academic-writing-checklist.md`. Typesetting and compilation pipelines: `references/latex-typst-guide.md`. Citation rules: `skills/citations/SKILL.md`. End-to-end scholarship, fellowship, and grant discovery, rubric decoding, form filling, budgeting, and packet checks: `skills/grants-scholarships/SKILL.md`. Paths live at the repository root (two levels up from `skills/writing/SKILL.md`).
 
 ## 0. Hard authorship and integrity rule
 
@@ -47,6 +47,7 @@ Work from largest to smallest (argument before wording):
 5. **Done when** every reviewer point has a numbered response paired with either an exact manuscript change or an evidence-backed justification.
 
 ### 2b. Grant and fellowship proposals
+For end-to-end opportunity search, scam vetting, rubric decoding, form filling, budgets, recommender packets, and deterministic pre-submission checks, route through `skills/grants-scholarships/SKILL.md` (`references/funding-sources.md`, `scripts/grant_check.py`). For proposal prose craft:
 1. Sharpen the **Specific Aims** (or 1-page executive pitch): knowledge gap, long-term goal, central hypothesis/objective, 2 to 3 independent aims (Aim 2 must not collapse if Aim 1 gives a null result), and expected payoff.
 2. Check reviewer criteria explicitly: Significance, Innovation, Approach (preliminary data, sample-size/power justification, potential pitfalls and alternative strategies, timeline), and Broader Impacts / training plan where required.
 3. Verify strict adherence to page limits, font/margin rules, and agency formatting rules.
