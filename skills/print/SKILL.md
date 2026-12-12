@@ -21,6 +21,8 @@ Evidence tags: **Strong** (replicated, meta-analytic or classroom-relevant), **M
 4. **Unaided work is the score.** Anything done with notes, a word bank or a hint is recorded separately, on paper and when you grade it (Bastani et al., PNAS 2025: performance with help overstated performance without it). **Moderate** (one large RCT)
 5. **Look at every page before delivering.** Render the PDF to images and inspect each one. A test with a clipped graph or a key bleeding onto the last question page is broken.
 
+For enrolled course packets, use `references/course-sources.md` before setting scope. Resolve missing downloads and revisions once for the whole packet.
+
 ## 1. When paper helps
 
 Make a printable when the learner needs:

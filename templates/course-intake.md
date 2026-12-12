@@ -5,6 +5,10 @@
 - **Exam(s):** <date/time> · format <MCQ/short/drawing/practical/essay> · weight <%> · open/closed book · equation sheet <provided/not/unknown>
 - **Real study hours available:** <per day/week>
 
+- Section and term, assessment, last source check and latest revision
+- Expected modules, inspected files, locked or unreadable items and where to resume
+- Objective | page or slide | allowed aids | practice item | key page | gap
+
 ## Materials (✓ have · … asked · ✗ none)
 
 | Material | Status | Location | Notes |
