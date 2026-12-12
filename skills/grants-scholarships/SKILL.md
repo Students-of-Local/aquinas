@@ -22,6 +22,8 @@ Vetted funding catalog and scam rules: `references/funding-sources.md`. Tracker,
 2. **Zero fabrication:** Never invent achievements, GPAs, publications, leadership roles, metrics, financial hardship, or eligibility status. Every concrete claim must trace back to the applicant's own dossier or supplied records.
 3. **Human-owned submission:** Never click Submit, Sign, or Certify in any portal, never enter account credentials or government IDs, and never email recommenders or funders autonomously. Prepare and verify the packet; the applicant reviews, certifies, and submits personally.
 
+For a full report or proposal, use `references/draft-check.md` and `python3 -I scripts/draft_check.py path/job.json` to resume one source check at a time. If enrolled, check context and ask once for missing instructor materials and permitted assistance. Send graded work to `skills/assignment/SKILL.md`. For authorized work, deliver the full draft with sources, independent review status and unresolved requirements.
+
 ## 1. Intake and Master Dossier
 
 Gather the applicant's baseline facts once in a reusable Master Dossier (see `templates/funding-tracker.md`) before searching or drafting:
