@@ -1,0 +1,10 @@
+{
+  "budget": {
+    "items": [
+      {"name": "Vouchers", "quantity": 48, "unit_cost": "15.00", "amount": "720.00"},
+      {"name": "Staff hours", "quantity": 8, "unit_cost": "30.00", "amount": "240.00"}
+    ],
+    "claimed_total": "960.00",
+    "max_budget": "1000.00"
+  }
+}

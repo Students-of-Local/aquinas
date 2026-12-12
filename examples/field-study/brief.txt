@@ -1,0 +1,6 @@
+Fictional exercise. The Lantern Workshop board wants to know whether to replace the bookmark icon in its local archive. Use Decision, Method, Results, Limits and Sources as report headings, in that order.
+Protocol A. Each of 12 invented visitors tried the same page twice, icon first, then a button marked Save page. Only the control changed. A 1 means the visitor saved the page in 20 seconds without a hint. A 0 means they did not. There were no missing trials.
+Observation B. In pair 05 the visitor succeeded with the icon and missed the labeled button. The observer did not ask why.
+Call C. The fictional Shelf Fund accepts workshop teams testing a change to a public archive. Provide Need, Plan, Evaluation, Budget and Authorization in order. Maximum 500 words, including headings, title and table, counted by whitespace. Maximum six weeks. Send a narrative and a direct cost sheet for up to USD 1000.00. No indirect costs. Pay only participant vouchers and staff time. No attachments or identifying records.
+Rates D. Allow USD 15.00 per participant and USD 30.00 per hour for staff.
+Record E. The workshop is an archive team. The director must confirm eligibility and sign the packet before submission. Neither step has happened. The team requires project review before recruiting visitors.

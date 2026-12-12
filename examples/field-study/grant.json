@@ -1,0 +1,19 @@
+{
+  "kind": "grant",
+  "draft": "proposal.md",
+  "brief": "brief.txt",
+  "packet": "packet.json",
+  "approvals": {"eligibility": false, "director": false},
+  "sections": {
+    "Need": "Provide Need, Plan, Evaluation, Budget and Authorization in order.",
+    "Plan": "Provide Need, Plan, Evaluation, Budget and Authorization in order.",
+    "Evaluation": "Provide Need, Plan, Evaluation, Budget and Authorization in order.",
+    "Budget": "Provide Need, Plan, Evaluation, Budget and Authorization in order.",
+    "Authorization": "Provide Need, Plan, Evaluation, Budget and Authorization in order."
+  },
+  "evidence": [
+    {"section": "Need", "claim": "Our pilot gave the icon that first chance every time.", "role": "support", "source": "brief.txt", "line": 2, "quote": "icon first, then a button marked Save page"},
+    {"section": "Need", "claim": "One saved only with the icon.", "role": "counter", "source": "records.csv", "line": 6, "quote": "05,1,0"},
+    {"section": "Authorization", "claim": "Eligibility and the director's signature remain outstanding under record E.", "role": "limit", "source": "brief.txt", "line": 6, "quote": "Neither step has happened."}
+  ]
+}
