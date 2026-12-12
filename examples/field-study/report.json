@@ -1,0 +1,18 @@
+{
+  "kind": "report",
+  "draft": "report.md",
+  "brief": "brief.txt",
+  "sections": {
+    "Decision": "Use Decision, Method, Results, Limits and Sources as report headings, in that order.",
+    "Method": "Use Decision, Method, Results, Limits and Sources as report headings, in that order.",
+    "Results": "Use Decision, Method, Results, Limits and Sources as report headings, in that order.",
+    "Limits": "Use Decision, Method, Results, Limits and Sources as report headings, in that order.",
+    "Sources": "Use Decision, Method, Results, Limits and Sources as report headings, in that order."
+  },
+  "evidence": [
+    {"section": "Method", "claim": "Count a save only if it took at most 20 seconds and required no hint.", "role": "support", "source": "brief.txt", "line": 2, "quote": "A 1 means the visitor saved the page in 20 seconds without a hint."},
+    {"section": "Limits", "claim": "Visitor 05 saved the page with the icon and missed it with the label.", "role": "counter", "source": "records.csv", "line": 6, "quote": "05,1,0"},
+    {"section": "Limits", "claim": "The observer did not ask why.", "role": "limit", "source": "brief.txt", "line": 3, "quote": "The observer did not ask why."},
+    {"section": "Decision", "claim": "Everyone saw the label on a second attempt.", "role": "limit", "source": "brief.txt", "line": 2, "quote": "icon first, then a button marked Save page"}
+  ]
+}
