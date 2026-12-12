@@ -21,4 +21,4 @@ Map each objective to a page or slide, the exam task and an original retrieval p
 
 For example, when a formula is provided, ask which inputs belong in it and why. After a worked example, change what is unknown and withhold hints for the independent attempt. Schedule one later mixed check. A corrected attempt still counts as guided.
 
-Report coverage against the actual scope. For example, "Four of five listed objectives have practice. The last diagram is locked. Unit 3 is provisional." If the denominator is unknown, name the material used and leave completeness unknown. On resume, update affected questions, their keys and page references. Recheck only changed content and any layout it displaced.
+Report coverage against the actual scope. For example, "Four of five listed objectives have practice. The last diagram is locked. Unit 3 is provisional." If the denominator is unknown, name the material used and leave completeness unknown. On resume, update affected questions, their keys and page references. Reuse verified source mappings for unchanged items. Inspect every page of the final rendered PDF, including after regeneration.

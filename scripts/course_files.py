@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import lzma
 import stat
 import zipfile
 import zlib
@@ -11,7 +12,7 @@ from pathlib import Path, PurePosixPath
 
 MAX_BYTES = 512 * 1024 * 1024
 MAX_FILES = 1000
-ERRORS = (OSError, ValueError, RuntimeError, EOFError, zlib.error, zipfile.BadZipFile)
+ERRORS = (OSError, ValueError, RuntimeError, EOFError, lzma.LZMAError, zlib.error, zipfile.BadZipFile)
 
 
 def inventory(paths):
@@ -55,7 +56,7 @@ def inventory(paths):
         label = f"{index}/{path.name}"
         if len(rows) >= MAX_FILES:
             rows.append(dict(item=label, gap="file count limit, split batch"))
-            break
+            continue
         try:
             if path.is_symlink() or not path.is_file():
                 raise ValueError
