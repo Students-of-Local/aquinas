@@ -1,5 +1,6 @@
 """Replay this invented lab using a local Aquinas practice.py and no learner data."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -16,7 +17,11 @@ def check(condition, cause):
         raise ValueError(cause)
 
 
-def solve():
+def solve(items, tutor):
+    # Freeze the audited questions with their traces. Recheck the math before accepting a new text.
+    prompts = json.dumps([item["prompt"] for item in items]).encode()
+    check(hashlib.sha256(prompts).hexdigest() ==
+          "6520a357adecaaf4fd4cb242e015251a46a94cc5711b3abceb010f51197a8f3f", "exercise changed, retrace the pack")
     # Independent traces. Never evaluate the pack's prompt text as code.
     count = 9
     count = 4
@@ -43,17 +48,29 @@ def solve():
 
     queue = [-3, 2, 0]
     splits = [i for i, x in enumerate(queue, 1) if 8 + x != 8 + sum(queue[:i])]
-    check(splits[0] == 2, "next-day trace")
+    def values(seq):
+        return ", ".join(map(str, seq))
+
+    daily = (f"Correct rows are {values(8 + sum(queue[:i]) for i in range(1, 4))}. "
+             f"Screen rows are {values(8 + x for x in queue)}. Event {splits[0]} is the first split.")
     meter = [11, 14, 20, 21]
-    check([b-a for a, b in zip(meter, meter[1:])] == [3, 6, 1], "week trace")
-    return list(map(str, [count, saved, total, reset, first, excess, exposes[0], suspects[0]]))
+    usage = [b - a for a, b in zip(meter, meter[1:])]
+    weekly = f"Differences are {values(usage)}. Check that 11 + 3 + 6 + 1 = 21."
+    delayed = re.findall(r"^- [*][*].*$", tutor.split("## Fresh checks to withhold")[-1], re.M)
+    check(delayed == [
+        "- **Next day.** “A queue starts at 8. Changes are -3, +2, 0. Before every change the "
+        "program restores 8. Which event first puts the screen out of step?” " + daily,
+        "- **One week later.** “A meter begins at 11. At three stops it reads 14, 20, 21. A chart "
+        "accepts usage since the previous stop. What three numbers should it receive?” " + weekly,
+    ], "exercise changed, retrace delayed checks")
+    return len(delayed), list(map(str, [count, saved, total, reset, first, excess, exposes[0], suspects[0]]))
 
 
 def verify(runner):
-    keys = solve()
     pack = json.loads(PACK.read_text(encoding="utf-8"))
     items = pack["items"]
     tutor = (ROOT / "TUTOR.md").read_text(encoding="utf-8")
+    n_delayed, keys = solve(items, tutor)
     rows = re.findall(r"^\| (\d+) \| (-?\d+) \|", tutor, re.M)
     check(rows == [(str(i), k) for i, k in enumerate(keys, 1)], "tutor key differs")
     check([row["answers"] for row in items] == [[k] for k in keys], "pack key differs")
@@ -84,6 +101,9 @@ def verify(runner):
                 check(wrong["verdict"] == "retry" and wrong["repair"] == items[0]["errors"]["13"],
                       "specific repair missing")
                 call("start", reject=True)
+                card = call("next")
+                check(card == {"action": "retry" if i == 0 else "ask", "question": items[i]["prompt"],
+                               "mastery_verified": False}, "wrong next question after restart")
                 resumed = call("show")
                 check(resumed["helped"] and resumed["number"] == 1 and resumed["results"] == [],
                       "assistance lost on restart")
@@ -92,6 +112,9 @@ def verify(runner):
                 check(hinted["repair"] == items[i]["hint"] and hinted["example"] == pack["worked"],
                       "hint or worked example missing")
             if i == 5:
+                card = call("next")
+                check(card == {"action": "retry" if i == 0 else "ask", "question": items[i]["prompt"],
+                               "mastery_verified": False}, "wrong next question after restart")
                 resumed = call("show")
                 check(resumed["results"] == expected and resumed["number"] == 6
                       and resumed["kind"] == "transfer" and not resumed["helped"], "transfer restart")
@@ -102,7 +125,7 @@ def verify(runner):
         check(call("show")["results"] == expected, "completed history lost")
         return {
             "scope": "Simulated CLI answers only. No human learning or reasoning assessed.",
-            "pack": PACK.name, "keys_recomputed": len(keys), "delayed_examples_checked": 2,
+            "pack": PACK.name, "keys_recomputed": len(keys), "delayed_examples_checked": n_delayed,
             "new_process_per_action": True, "restart_kept_repair": True,
             "duplicate_start_refused": True, "hint_recorded": True,
             "results": expected, "transfer_without_help": expected[-3:].count("independent"),
