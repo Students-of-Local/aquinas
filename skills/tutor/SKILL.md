@@ -68,6 +68,8 @@ Read the instructor's objectives, exclusions, sample format and allowed aids. Sh
 
 For example, a lesson on rates can move from a change between readings to a bill with a fixed fee, then to reconstructing a starting volume from two later readings. Before teaching, solve every item independently and check the units. After the learner commits, ask them to justify a step. For the volume problem, listen for how the units cancel and why time runs backward. If they divide by the ending time, mark both timestamps and have them name the elapsed interval. Retry, then check a fresh case without that cue.
 
+For a programming lesson, [Where did the count go?](../../examples/practice/traces/TUTOR.md) has eight original debugging problems and two delayed checks. Keep the guide and JSON with the tutor. Share just the handout and current question.
+
 ### Optional local runner
 
 Use the runner only after the learner explicitly agrees to save progress. Otherwise teach in chat, track hints and retries there, and write no files. If they withdraw consent, stop using the runner and continue in chat.
