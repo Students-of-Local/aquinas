@@ -12,8 +12,9 @@
     "Authorization": "Provide Need, Plan, Evaluation, Budget and Authorization in order."
   },
   "evidence": [
-    {"section": "Need", "claim": "Our pilot gave the icon that first chance every time.", "role": "support", "source": "brief.txt", "line": 2, "quote": "icon first, then a button marked Save page"},
+    {"section": "Need", "claim": "Every visitor in our pilot tried the icon first.", "role": "support", "source": "brief.txt", "line": 2, "quote": "icon first, then a button marked Save page"},
     {"section": "Need", "claim": "One saved only with the icon.", "role": "counter", "source": "records.csv", "line": 6, "quote": "05,1,0"},
+    {"section": "Authorization", "claim": "Call C requires a public archive.", "role": "limit", "source": "brief.txt", "line": 4, "quote": "accepts workshop teams testing a change to a public archive"},
     {"section": "Authorization", "claim": "Eligibility and the director's signature remain outstanding under record E.", "role": "limit", "source": "brief.txt", "line": 6, "quote": "Neither step has happened."}
   ]
 }

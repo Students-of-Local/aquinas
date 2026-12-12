@@ -25,7 +25,7 @@ Four visitors succeeded only on the second try. One went the other way. That lea
 
 ## Limits
 
-Visitor 05 saved the page with the icon and missed it with the label. The observer recorded no explanation. [B] A longer label might have distracted this visitor, or the miss might have been incidental. Neither explanation follows from a single pair.
+Visitor 05 saved the page with the icon and missed it with the label. The observer did not ask why. [B] The pair shows that a second attempt did not guarantee success. It cannot tell us whether the label caused the miss.
 
 Exposure and wording changed together. The log cannot separate their effects. These invented pairs illustrate a decision under uncertainty. They give no estimate of the effect in the workshop's actual audience.
 
