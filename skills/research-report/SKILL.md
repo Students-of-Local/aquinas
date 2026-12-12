@@ -19,6 +19,8 @@ Paths like `references/...` and `scripts/...` live at the repository root (two l
 2. **Zero fabricated facts, numbers, quotes, or citations.** Every statistic, p-value, sample size, date, quote, and reference must come from a verified primary record (`skills/research/SKILL.md`) or user-supplied data. Mark missing data explicitly as `[MISSING]` or list it in **Unresolved** rather than guessing.
 3. **Claim strength matches evidence strength.** Never write causal language ("causes", "proves", "prevents") when the source is observational, correlational, or cross-sectional. Report null and negative results alongside positive findings.
 
+For a full report or proposal, use `references/draft-check.md` and `python3 -I scripts/draft_check.py path/job.json` to resume one source check at a time. If enrolled, check context and ask once for missing instructor materials and permitted assistance. Send graded work to `skills/assignment/SKILL.md`. For authorized work, deliver the full draft with sources, independent review status and unresolved requirements.
+
 ## 1. Choose the report format
 
 Pick the structure that fits the discipline and deliverable before drafting:

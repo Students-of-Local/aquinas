@@ -93,6 +93,9 @@ python3 scripts/cite_check.py --bib references.bib --manuscript paper.md
 # Audit a scholarship, fellowship, or research grant application packet
 python3 scripts/grant_check.py packet.json
 
+# Resume a full report or a direct-cost proposal against local records (references/draft-check.md)
+python3 -I scripts/draft_check.py path/job.json
+
 # Run the unit test suite
 python3 -m unittest discover -s tests
 ```
