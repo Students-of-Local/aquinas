@@ -75,12 +75,13 @@ Only save progress when requested. Otherwise do the same sequence in chat. For o
 ```sh
 mkdir -p private
 python3 scripts/practice.py examples/practice/rates.json private/progress.json start
+python3 scripts/practice.py examples/practice/rates.json private/progress.json next
 python3 scripts/practice.py examples/practice/rates.json private/progress.json show
 python3 scripts/practice.py examples/practice/rates.json private/progress.json hint
 python3 scripts/practice.py examples/practice/rates.json private/progress.json answer
 ```
 
-For an independent attempt, present the prompt alone. Run `hint` before giving any substantive help on an active item, including a spoken clue, a diagram, a worked step or an example in chat. If the learner already saw help, record it with `hint` before submitting the response. If you cannot record it, leave independence unverified. For `answer`, submit one short line through standard input. Send only the current prompt to the learner. With a miss, give the specific repair and retry the same item. With a hint, use the parallel worked example and have the learner explain the next step. A corrected or hinted success is supported. Use `show` after a break. If `request_fresh` lists a kind, write new problems for it. Keep earlier results and never count replaying a known item as new evidence.
+For an independent attempt, present the prompt alone. Run `hint` before giving any substantive help on an active item, including a spoken clue, a diagram, a worked step or an example in chat. If the learner already saw help, record it with `hint` before submitting the response. If you cannot record it, leave independence unverified. For `answer`, submit one short line through standard input. Send only the current prompt to the learner. With a miss, give the specific repair and retry the same item. With a hint, use the parallel worked example and have the learner explain the next step. A corrected or hinted success is supported. After a break run `next`. For `ask` or `retry`, present only `question` verbatim. A retry is supported. For `check_reasoning`, ask the learner to explain the step that decided the answer. Use `show` for the full history. If `request_fresh` lists a kind, write new problems for it. Keep earlier results and never count replaying a known item as new evidence.
 
 Copy the JSON structure in `examples/practice/rates.json`. Cite a short exact line in the neighboring UTF-8 text file by one-based line number. Verify the original page, objective and exam scope yourself. A text match only locates the passage. Keep keys, prompts and repairs distinct. Only whitespace is normalized, so list accepted forms explicitly. No fuzzy grading. For explanations, drawings or derivations, set a separate rubric before seeing the response and check each step yourself. No automatic mastery claims.
 

@@ -121,6 +121,13 @@ def practice(pack_path, path, action):
     else:
         view["exhausted"] = True
         view["request_fresh"] = [k for k, result in evidence.items() if result != "independent"]
+    if action == "next":
+        # An agent can present a fresh check directly without inferring mastery from the history.
+        if "prompt" in view:
+            return dict(action="retry" if helped else "ask", question=view["prompt"], mastery_verified=False)
+        if view["request_fresh"]:
+            return dict(action="request_fresh", kinds=view["request_fresh"], mastery_verified=False)
+        return dict(action="check_reasoning", mastery_verified=False)
     if action != "show":
         persist(path, state, first)
     return dict(view, evidence=evidence)
@@ -130,7 +137,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pack", type=Path)
     parser.add_argument("state", type=Path)
-    parser.add_argument("action", choices=["start", "show", "hint", "answer"],
+    parser.add_argument("action", choices=["start", "show", "next", "hint", "answer"],
                         help="answer reads one line from standard input")
     args = parser.parse_args()
     try:
