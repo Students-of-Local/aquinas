@@ -134,3 +134,21 @@ class Draft(unittest.TestCase):
         self.check("plain")
         self.write("draft.md", self.draft + "## Notes\nx\n## Notes\ny\n")
         self.check()
+
+    def test_markdown_disguises(self):
+        for heading in ("## Findings ", "## Findings\t", "## Findings ##"):
+            with self.subTest(heading=heading):
+                self.write("draft.md", self.draft + heading + "\nConflicting result.\n")
+                self.check("plain")
+        for block in ("> ```\n> Six passed.\n> ```", "- ~~~\n  Six passed.\n  ~~~", "    Six passed."):
+            with self.subTest(block=block):
+                self.write("draft.md", self.draft.replace("Six passed.", block))
+                self.check("plain")
+        self.job.update(kind="grant", packet="packet", approvals={"office": True})
+        self.write("draft.md", self.draft.replace("\nRequested", "\u2028Requested"))
+        self.check("plain")
+
+    def test_uncited_source_change(self):
+        previous = self.check()
+        self.write("log", "6/9\nSingle batch\nCorrection pending")
+        self.check("changed", "--expect", previous)

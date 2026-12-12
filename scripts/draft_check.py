@@ -92,8 +92,10 @@ def check(path, expect=None):
     require(job["kind"] in ("report", "grant"), "Select report or grant.")
     brief, draft = read(job["brief"], "brief"), read(job["draft"], "draft")
     draft_path = path.parent / job["draft"]
-    draft = "\n".join(draft.splitlines())
-    require(not re.search(r"(?m)^\s*(?:```|~~~)|<!--", draft), "Use plain sections without fences or comments.")
+    require(not re.search(r"[\v\f\x1c-\x1e\x85\u2028\u2029]", draft), "Use plain line breaks.")
+    draft = draft.replace("\r\n", "\n").replace("\r", "\n")
+    require(not re.search(r"(?m)```|~~~|<!--|^(?: {4}| *\t| *>[ >]*)", draft),
+            "Use plain sections without code, quotations or comments.")
     require("[MISSING]" not in draft and not grant_check.PLACEHOLDER_RE.search(draft), "Resolve draft placeholders.")
     sections = job["sections"]
     require(isinstance(sections, dict) and sections, "List required sections from the brief.")
@@ -101,7 +103,8 @@ def check(path, expect=None):
     current = None
     for line in draft.splitlines():
         if re.match(r"^\s*#{1,2}(?:\s|$)", line):
-            require(re.fullmatch(r"#{1,2} [^\s#].*", line) and not line.rstrip().endswith(" #"),
+            require(re.fullmatch(r"#{1,2} [^\s#].*", line) and line == line.rstrip()
+                    and not re.search(r"\s#+$", line),
                     "Use plain headings at column one.")
             current = line[3:] if line.startswith("## ") else None
             if current is not None:
