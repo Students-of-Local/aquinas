@@ -114,3 +114,23 @@ class Draft(unittest.TestCase):
                       self.draft + " requested total: 9.00"]:
             self.write("draft.md", draft)
             self.check("Requested total")
+
+    def test_separate_records(self):
+        with patch.dict(self.job, brief="job"):
+            self.check("Separate")
+        self.job.update(kind="grant", packet="packet", approvals={"office": True})
+        before = self.check()
+        with patch.dict(self.packet["budget"], max_budget="5.00"):
+            self.check("changed", "--expect", before)
+        self.packet["prompts"] = [{"file": "outside"}]
+        self.check("inline")
+
+    def test_section_boundaries(self):
+        for line in ("  ## Other", " # Other", "##\tOther", "Other\n---"):
+            with self.subTest(line=line):
+                self.write("draft.md", self.draft.replace("Six passed.", line + "\nSix passed."))
+                self.check("plain")
+        self.write("draft.md", self.draft.replace("Six passed.", "~~~\nSix passed.\n~~~").replace("\n", "\r"))
+        self.check("plain")
+        self.write("draft.md", self.draft + "## Notes\nx\n## Notes\ny\n")
+        self.check()

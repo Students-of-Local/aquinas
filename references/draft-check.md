@@ -37,7 +37,7 @@ Use trusted sibling UTF-8 files. Keep original source records and page or table 
 }
 ```
 
-Each section key names an exact `## Heading` on its own line. The value is a literal excerpt from the brief. Use plain Markdown without fences or HTML comments. Add rows for every claim that needs evidence. Use a verbatim span from the named section and a quote from one numbered source line, starting at 1. Include support plus at least one counter or limit row. These are working notes. Retain citations in the final document.
+Each section key names an exact `## Heading` on its own line. The value is a literal excerpt from the brief. Keep the job, brief, draft and packet in separate files. Use plain headings at column one with a single space after the hashes. Avoid underlined headings, separator lines, fences and HTML comments. Give every required heading a unique name. Add rows for every claim that needs evidence. Use a verbatim span from the named section and a quote from one numbered source line, starting at 1. Include support plus at least one counter or limit row. These are working notes. Retain citations in the final document.
 
 For a simple direct-cost grant, change kind to `grant` and add `"packet":"packet.json"` and `"approvals":{"department":false}` to the job. Name the actual signoffs and record true only with confirmation. Put exactly one line like `Requested total: 3.00` in the draft. Use the grant checker format with inline responses and this budget shape.
 

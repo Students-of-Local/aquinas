@@ -72,21 +72,27 @@ def grant(job, packet, draft):
 
 def check(path, expect=None):
     files = {}
+    roles_by_file = {}
 
-    def read(name):
+    def read(name, role="source"):
         require(text(name) and Path(name).name == name and name not in (".", "..") and "\\" not in name,
                 "Use sibling filenames for the draft, brief, packet and evidence.")
         if name not in files:
             p = path.parent / name
             require(not p.is_symlink() and p.is_file(), f"Supply local file {name}.")
             files[name] = p.read_bytes()
+        if role != "source":
+            record = (path.parent / name).stat()
+            key = (record.st_dev, record.st_ino)
+            require(key not in roles_by_file, "Separate the job, draft, brief and packet.")
+            roles_by_file[key] = role
         return files[name].decode("utf-8")
 
-    job = decode(read(path.name))
+    job = decode(read(path.name, "job"))
     require(job["kind"] in ("report", "grant"), "Select report or grant.")
-    brief, draft = read(job["brief"]), read(job["draft"])
+    brief, draft = read(job["brief"], "brief"), read(job["draft"], "draft")
     draft_path = path.parent / job["draft"]
-    require(not draft_path.samefile(path.parent / job["brief"]), "Separate the brief and draft.")
+    draft = "\n".join(draft.splitlines())
     require(not re.search(r"(?m)^\s*(?:```|~~~)|<!--", draft), "Use plain sections without fences or comments.")
     require("[MISSING]" not in draft and not grant_check.PLACEHOLDER_RE.search(draft), "Resolve draft placeholders.")
     sections = job["sections"]
@@ -94,11 +100,15 @@ def check(path, expect=None):
     bodies = {}
     current = None
     for line in draft.splitlines():
-        if line.startswith(("# ", "## ")):
+        if re.match(r"^\s*#{1,2}(?:\s|$)", line):
+            require(re.fullmatch(r"#{1,2} [^\s#].*", line) and not line.rstrip().endswith(" #"),
+                    "Use plain headings at column one.")
             current = line[3:] if line.startswith("## ") else None
             if current is not None:
-                require(current not in bodies, f"Duplicate heading {current}")
+                require(current not in sections or current not in bodies, f"Duplicate heading {current}")
                 bodies[current] = []
+        elif re.fullmatch(r"\s*(?:-+|=+)\s*", line):
+            raise ValueError("Use plain headings without underlines.")
         elif current is not None:
             bodies[current].append(line)
     for heading, excerpt in sections.items():
@@ -122,7 +132,7 @@ def check(path, expect=None):
     require("support" in roles and roles & {"limit", "counter"}, "Add support and counter or limit evidence.")
     warnings = 0
     if job["kind"] == "grant":
-        warnings = grant(job, decode(read(job["packet"])), draft)
+        warnings = grant(job, decode(read(job["packet"], "packet")), draft)
     else:
         require("packet" not in job and "approvals" not in job, "Use grant mode for a packet.")
     hashes = {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}
