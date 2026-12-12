@@ -66,19 +66,22 @@ def lesson(path):
 
 
 def persist(path, state, first):
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
-        tmp = Path(file.name)
-        file.write(json.dumps(state).encode())
+    tmp = None
     try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
+            tmp = Path(file.name)
+            file.write(json.dumps(state).encode())
         if first:
             path.hardlink_to(tmp)  # Exclusive creation, including on a repeated start.
         else:
             tmp.replace(path)
     finally:
-        tmp.unlink(missing_ok=True)
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
 
 
 def practice(pack_path, path, action):
+    check(not path.is_symlink(), "Use the original progress file.")
     pack, binding = lesson(pack_path)
     items = pack["items"]
     first = action == "start"

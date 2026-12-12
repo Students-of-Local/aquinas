@@ -153,3 +153,27 @@ class Practice(unittest.TestCase):
         self.turn("hint")
         self.assertEqual(self.turn()["evidence"]["transfer"], "supported")
         self.assertEqual(self.turn("answer", "9")["verdict"], "supported")
+
+    def test_independent_prompt_exception_in_both_guides(self):
+        for name in ("tutor", "teach"):
+            guide = (ROOT / f"skills/{name}/SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("For an independent check, give only the fresh question, without a scaffold.", guide)
+            self.assertNotIn("never send a turn of questions only", guide)
+            self.assertNotIn("Every lesson turn carries one question and one scaffold", guide)
+
+    def test_recognized_miss_alone_survives_restart(self):
+        self.turn("start")
+        self.assertIn("earlier rides", self.turn("answer", "41")["repair"])
+        self.assertTrue(self.turn()["helped"])
+        self.assertEqual(self.turn("answer", "24")["verdict"], "supported")
+
+    def test_reject_progress_alias(self):
+        self.turn("start")
+        original = self.state
+        self.state = self.root / "alias.json"
+        try:
+            self.state.symlink_to(original)
+        except OSError:
+            self.skipTest("No local symlink permission")
+        self.turn("hint", fail=True)
+        self.assertTrue(self.state.is_symlink())
