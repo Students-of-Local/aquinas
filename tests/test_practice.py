@@ -177,3 +177,26 @@ class Practice(unittest.TestCase):
             self.skipTest("No local symlink permission")
         self.turn("hint", fail=True)
         self.assertTrue(self.state.is_symlink())
+
+    def test_small_resume_card_cannot_claim_mastery_on_a_correction(self):
+        self.reach_transfer()
+        self.turn("answer", "5")
+        self.assertEqual(self.turn("next")["action"], "retry")
+        self.assertEqual(self.turn("answer", "9")["verdict"], "supported")
+        before = self.state.read_bytes()
+        view = self.turn("next")
+        self.assertEqual(view, {"action": "ask", "question": self.turn()["prompt"],
+                                "mastery_verified": False})
+        self.assertEqual(before, self.state.read_bytes())
+        self.turn("answer", "14")
+        self.assertEqual(self.turn("next"), {"action": "check_reasoning", "mastery_verified": False})
+
+    def test_resume_card_requests_fresh_item_after_last_hint(self):
+        self.reach_transfer()
+        self.turn("answer", "9")
+        self.turn("hint")
+        self.turn("answer", "14")
+        self.assertEqual(self.turn("next"), {"action": "request_fresh", "kinds": ["transfer"],
+                                            "mastery_verified": False})
+        self.source.write_text("revised")
+        self.turn("next", fail=True)
