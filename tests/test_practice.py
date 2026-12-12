@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from shutil import copytree
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -43,6 +44,36 @@ class Practice(unittest.TestCase):
         self.assertEqual(view["kind"], "transfer")
         self.assertEqual(self.turn()["evidence"], dict(prerequisite="independent",
                                                        near="independent", transfer="unchecked"))
+
+    def test_documented_commands_use_private_state_outside_installation(self):
+        guide = (ROOT / "skills/tutor/SKILL.md").read_text()
+        lines = guide.split("### Optional local runner", 1)[1].split("## 2.", 1)[0].splitlines()
+        assignment, = (line for line in lines if line.startswith("state="))
+        state = Path(shlex.split(assignment)[0].removeprefix("state=").replace("$HOME", str(self.root)))
+        self.assertTrue(state.is_absolute() and state.resolve().is_relative_to(self.root.resolve()))
+        setup, = (line for line in lines if line.startswith("mkdir "))
+        _, *flags, folder, guard, stop, code = shlex.split(setup)
+        self.assertEqual([guard, stop, code], ["||", "exit", "1"])
+        self.assertEqual(flags, ["-m", "700"])
+        self.assertEqual(Path(folder.replace("$HOME", str(self.root))), state.parent)
+        state.parent.mkdir(mode=0o700)
+        self.assertNotIn("-p", flags)
+        with self.assertRaises(FileExistsError):
+            state.parent.mkdir(mode=0o700)
+        commands = {line.split()[-1]: shlex.split(line) for line in lines if line.startswith("python3 ")}
+        for action in ("start", "hint", "next", "answer", "show"):
+            python, script, pack, target, verb = commands[action]
+            self.assertEqual((python, script, pack, target), ("python3", "scripts/practice.py",
+                             "examples/practice/rates.json", "$state"))
+            result = subprocess.run([sys.executable, script, pack, state, verb], cwd=ROOT,
+                                    input="24\n" if verb == "answer" else "", text=True,
+                                    capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            view = json.loads(result.stdout)
+            if verb == "next":
+                self.assertEqual(view["action"], "retry")
+        self.assertEqual(view["results"], ["supported"])
+        self.assertTrue(state.is_file())
 
     def test_prior_success_does_not_hide_later_support(self):
         self.reach_transfer()
@@ -148,7 +179,9 @@ class Practice(unittest.TestCase):
     def test_guidance_marks_conversational_help_before_answer(self):
         tutor = (ROOT / "skills/tutor/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("without a scaffold", tutor)
-        self.assertIn("Run `hint` before giving any substantive help", tutor)
+        self.assertIn("only after the learner explicitly agrees to save progress", tutor)
+        self.assertIn("track hints and retries there, and write no files", tutor)
+        self.assertIn("active session with consent to save, run `hint` before giving", tutor)
         self.reach_transfer()
         self.turn("hint")
         self.assertEqual(self.turn()["evidence"]["transfer"], "supported")

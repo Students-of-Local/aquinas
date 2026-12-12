@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from codecs import BOM_UTF8
 import hashlib
 import json
 import lzma
@@ -12,7 +13,18 @@ from pathlib import Path, PurePosixPath
 
 MAX_BYTES = 512 * 1024 * 1024
 MAX_FILES = 1000
+MAX_DIRECTORY_BYTES = 4 * 1024 * 1024
 ERRORS = (OSError, ValueError, RuntimeError, EOFError, lzma.LZMAError, zlib.error, zipfile.BadZipFile)
+
+
+def bounded_zip(stream, slots):
+    # ZipFile eagerly builds every ZipInfo. Reuse its ZIP64-aware footer reader
+    # before that allocation and bound metadata bytes even if the count is wrong.
+    footer = zipfile._EndRecData(stream)
+    if (not footer or footer[zipfile._ECD_ENTRIES_TOTAL] > slots
+            or footer[zipfile._ECD_SIZE] > MAX_DIRECTORY_BYTES):
+        raise ValueError
+    return zipfile.ZipFile(stream)
 
 
 def inventory(paths):
@@ -42,7 +54,7 @@ def inventory(paths):
             rows.append(dict(item=label, gap="cannot read full file"))
             return
         ext = PurePosixPath(name).suffix.lower()
-        header = head.lstrip().lower()
+        header = head.removeprefix(BOM_UTF8).lstrip().lower()
         if (ext == ".pdf" and b"%PDF-" not in head[:1024]
                 or ext in {".docx", ".pptx", ".xlsx"} and not head.startswith(b"PK\x03\x04")
                 or ext == ".zip" or header.startswith((b"<html", b"<!doctype html"))):
@@ -65,7 +77,7 @@ def inventory(paths):
                 continue
             if path.stat().st_size > MAX_BYTES:
                 raise ValueError
-            with zipfile.ZipFile(path) as archive:
+            with path.open("rb") as stream, bounded_zip(stream, MAX_FILES - len(rows)) as archive:
                 entries = archive.infolist()
                 if len(entries) + len(rows) > MAX_FILES:
                     raise ValueError

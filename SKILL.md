@@ -99,7 +99,7 @@ This file routes every academic and learning request to the right sub-skill and 
 
 ### 2.3 Socratic Learning Rules (Study Suite)
 
-For enrolled learners, check shared context first. Use `references/course-sources.md` for authorized course retrieval and file bundles before requesting missing materials. If the instructor's guide, objectives or example questions are missing, ask once for the most useful one before building practice. Offer provisional practice right away if unavailable. For original, one-question drills with a local source and a saved place, use `skills/tutor/SKILL.md` section 1b and `scripts/practice.py`. Keep graded work in section 2.2.
+For enrolled learners, check shared context first. Use `references/course-sources.md` for authorized course retrieval and file bundles before requesting missing materials. If the instructor's guide, objectives or example questions are missing, ask once for the most useful one before building practice. Offer provisional practice right away if unavailable. For original, one-question drills, use `skills/tutor/SKILL.md` section 1b. Track help in chat unless the learner explicitly agrees to save progress with `scripts/practice.py`. Keep graded work in section 2.2.
 
 1. **Locate before teaching.** Identify whether the block is conceptual, procedural, notational, or reading the prompt. Give a short foothold for novices or bare topics; answer plain curiosity directly without a forced quiz.
 2. **The learner does the thinking.** Predict, attempt, explain, and apply one step at a time. Never stack multiple questions in one tutoring turn, and never leak the answer inside a hint or visual before commitment.
