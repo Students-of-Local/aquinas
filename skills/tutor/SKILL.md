@@ -70,18 +70,28 @@ For example, a lesson on rates can move from a change between readings to a bill
 
 ### Optional local runner
 
-Only save progress when requested. Otherwise do the same sequence in chat. For one writer with Python 3.10+, use the synthetic handout and original pack in `examples/practice/` or make a private copy outside the checkout. Keep the pack and key with the tutor. Never copy the key into the learner view. Run from the repository root or supply absolute paths. Use a fresh private state path in an existing folder.
+Use the runner only after the learner explicitly agrees to save progress. Otherwise teach in chat, track hints and retries there, and write no files. If they withdraw consent, stop using the runner and continue in chat.
+
+Run from the Aquinas root, the folder containing `scripts/` and `examples/`. Use Python 3.10+ and one writer. Choose a fresh absolute path in a private folder outside the installation. This example uses a synthetic handout. Keep any real course pack and key private and outside Aquinas too.
 
 ```sh
-mkdir -p private
-python3 scripts/practice.py examples/practice/rates.json private/progress.json start
-python3 scripts/practice.py examples/practice/rates.json private/progress.json next
-python3 scripts/practice.py examples/practice/rates.json private/progress.json show
-python3 scripts/practice.py examples/practice/rates.json private/progress.json hint
-python3 scripts/practice.py examples/practice/rates.json private/progress.json answer
+mkdir -p -m 700 "$HOME/.local/state/aquinas"
+state="$HOME/.local/state/aquinas/rates-01.json"
+python3 scripts/practice.py examples/practice/rates.json "$state" start
 ```
 
-For an independent attempt, present the prompt alone. Run `hint` before giving any substantive help on an active item, including a spoken clue, a diagram, a worked step or an example in chat. If the learner already saw help, record it with `hint` before submitting the response. If you cannot record it, leave independence unverified. For `answer`, submit one short line through standard input. Send only the current prompt to the learner. With a miss, give the specific repair and retry the same item. With a hint, use the parallel worked example and have the learner explain the next step. A corrected or hinted success is supported. After a break run `next`. For `ask` or `retry`, present only `question` verbatim. A retry is supported. For `check_reasoning`, ask the learner to explain the step that decided the answer. Use `show` for the full history. If `request_fresh` lists a kind, write new problems for it. Keep earlier results and never count replaying a known item as new evidence.
+Choose one command per turn. To resume in a new shell, set `state` to the same path and use `next`. Never run the whole list in sequence.
+
+```sh
+python3 scripts/practice.py examples/practice/rates.json "$state" next
+python3 scripts/practice.py examples/practice/rates.json "$state" show
+python3 scripts/practice.py examples/practice/rates.json "$state" hint
+python3 scripts/practice.py examples/practice/rates.json "$state" answer
+```
+
+Present only the current question. During an active session with consent to save, run `hint` before giving a clue, diagram, worked step or example. If the learner already saw help, record it with `hint` before submitting the response. If you cannot record it, leave independence unverified. For `answer`, submit one short line through standard input. With a miss, give the specific repair and retry the same item. With a hint, use the parallel worked example and have the learner explain the next step. A corrected or hinted success is supported.
+
+For `ask` or `retry`, present only `question` verbatim. A retry is supported. For `check_reasoning`, ask the learner to explain the step that decided the answer. Use `show` for the full history. If `request_fresh` lists a kind, write new problems for it. Keep earlier results and never count replaying a known item as new evidence.
 
 Copy the JSON structure in `examples/practice/rates.json`. Cite a short exact line in the neighboring UTF-8 text file by one-based line number. Verify the original page, objective and exam scope yourself. A text match only locates the passage. Keep keys, prompts and repairs distinct. Only whitespace is normalized, so list accepted forms explicitly. No fuzzy grading. For explanations, drawings or derivations, set a separate rubric before seeing the response and check each step yourself. No automatic mastery claims.
 

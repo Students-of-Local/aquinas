@@ -5,7 +5,10 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from zipfile import ZIP_LZMA, ZipFile
+
+from scripts import course_files
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/course_files.py"
 
@@ -47,6 +50,27 @@ class CourseFiles(unittest.TestCase):
         self.assertEqual((report["distinct"], report["gaps"]), (1, 7))
         self.assertTrue(all("gap" in row for row in report["items"][1:]))
         self.assertEqual(sorted(p.name for p in self.root.iterdir()), ["course.zip"])
+
+    def test_bom_sign_in_pages_leave_gaps(self):
+        (self.root / "login.txt").write_text("  <HTML>Sign in", encoding="utf-8-sig")
+        with ZipFile(self.root / "unit.zip", "w") as z:
+            z.writestr("login.csv", "\ufeff\n<!DOCTYPE html>Sign in")
+            z.writestr("notes.txt", "\ufeffTwo readings")
+        report = self.report("login.txt", "unit.zip", code=1)
+        self.assertEqual((report["distinct"], report["gaps"]), (1, 2))
+        self.assertTrue(all("gap" in row for row in report["items"][:2]))
+
+    def test_oversized_member_list_rejected_before_loading(self):
+        path = self.root / "unit.zip"
+        with ZipFile(path, "w") as z:
+            for i in range(course_files.MAX_FILES + 1):
+                z.writestr(f"{i}.txt", "reading")
+        with patch.object(course_files.zipfile, "ZipFile", side_effect=AssertionError("loaded entries")):
+            report = course_files.inventory([path])
+            self.assertEqual((report["distinct"], report["gaps"]), (0, 1))
+            with patch.object(course_files, "MAX_FILES", 2000), patch.object(course_files, "MAX_DIRECTORY_BYTES", 1024):
+                report = course_files.inventory([path])
+                self.assertEqual((report["distinct"], report["gaps"]), (0, 1))
 
     def test_empty_and_damaged_archives_leave_gaps(self):
         with ZipFile(self.root / "empty.zip", "w"):
