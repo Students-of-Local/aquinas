@@ -1,0 +1,93 @@
+{
+  "source": "handout.txt",
+  "line": 2,
+  "quote": "Trace each assignment and find the first step where a stored count stops matching the events it should represent.",
+  "objective": "Predict a stored count, explain a lost update and choose a test that exposes it. Enter one integer. Keep the trace on paper.",
+  "worked": "A rack holds 2 bikes. Deliveries add 4 and then 3. With n = n + x the rows read 2 to 6 and 6 to 9. With n = x they read 2 to 4 and 4 to 3. The first faulty row loses the 2 bikes already there. To check a repair, test a rack that starts empty as well as one with bikes.",
+  "items": [
+    {
+      "kind": "prerequisite",
+      "prompt": "Two lines run in order.\ncount = 9\ncount = 4\nWhat value does count hold now?",
+      "answers": ["4"],
+      "hint": "Draw a box labeled count. After each line, write the value on the right into the box.",
+      "errors": {
+        "13": "That would fit a line that adds to the old count. Does the right side of the second line read count?",
+        "9": "That is the value after line one. Trace the second write to the same box."
+      }
+    },
+    {
+      "kind": "prerequisite",
+      "prompt": "Read the last line carefully.\nn = 12\nsaved = n\nn = n - 5\nWhat value does saved hold at the end?",
+      "answers": ["12"],
+      "hint": "Use two boxes. Draw a mark beside the box written by each line.",
+      "errors": {
+        "7": "You traced n. Which line last wrote an integer into saved?",
+        "5": "The five is the size of a later change. What value did saved receive earlier?"
+      }
+    },
+    {
+      "kind": "near",
+      "prompt": "Trace every entry.\ntotal = 3\nfor x in [5, 2, -1]:\n    total = total + x\nWhat is the final total?",
+      "answers": ["9"],
+      "hint": "Put the opening count above your first row. Carry each result to the next row.",
+      "errors": {
+        "6": "That is the net change. What was in total before the loop began?",
+        "10": "That matches the second row. There is one more input.",
+        "11": "Check the sign of the last input. Should that event add a unit or remove one?"
+      }
+    },
+    {
+      "kind": "near",
+      "prompt": "A student wants the sum of three batches.\nfor x in [6, 3, 4]:\n    total = 0\n    total = total + x\nWhat does this code actually leave in total?",
+      "answers": ["4"],
+      "hint": "Copy both indented lines into every row of your trace. Which value reaches the addition?",
+      "errors": {
+        "13": "That is the intended sum. Point to where the reset runs on the second pass.",
+        "0": "The reset happens before another write on the same pass. Finish the last row."
+      }
+    },
+    {
+      "kind": "near",
+      "prompt": "A counter should add each change, starting at zero.\ntotal = 0\nfor x in [3, 0, 6]:\n    total = x\nAt which event does the stored total FIRST disagree with the intended count? Number the events 1, 2, 3.",
+      "answers": ["2"],
+      "hint": "Make two columns for actual and intended counts. Compare them after each event, even when the input is zero.",
+      "errors": {
+        "1": "The wrong instruction can still give the right value on some rows. Compare the two first results.",
+        "3": "The last row disagrees. Check whether an earlier row already differed."
+      }
+    },
+    {
+      "kind": "transfer",
+      "prompt": "A scale starts empty. After each parcel is placed on it, the display shows the combined weight of all parcels so far. It reads 5, 8, then 10 kg. A logger adds those three readings. By how many kilograms does its final total exceed the weight on the scale?",
+      "answers": ["13"],
+      "hint": "Label each display reading as a snapshot or a change. Compare the logger's final number with the last display.",
+      "errors": {
+        "23": "That is the logger's number. The question asks for the excess.",
+        "10": "That is the actual weight. Find the gap between it and the logged weight.",
+        "5": "That is the increase from the first reading to the last. Which readings does the logger add?"
+      }
+    },
+    {
+      "kind": "transfer",
+      "prompt": "A shuttle starts empty. Each signed entry is a change in riders. A faulty display keeps only the last change. Only the final display is visible. Which test exposes the bug? Enter its test number.\n1. [8]\n2. [5, -5, 6]\n3. [6, -2, 4]",
+      "answers": ["3"],
+      "hint": "For each test compare the true final rider count with the final entry. A test works only if the two answers differ.",
+      "errors": {
+        "1": "With just one group boarding an empty shuttle, both versions show the size of that group.",
+        "2": "A difference in the middle is hidden here. The first two changes cancel before the final display."
+      }
+    },
+    {
+      "kind": "transfer",
+      "prompt": "A repair desk starts with zero open tickets. The four signed changes are +4, -2, +7, -3. Exactly once the software stored the change itself instead of adding it. All other updates worked. The final screen shows 4 open tickets. Which event used the wrong update? Enter its number from 1 to 4.",
+      "answers": ["3"],
+      "hint": "Try one suspect event at a time. On that row replace the count with the input, then apply every later change normally.",
+      "errors": {
+        "1": "Replacing zero plus the first change with that change loses nothing. Check what count would survive to the end.",
+        "2": "Trace the later arrivals and closures after writing the second input directly. Does the result match the screen?",
+        "4": "If the last write replaced the count, the screen would show the last change. Compare that with the observed value.",
+        "6": "That is the count with no bug. Look for the event that erased the difference."
+      }
+    }
+  ]
+}

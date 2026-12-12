@@ -1,0 +1,11 @@
+Where did the count go? An invented Python debugging lab.
+Trace each assignment and find the first step where a stored count stops matching the events it should represent.
+
+A name holds one current value. In n = n + x, Python reads the old n and x, adds them, then stores the result in n. In n = x, only x supplies the new value.
+In a loop, do the indented lines in order for each entry, including zero. A negative change takes units away. Each question starts over.
+
+On paper, draw one row per event. Write the starting count above the table.
+Event number | Input | Stored before | Stored after | Expected after
+If a reading already includes earlier events, mark it as a snapshot. If it says how many to add or remove, mark it as a change.
+
+Some examples contain deliberate bugs. Predict what the code actually stores before proposing a repair. Give one integer to the tutor, then explain the decisive row. Keep the trace for comparison.
