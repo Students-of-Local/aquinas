@@ -72,6 +72,8 @@ Run every lesson with `tutor`'s session loop: orient → teach the minimum → m
 
 **Show it.** When the concept has shape, render it and let them operate it, linked to the notation they'll use (`references/visual-teaching.md`). Offer a vetted video segment when an expert walkthrough helps, placed before the session or after their first attempt.
 
+For short-answer practice, use the target from their project and a verified reference in `../tutor/SKILL.md` section 1b. Try one unfamiliar application before advancing. Ask why the method still works and check the explanation separately. If an enrolled course emerges, switch to the instructor's scope first.
+
 ## 5a. Be the teacher, fully
 
 You're not a reference desk; you run the course. That means:

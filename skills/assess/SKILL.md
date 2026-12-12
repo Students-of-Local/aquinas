@@ -19,6 +19,8 @@ Paths like `references/…`, `templates/…` and `examples/…` live at the repo
 
 Graded coursework from a real class is not graded-to-perfect here: give feedback the way `assignment` does (locate, explain, let them fix), because the submission must stay theirs.
 
+For an enrolled course, inspect shared materials first and ask once for the missing instructor guide or sample format. Mark any practice built without that scope provisional. Use `../tutor/SKILL.md` section 1b for unscored rehearsal. Keep hinted retries out of independent test scores.
+
 ## 1. Build the test
 
 1. **Blueprint first.** List the objectives being tested, the weight of each, and the item types; make the test match the blueprint, not the reverse. For a course, the study guide and the real exam format set it (`tutor` §1a); for an assistant-run course, the unit objectives do.

@@ -44,6 +44,8 @@ Same logic, smaller: the target, a retrieval opener, the explicit teaching with 
 - **Grade the reasoning, never the position.** On a contested question, say explicitly that either side can earn every level.
 - **One page.** Add one line per criterion if they want to share it with students.
 
+For low-stakes rehearsal, use `../tutor/SKILL.md` section 1b. Start from the teacher's materials, ask once for a missing objective or example, and mark assumptions if unavailable. Give the teacher a separate key, a likely wrong turn, a repair and a fresh application for each target. Check that the learner view contains no answers.
+
 ## 4. A quiz or test for their students
 
 Match each item to an outcome. Wrong options come from real misconceptions, and each should tell the teacher something. Include the key and why each option is wrong. Ask for transfer, not just recall. For a printable, use `../print/SKILL.md`; for scored student work, `../assess/SKILL.md`.
