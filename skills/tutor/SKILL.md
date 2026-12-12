@@ -75,12 +75,12 @@ Use the runner only after the learner explicitly agrees to save progress. Otherw
 Run from the Aquinas root, the folder containing `scripts/` and `examples/`. Use Python 3.10+ and one writer. Choose a fresh absolute path in a private folder outside the installation. This example uses a synthetic handout. Keep any real course pack and key private and outside Aquinas too.
 
 ```sh
-mkdir -p -m 700 "$HOME/.local/state/aquinas"
-state="$HOME/.local/state/aquinas/rates-01.json"
+mkdir -m 700 "$HOME/.aquinas-rates-01" || exit 1
+state="$HOME/.aquinas-rates-01/progress.json"
 python3 scripts/practice.py examples/practice/rates.json "$state" start
 ```
 
-Choose one command per turn. To resume in a new shell, set `state` to the same path and use `next`. Never run the whole list in sequence.
+Start in a subshell. If the folder already exists, choose a fresh private directory for a new run. For an existing run, verify the directory is private before resuming. Choose the action for this turn. When recording help already supplied, run `hint` immediately before `answer`. To resume in a new shell, set `state` to the same path and use `next`. Never run the whole list in sequence.
 
 ```sh
 python3 scripts/practice.py examples/practice/rates.json "$state" next

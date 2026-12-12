@@ -52,10 +52,14 @@ class Practice(unittest.TestCase):
         state = Path(shlex.split(assignment)[0].removeprefix("state=").replace("$HOME", str(self.root)))
         self.assertTrue(state.is_absolute() and state.resolve().is_relative_to(self.root.resolve()))
         setup, = (line for line in lines if line.startswith("mkdir "))
-        _, *flags, folder = shlex.split(setup)
-        self.assertEqual(flags, ["-p", "-m", "700"])
+        _, *flags, folder, guard, stop, code = shlex.split(setup)
+        self.assertEqual([guard, stop, code], ["||", "exit", "1"])
+        self.assertEqual(flags, ["-m", "700"])
         self.assertEqual(Path(folder.replace("$HOME", str(self.root))), state.parent)
-        state.parent.mkdir(parents=True, mode=0o700)
+        state.parent.mkdir(mode=0o700)
+        self.assertNotIn("-p", flags)
+        with self.assertRaises(FileExistsError):
+            state.parent.mkdir(mode=0o700)
         commands = {line.split()[-1]: shlex.split(line) for line in lines if line.startswith("python3 ")}
         for action in ("start", "hint", "next", "answer", "show"):
             python, script, pack, target, verb = commands[action]
