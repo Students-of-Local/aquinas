@@ -1,0 +1,51 @@
+{
+  "source": "handout.txt",
+  "line": 2,
+  "quote": "Use a starting value and a constant rate to predict a total or reconstruct a missing value from two readings.",
+  "objective": "Distinguish a starting amount from a change and recover either from observations. Give numbers only.",
+  "worked": "A card starts with 5 credits and earns 3 each day. Four days add 3 times 4 credits. Its balance is 5 + 12 = 17. The starting balance appears once.",
+  "items": [
+    {
+      "kind": "prerequisite",
+      "prompt": "A bicycle meter reads 17 km at departure and 41 km at arrival. How many kilometers did this trip add?",
+      "answers": ["24"],
+      "hint": "Draw a number line and mark both readings. Find the length of the gap.",
+      "errors": {"41": "That includes earlier rides. Remove what was already on the meter.", "58": "Adding counts the starting distance twice. Find just the increase."}
+    },
+    {
+      "kind": "prerequisite",
+      "prompt": "A counter showed 13 envelopes sealed at 09:04 and 45 at 09:11. How many more were sealed in this interval?",
+      "answers": ["32"],
+      "hint": "Compare counts. The clock labels tell you which reading came first.",
+      "errors": {"7": "That is elapsed time. The question asks for a change in envelopes."}
+    },
+    {
+      "kind": "near",
+      "prompt": "Printing costs 6 dollars for setup plus 2 dollars per poster. What is the total in dollars for 7 posters?",
+      "answers": ["20"],
+      "hint": "Sketch a single setup box beside one box for each poster.",
+      "errors": {"14": "You found the poster charge. Include the one-time setup cost.", "56": "Setup happens once per order. Multiply only the cost that repeats."}
+    },
+    {
+      "kind": "near",
+      "prompt": "A studio charges a 9 dollar reservation fee plus 4 dollars per hour. What is the total in dollars for 6 hours?",
+      "answers": ["33"],
+      "hint": "First budget for the hours, then account for reserving the studio.",
+      "errors": {"24": "That covers time alone. Which fee still applies before the first hour?"}
+    },
+    {
+      "kind": "transfer",
+      "prompt": "A tub fills at a constant rate. At minute 2 it holds 19 liters, at minute 5 it holds 34. How many liters were in it at minute zero?",
+      "answers": ["9"],
+      "hint": "Find the change per minute between the readings, then trace backward from the first reading.",
+      "errors": {"5": "That is liters per minute. Walk backward to find a volume.", "19": "The first observation came after filling began. Undo the earlier inflow."}
+    },
+    {
+      "kind": "transfer",
+      "prompt": "A steady download has 86 MB left at second 3 and 62 MB left at second 7. At what second after the start will 20 MB remain?",
+      "answers": ["14"],
+      "hint": "Track how fast the remaining amount falls. Mark your starting timestamp before adding an interval.",
+      "errors": {"7": "That interval starts at the second observation. Express the endpoint on the original clock.", "6": "That is a speed in MB per second. Use it to find a clock reading."}
+    }
+  ]
+}

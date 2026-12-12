@@ -1,0 +1,4 @@
+Illustrative instructor handout. Constant rates, lesson 3.
+Use a starting value and a constant rate to predict a total or reconstruct a missing value from two readings.
+Subtract readings in the same order as their times. A decreasing quantity has a negative rate.
+Show which quantity is measured per unit of time and explain what the value at time zero means.
