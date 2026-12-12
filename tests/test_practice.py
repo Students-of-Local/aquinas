@@ -84,6 +84,10 @@ class Practice(unittest.TestCase):
         self.assertIn("twice", self.turn("answer", "58")["repair"])
         secret = "learner-sentinel-68bc"
         self.turn("answer", secret)
+        saved = json.loads(self.state.read_text())
+        self.assertEqual(set(saved), {"binding", "results", "helped"})
+        self.assertNotIn(secret, str(saved))
+        self.assertTrue(saved["helped"])
         self.assertTrue(self.turn()["helped"])
         self.assertEqual(self.turn("answer", "24")["verdict"], "supported")
         state = json.loads(self.state.read_text())
@@ -121,3 +125,31 @@ class Practice(unittest.TestCase):
             self.pack.write_text(json.dumps({**original, **patch}))
             self.turn("start", fail=True)
         self.assertFalse(self.state.exists())
+
+    def test_filename_is_literal(self):
+        pack = json.loads(self.pack.read_text())
+        pack['source'] = 'Unit  3.txt'
+        self.pack.write_text(json.dumps(pack))
+        self.source.rename(self.lesson / pack['source'])
+        (self.lesson / 'Unit 3.txt').write_text('Different lesson.')
+        self.assertEqual(self.turn('start')['source'], pack['source'])
+        self.assertEqual(self.turn()['source'], pack['source'])
+
+    def test_answer_bound_ignores_line_terminator(self):
+        pack = json.loads(self.pack.read_text())
+        for item in pack['items'][:2]:
+            item['answers'] = ['x' * 500]
+        self.pack.write_text(json.dumps(pack))
+        self.turn('start')
+        for suffix in ('', '\n'):
+            self.turn('answer', 'x' * 501 + suffix, fail=True)
+            self.assertEqual(self.turn('answer', 'x' * 500 + suffix)['verdict'], 'independent')
+
+    def test_guidance_marks_conversational_help_before_answer(self):
+        tutor = (ROOT / "skills/tutor/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("without a scaffold", tutor)
+        self.assertIn("Run `hint` before giving any substantive help", tutor)
+        self.reach_transfer()
+        self.turn("hint")
+        self.assertEqual(self.turn()["evidence"]["transfer"], "supported")
+        self.assertEqual(self.turn("answer", "9")["verdict"], "supported")

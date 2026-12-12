@@ -35,7 +35,8 @@ def load(raw):
 def lesson(path):
     raw = path.read_bytes()
     pack = load(raw)
-    name, line = words(pack["source"]), pack["line"]
+    name, line = pack["source"], pack["line"]
+    words(name)
     check(Path(name).name == name, "Use a handout beside the pack.")
     source = (path.parent / name).read_bytes()
     lines = source.decode("utf-8").splitlines()
@@ -97,7 +98,7 @@ def practice(pack_path, path, action):
             state["helped"] = True
             view.update(repair=item["hint"], example=pack["worked"])
         else:
-            answer = words(sys.stdin.readline(501))
+            answer = words(sys.stdin.readline(502).removesuffix("\n"))
             if answer in item["answers"]:
                 history.append("supported" if helped else "independent")
                 state["helped"] = False
