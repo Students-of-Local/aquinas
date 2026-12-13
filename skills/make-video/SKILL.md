@@ -9,7 +9,7 @@ A teaching video a learner watches, pauses and answers. You do not draw, animate
 
 Paths like `templates/…` and `scripts/…` live at the repository root (two levels up from `skills/<name>/SKILL.md`). Other Aquinas skills are siblings (`../find-media/SKILL.md`). If a file is missing from your copy, follow this file: it is enough on its own.
 
-**Stand down when it isn't wanted.** A demo of an app, a vlog edit, a YouTube intro or a trailer is not this skill. To find an existing video, use `find-media`. To learn from a video they already have, use `video`.
+**Stand down when it isn't wanted.** A demo of an app, a vlog edit, a YouTube intro or a trailer is not this skill. When a learner wants a cinema-grade motion explainer, 3D visual breakdown, or publication launch reel, keep Aquinas for verifying every claim, quote, and calculation first, then hand off rendering and visual craft to [Hildegard](https://github.com/Students-of-Local/hildegard) (`hildegard-motion`, `hildegard-3d`, `hildegard-video-edit`). To find an existing video, use `find-media`. To learn from a video they already have, use `video`.
 
 Evidence and limits: names before process, narration with few words on screen and short segments follow Mayer's multimedia principles (*Multimedia Learning*, 3rd ed.; see `references/visual-teaching.md`); worked then faded examples follow Renkl et al. (2002) and questions during the video follow retrieval research (Roediger & Karpicke, 2006), both in `references/evidence.md`. No study has tested this player. Never say it raises grades.
 

@@ -28,26 +28,22 @@ MANIFEST_PATHS = [
     ".agents/plugins/marketplace.json",
 ]
 
-# Constructed via concatenation so raw repo greps produce zero false positives.
+# Generic structural privacy and secret patterns (zero personal strings or hostnames in public code).
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         label,
-        re.compile(pat, re.IGNORECASE),
+        re.compile(pat, flags),
     )
-    for label, pat in [
-        ("personal-first", r"\b" + "dono" + "van" + r"\b"),
-        ("personal-last", "ba" + "ney"),
-        ("personal-domain", "dba" + "ney"),
-        ("private-company", "barn" + "labs"),
-        ("private-fleet", "ba" + "neyfleet"),
-        ("private-vault", "ba" + "neyvault"),
-        ("private-hub", "mag" + "nus"),
-        ("private-host-1", r"\b" + "par" + "ish1" + r"\b"),
-        ("private-host-2", r"\b" + "cha" + "pel1" + r"\b"),
-        ("private-host-3", r"\b" + "ab" + "bey1" + r"\b"),
-        ("private-host-4", r"\b" + "rect" + "ory1" + r"\b"),
-        ("local-macos-path", "/Us" + "ers/"),
-        ("local-linux-path", "/ho" + "me/"),
+    for label, pat, flags in [
+        ("local-macos-path", r"/Us" + r"ers/", 0),
+        ("local-linux-path", r"/ho" + r"me/", 0),
+        ("local-windows-path", r"[A-Za-z]:\\Us" + r"ers\\", 0),
+        ("scratch-session-path", r"\.t3/(?:scratch|userdata)/|/tmp/claude-\d+/-home-", 0),
+        ("private-key-header", r"-----BEGIN (?:RSA |OPENSSH |EC |DSA |PGP )?PRIVATE KEY-----", 0),
+        ("github-token", r"\b(?:ghp_[A-Za-z0-9]{36}|gho_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,})\b", 0),
+        ("aws-access-key", r"\bAKIA[0-9A-Z]{16}\b", 0),
+        ("google-api-key", r"\bAIza[0-9A-Za-z_-]{35}\b", 0),
+        ("tailscale-cgnat-ip", r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b(?!/\d)", 0),
     ]
 ]
 
