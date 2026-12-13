@@ -13,7 +13,7 @@ Evidence tags: **Strong** (replicated, meta-analytic or classroom-relevant), **M
 
 ## 0. Rules that override everything else
 
-1. **Meaning before mnemonic.** If the content has a mechanism, teach the mechanism first. Hook only the arbitrary residue.
+1. **Meaning and generative priming before arbitrary mnemonic.** If the content has a causal mechanism or visual structure, prime it first with one easy-to-remember generative seed anchor (`references/memory-priming.md`: pre-test -> causal/spatial keystone -> reconstruct the rest -> contrast -> fade). Hook only the arbitrary residue.
 2. **Every hook must encode true facts.** Check each letter, image and word against the source before giving it. A wrong hook is harder to remove than a wrong fact.
 3. **Hooks get tested, not admired.** A hook counts only after the learner retrieves the target from it, unaided, after a delay.
 4. **Learner builds or co-builds where possible.** Offer a draft; invite them to replace any part that does not feel like theirs.
