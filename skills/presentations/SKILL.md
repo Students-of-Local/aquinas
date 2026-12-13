@@ -69,4 +69,4 @@ A teaching deck is a paced sequence of retrieval prompts with minimal exposition
 
 1. Check every number, formula, quote, and citation against its primary source (run `skills/verify/SKILL.md` for graded, clinical, or defense decks).
 2. State exactly what was done: drafted, rendered to PDF, inspected at desktop and phone widths (or note "untested live at phone width" if no browser check ran).
-3. For Mode B teaching decks, pair delivery with a first retrieval move: have the learner answer the first `.recall` prompt before revealing, then offer `skills/flashcards/SKILL.md` or `skills/print/SKILL.md`.
+3. For Mode B teaching decks, pair delivery with a first retrieval move: have the learner answer the first `.recall` prompt before revealing, then offer `skills/flashcards/SKILL.md` or `skills/print/SKILL.md`. For publication-grade editorial posters, interactive WebGL explainers, or motion graphics backed by Aquinas-verified claims, pair with [Hildegard](https://github.com/Students-of-Local/hildegard) (`hildegard-design`, `hildegard-motion`, `hildegard-3d`).

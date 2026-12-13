@@ -53,6 +53,10 @@ Start from sources that state a license and have editorial review. Full table, U
 - **Proprietary, link, don't copy:** Kenhub (private use only; images licensable separately), TeachMeAnatomy (copies for your own educational needs only), Visible Body (subscription), BioRender (free plan: no publishing figures; standalone redistribution of its icons prohibited on all plans).
 
 Search moves:
+- If [Local Studio Search](https://github.com/Students-of-Local/local-studio-search) (`lss`) is installed, prefer it for deterministic, license-labeled retrieval before manual browsing:
+  - Open-licensed diagrams, photos, and specimens: `lss --json search "<concept> diagram" --sources images --limit 5` (returns tracking-free Wikimedia Commons and Openverse `asset_url` plus normalized CC license fields).
+  - Open video/audio clips: `lss --json search "<phenomenon>" --sources broll --limit 5`.
+  - Timestamped YouTube transcript vetting and exact clip segments: `lss --json media transcript "<watch-url>" --query "<must-say term>"` to jump straight to the exact second a course claim is taught, and `lss --json media download "<watch-url>" --start-ms <ms> --end-ms <ms>` when a short study segment is needed locally.
 - Use the discipline's term plus the view: "nephron diagram labeled SVG", "simple cuboidal epithelium H&E 40x", "SN2 animation".
 - Filter by license first (Commons, Openverse), then judge quality.
 - For structures, search by PDB ID or molecule name in RCSB and PubChem; for 3D small molecules, MolView or ChemTube3D.
