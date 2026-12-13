@@ -70,6 +70,7 @@ This file routes every academic and learning request to the right sub-skill and 
 | Tracking mastery, what is due, session wrap-up, returning after a gap, readiness checks | **progress** | `skills/progress/SKILL.md` |
 | Teachers, professors, or trainers preparing lesson plans, rubrics, and quizzes for their students | **teacher** | `skills/teacher/SKILL.md` |
 | Independent accuracy, citation, and alignment verification before shipping high-stakes material | **verify** | `skills/verify/SKILL.md` |
+| Choosing the right workflow for Small (1B-9B), Medium (14B-35B), or Frontier models, JSON study-pack builders, and Pre/PostToolUse enforcement hooks | **model-tiers** | `skills/model-tiers/SKILL.md` |
 
 ### Typical Multi-Skill Flows
 
@@ -79,10 +80,10 @@ This file routes every academic and learning request to the right sub-skill and 
 
 ### Shared References, Templates, and Scripts (Repository Root)
 
-- **Academic references:** `references/citation-formats.md`, `references/academic-writing-checklist.md`, `references/latex-typst-guide.md`, `references/funding-sources.md`, `references/open-academic-sources.md`, `references/research-method.md`, `references/skill-map.md`.
+- **Academic references:** `references/citation-formats.md`, `references/academic-writing-checklist.md`, `references/latex-typst-guide.md`, `references/funding-sources.md`, `references/open-academic-sources.md`, `references/research-method.md`, `references/skill-map.md`, `references/model-tiers.md`.
 - **Learning references:** `references/how-the-mind-learns.md`, `references/teaching-methods.md`, `references/subject-playbooks.md`, `references/visual-teaching.md`, `references/media-sources.md`, `references/evidence.md`, `references/first-session.md`, `references/personalization.md`, `references/learn-anything.md`, `references/learner-record.md`, `references/inclusive-teaching.md`, `references/production-lessons.md`, `references/narration.md`, `references/video-finder.md`, `references/session-template.md`.
 - **Templates:** `templates/funding-tracker.md`, `templates/slides-deck.html`, `templates/study-guide-slim.html`, `templates/practice-test.html`, `templates/diagram-worksheet.html`, `templates/lab-standalone.html`, `templates/lab-spec.md`, `templates/flashcards-deck.html`, `templates/exam-game.html`, `templates/inline-widgets.html`, `templates/visual-stepper.html`, `templates/video-player.html`, `templates/video-lesson.json`, `templates/learner-profile.md`, `templates/study-plan.md`, `templates/gradebook.md`, `templates/verification-report.md`, `templates/course-intake.md`, `templates/course-project-prompt.md`, `templates/learning-path.md`, `templates/session-log.md`.
-- **Scripts:** `scripts/cite_check.py`, `scripts/grant_check.py`, `scripts/check.py`, `scripts/make_slides_pdf.py`, `scripts/make_pdf.py`, `scripts/fsrs.py`, `scripts/yt.py`, `scripts/video_check.py`, `scripts/voice_check.py`, `scripts/video_voice.py`, `scripts/video_export.py`.
+- **Scripts:** `scripts/cite_check.py`, `scripts/grant_check.py`, `scripts/check.py`, `scripts/build_study_pack.py`, `scripts/make_slides_pdf.py`, `scripts/make_pdf.py`, `scripts/fsrs.py`, `scripts/yt.py`, `scripts/video_check.py`, `scripts/voice_check.py`, `scripts/video_voice.py`, `scripts/video_export.py`.
 
 ## 2. Core Rules (Everywhere)
 
