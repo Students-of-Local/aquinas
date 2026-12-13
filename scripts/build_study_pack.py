@@ -130,6 +130,7 @@ def render_html(spec: dict) -> str:
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }}
 *, *::before, *::after {{ box-sizing: border-box; }}
+[hidden] {{ display: none !important; }}
 html, body {{
   margin: 0;
   padding: 0;

@@ -57,6 +57,7 @@ class AquinasHooksAndTiersTests(unittest.TestCase):
                 self.assertEqual(meta["mode"], mode)
                 html_text = out.read_text(encoding="utf-8")
                 self.assertIn("Aquinas Study Pack", html_text)
+                self.assertIn("[hidden] { display: none !important; }", html_text)
                 self.assertNotIn("<script src=", html_text)
                 # Hook must pass clean generated HTML even in small tier.
                 hk = subprocess.run(
