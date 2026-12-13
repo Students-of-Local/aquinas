@@ -27,7 +27,7 @@ Aquinas adapts its workflow to the active model's capability tier while keeping 
    ```
 
 2. **One-question Socratic tutoring:** Ask one focused retrieval question per turn, wait for the learner's commitment, then state the honest verdict (*right*, *not yet*, *partly right*) before giving the next step.
-3. **Citations and drafts:** Never guess a DOI, year, page number, or quote from memory. Verify every `.bib` with `python3 scripts/cite_check.py refs.bib` and check every draft with `hooks/aquinas_hook.py --check draft.md --tier small`.
+3. **Citations and drafts:** Never guess a DOI, year, page number, or quote from memory. Verify every `.bib` with `python3 scripts/cite_check.py --bib refs.bib` and check every draft with `hooks/aquinas_hook.py --check draft.md --tier small`.
 
 ## Medium & Frontier Escalation
 

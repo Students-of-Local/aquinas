@@ -19,7 +19,9 @@ class AquinasHooksAndTiersTests(unittest.TestCase):
     def test_hooks_manifest_valid(self) -> None:
         cfg = json.loads(HOOKS_JSON.read_text(encoding="utf-8"))
         self.assertIn("PostToolUse", cfg["hooks"])
-        self.assertIn("aquinas_hook.py", json.dumps(cfg))
+        dumped = json.dumps(cfg)
+        self.assertIn("aquinas_hook.py", dumped)
+        self.assertIn("${CLAUDE_PLUGIN_ROOT:-.}/hooks/aquinas_hook.py", dumped)
 
     def test_build_study_pack_generates_clean_html_for_all_modes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -113,6 +115,110 @@ class AquinasHooksAndTiersTests(unittest.TestCase):
             self.assertIn("socratic-hook", ctx_h)
             self.assertIn("[Aquinas Tier: small]", ctx_h)
             self.assertIn("build_study_pack.py", ctx_h)
+
+    def test_hook_checks_valid_and_broken_bib_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            valid_bib = t / "valid.bib"
+            valid_bib.write_text(
+                "@article{knuth1984,\n"
+                "  author = {Donald E. Knuth},\n"
+                "  title = {Literate Programming},\n"
+                "  journal = {The Computer Journal},\n"
+                "  year = {1984},\n"
+                "  volume = {27},\n"
+                "  number = {2},\n"
+                "  pages = {97--111},\n"
+                "  doi = {10.1093/comjnl/27.2.97}\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            ok = subprocess.run(
+                [sys.executable, "-B", str(HOOK), "--check", str(valid_bib)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+
+            bad_bib = t / "bad.bib"
+            bad_bib.write_text(
+                "@article{stub2025,\n"
+                "  author = {Jane Doe},\n"
+                "  title = {Placeholder Entry},\n"
+                "  year = {2025},\n"
+                "  doi = {10.xxxx/placeholder}\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            bad = subprocess.run(
+                [sys.executable, "-B", str(HOOK), "--check", str(bad_bib)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(bad.returncode, 1, bad.stdout + bad.stderr)
+            self.assertIn("cite-hook", bad.stdout)
+            self.assertNotIn("unrecognized arguments", bad.stdout)
+
+    def test_hook_handles_non_utf8_stdin_nul_path_and_fenced_dashes(self) -> None:
+        raw_res = subprocess.run(
+            [sys.executable, "-B", str(HOOK)],
+            input=b"\xff\xfe\x00not-utf8",
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(raw_res.returncode, 0, raw_res.stderr)
+
+        nul_res = subprocess.run(
+            [sys.executable, "-B", str(HOOK)],
+            input=json.dumps(
+                {
+                    "hook_event_name": "PostToolUse",
+                    "tool_name": "Write",
+                    "tool_input": {"file_path": "bad\x00path.md"},
+                }
+            ),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(nul_res.returncode, 0, nul_res.stderr)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            md = Path(tmp) / "fenced.md"
+            md.write_text("Clean prose.\n\n```text\ninside code \u2014 allowed\n```\n", encoding="utf-8")
+            res = subprocess.run(
+                [sys.executable, "-B", str(HOOK), "--check", str(md)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+    def test_build_study_pack_accepts_numeric_zero_answer(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            spec = t / "zero.json"
+            out = t / "zero.html"
+            spec.write_text(
+                json.dumps(
+                    {
+                        "mode": "quiz",
+                        "title": "Limits Warmup",
+                        "items": [{"prompt": "What is sin(0)?", "answer": 0}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            res = subprocess.run(
+                [sys.executable, "-B", str(BUILDER), str(spec), str(out)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            self.assertIn('"answer": "0"', out.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

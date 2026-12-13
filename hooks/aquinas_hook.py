@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aquinas academic & Socratic learning enforcement hook (PreToolUse / PostToolUse + CLI).
+"""Aquinas academic & Socratic learning enforcement hook (PostToolUse + CLI).
 
 Supports standard agent hook JSON on stdin (Claude Code / OpenCode / Local Studio / Antigravity):
   PostToolUse (Write / Edit):
@@ -51,26 +51,45 @@ def current_tier(override: str | None = None) -> str:
     return raw if raw in VALID_TIERS else "medium"
 
 
+def _strip_code_fences(text: str) -> str:
+    out: list[str] = []
+    in_fence = False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if not in_fence:
+            out.append(line)
+    return "\n".join(out)
+
+
 def _run_py(script: Path, *args: str) -> tuple[int, str]:
     if not script.is_file():
         return 0, ""
-    proc = subprocess.run(
-        [sys.executable, "-B", str(script), *args],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        timeout=20,
-    )
+    try:
+        proc = subprocess.run(
+            [sys.executable, "-B", str(script), *args],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=20,
+        )
+    except (subprocess.TimeoutExpired, OSError):
+        return 0, ""
     return proc.returncode, (proc.stdout + "\n" + proc.stderr).strip()
 
 
 def inspect_written_file(path_str: str, tier: str) -> list[str]:
     notes: list[str] = []
-    if not path_str:
+    if not path_str or "\x00" in path_str:
         return notes
-    p = Path(path_str)
-    if p.is_symlink() or not p.is_file():
+    try:
+        p = Path(path_str)
+        if p.is_symlink() or not p.is_file():
+            return notes
+        resolved = p.resolve()
+    except (OSError, ValueError):
         return notes
 
     ext = p.suffix.lower()
@@ -82,7 +101,7 @@ def inspect_written_file(path_str: str, tier: str) -> list[str]:
         return notes
 
     if ext == ".bib":
-        rc, out = _run_py(CITE_CHECK, str(p))
+        rc, out = _run_py(CITE_CHECK, "--bib", str(resolved))
         if rc != 0 and out:
             notes.append(f"[Aquinas cite-hook] {p.name} failed cite_check.py:\n{out[:1200]}")
     elif ext in (".md", ".tex", ".typ"):
@@ -90,15 +109,16 @@ def inspect_written_file(path_str: str, tier: str) -> list[str]:
             notes.append(
                 f"[Aquinas citation-guard] {p.name} contains unverified placeholder citations "
                 "(e.g. [citation needed] or 10.xxxx/). Verify every source from a primary record "
-                "and run `python3 scripts/cite_check.py` before delivering."
+                "and run `python3 scripts/cite_check.py --bib <file.bib>` before delivering."
             )
-        if "\u2014" in text or "\u2013" in text:
+        prose = _strip_code_fences(text) if ext == ".md" else text
+        if "\u2014" in prose or "\u2013" in prose:
             notes.append(
                 f"[Aquinas style-hook] {p.name} contains em/en dashes. Aquinas prose uses plain "
                 "punctuation without em or en dashes (Rule 2.4.3)."
             )
     elif ext == ".json" and ("grant" in name_low or "packet" in name_low):
-        rc, out = _run_py(GRANT_CHECK, str(p))
+        rc, out = _run_py(GRANT_CHECK, "--spec", str(resolved))
         if rc != 0 and out:
             notes.append(f"[Aquinas grant-hook] {p.name} failed grant_check.py:\n{out[:1200]}")
     elif ext in (".html", ".htm"):
@@ -148,7 +168,10 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"ok": len(notes) == 0, "tier": tier, "notes": notes}))
         return 0 if not notes else 1
 
-    raw = sys.stdin.read().strip()
+    try:
+        raw = sys.stdin.buffer.read().decode("utf-8", errors="replace").strip()
+    except OSError:
+        return 0
     if not raw:
         return 0
     try:

@@ -70,7 +70,7 @@ This file routes every academic and learning request to the right sub-skill and 
 | Tracking mastery, what is due, session wrap-up, returning after a gap, readiness checks | **progress** | `skills/progress/SKILL.md` |
 | Teachers, professors, or trainers preparing lesson plans, rubrics, and quizzes for their students | **teacher** | `skills/teacher/SKILL.md` |
 | Independent accuracy, citation, and alignment verification before shipping high-stakes material | **verify** | `skills/verify/SKILL.md` |
-| Choosing the right workflow for Small (1B-9B), Medium (14B-35B), or Frontier models, JSON study-pack builders, and Pre/PostToolUse enforcement hooks | **model-tiers** | `skills/model-tiers/SKILL.md` |
+| Choosing the right workflow for Small (1B-9B), Medium (14B-35B), or Frontier models, JSON study-pack builders, and PostToolUse enforcement hooks | **model-tiers** | `skills/model-tiers/SKILL.md` |
 
 ### Typical Multi-Skill Flows
 

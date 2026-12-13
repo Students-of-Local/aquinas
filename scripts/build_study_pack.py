@@ -56,6 +56,14 @@ def _str(val: object, name: str, max_len: int = 320, required: bool = False) -> 
     return s[:max_len]
 
 
+def _first_present(entry: dict, *keys: str):
+    for key in keys:
+        val = entry.get(key)
+        if val is not None and val != "":
+            return val
+    return None
+
+
 def validate_spec(raw: object) -> dict:
     if not isinstance(raw, dict):
         fail("spec root must be a JSON object")
@@ -80,8 +88,8 @@ def validate_spec(raw: object) -> dict:
     for idx, entry in enumerate(raw_items):
         if not isinstance(entry, dict):
             fail(f"items[{idx}] must be an object")
-        prompt = _str(entry.get("prompt") or entry.get("question") or entry.get("front"), f"items[{idx}].prompt", 400, required=True)
-        answer = _str(entry.get("answer") or entry.get("back"), f"items[{idx}].answer", 600, required=True)
+        prompt = _str(_first_present(entry, "prompt", "question", "front"), f"items[{idx}].prompt", 400, required=True)
+        answer = _str(_first_present(entry, "answer", "back"), f"items[{idx}].answer", 600, required=True)
         hint = _str(entry.get("hint", ""), f"items[{idx}].hint", 240)
         source = _str(entry.get("source", ""), f"items[{idx}].source", 160)
         items.append({"prompt": prompt, "answer": answer, "hint": hint, "source": source})
@@ -370,7 +378,7 @@ def main(argv: list[str] | None = None) -> int:
         fail(f"spec file not found: {spec_path}")
     try:
         raw = json.loads(spec_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         fail(f"could not parse spec JSON: {exc}")
 
     spec = validate_spec(raw)
