@@ -2,6 +2,23 @@
 
 An open-source academic research, scholarly writing, citation, presentation, open-source discovery, and Socratic learning skill suite for AI coding and chat assistants.
 
+
+## 1-Minute Install & Default Tooling (LSS / LSB / LSC)
+
+```sh
+npx skills add Students-of-Local/aquinas
+```
+
+Model floor: `DeepSeek-V4.1-Flash-1214` through frontier models (`<=3B` local models live in [project-90-public](https://github.com/Students-of-Local/project-90-public)).
+Default stack: **LSS** ([local-studio-search](https://github.com/Students-of-Local/local-studio-search)) for primary papers/open textbooks, **LSB / LSC** ([local-studio-use](https://github.com/Students-of-Local/local-studio-use)) for rendered slide/HTML verification.
+
+### 6-Saint Cross-Hops
+- **Creative media & documentaries** -> [Hildegard (Creative)](https://github.com/Students-of-Local/hildegard)
+- **Software, web apps, AI/ML, perf & security** -> [Kolbe (Software & AI)](https://github.com/Students-of-Local/kolbe)
+- **Physical engineering, CAD, PCBs & hardware** -> [Dunstan (Physical & Hardware)](https://github.com/Students-of-Local/dunstan)
+- **Business, personal finance, tax & US state law** -> [Ivo (Business & Law)](https://github.com/Students-of-Local/ivo)
+- **Frontier chemistry, biology & physics discovery** -> [Albertus (Science)](https://github.com/Students-of-Local/albertus)
+
 Aquinas combines and supersedes [`Students-of-Local/myelinate`](https://github.com/Students-of-Local/myelinate), unifying the complete 21-skill Socratic study suite with 7 academic research, reporting, citation, presentation, writing, grants/scholarships, and open-source discovery skills (29 skills total including the `aquinas` router) plus deterministic Python checkers.
 
 ## What Aquinas covers
