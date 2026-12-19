@@ -61,7 +61,7 @@ Use the matching `skills/<name>/SKILL.md` by path to avoid name collisions. Star
 | Independent accuracy, citation, and alignment verification before shipping high-stakes material | `skills/verify/SKILL.md` |
 | Choosing the right workflow for Small (1B-9B), Medium (14B-35B), or Frontier models, JSON study-pack builders, and PostToolUse enforcement hooks | `skills/model-tiers/SKILL.md` |
 
-For publication combine research, reporting, citations, writing and verification. For applications consult `references/funding-sources.md` and `templates/funding-tracker.md`, then check citations and the packet. For exam prep combine tutoring, planning, flashcards or a lab, assessment and debrief. Find supporting guides in `references/`, reusable layouts in `templates/` and checks in `scripts/`.
+For publication combine research, reporting, citations, writing and verification. For applications consult `references/funding-sources.md` and `templates/funding-tracker.md`, then use the writing guide, check citations only when citing literature and run `scripts/grant_check.py` before applicant review and submission. For exam prep combine tutoring, planning, flashcards or a lab, assessment and debrief. Find supporting guides in `references/`, reusable layouts in `templates/` and checks in `scripts/`.
 
 ## 2. Core Rules (Everywhere)
 
