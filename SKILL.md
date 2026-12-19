@@ -27,7 +27,7 @@ Use the matching `skills/<name>/SKILL.md` by path to avoid name collisions. Star
 | Request | Path |
 | --- | --- |
 | Scholarly database searches, primary sources, DOI, preprints, retractions, systematic review logs | `skills/research/SKILL.md` |
-| Research reports, IMRaD, lab reports, literature reviews, evidence synthesis and humanities papers | `skills/research-report/SKILL.md` |
+| Research reports, IMRaD, policy and technical briefs, lab reports, literature reviews, evidence synthesis and humanities papers | `skills/research-report/SKILL.md` |
 | Citation formats, bibliography conversion, manuscript audits, BibTeX, CSL and Zotero | `skills/citations/SKILL.md` |
 | Academic talks, defenses, posters, journal clubs, teaching and study decks | `skills/presentations/SKILL.md` |
 | Review academic writing, rebuttals, proposals, LaTeX, Typst, Pandoc and Quarto builds | `skills/writing/SKILL.md` |
@@ -61,7 +61,7 @@ Use the matching `skills/<name>/SKILL.md` by path to avoid name collisions. Star
 | Independent accuracy, citation, and alignment verification before shipping high-stakes material | `skills/verify/SKILL.md` |
 | Choosing the right workflow for Small (1B-9B), Medium (14B-35B), or Frontier models, JSON study-pack builders, and PostToolUse enforcement hooks | `skills/model-tiers/SKILL.md` |
 
-For publication combine research, reporting, citations, writing and verification. For applications consult `references/funding-sources.md` and `templates/funding-tracker.md`, then use the writing guide, check citations only when citing literature and run `scripts/grant_check.py` before applicant review and submission. For exam prep combine tutoring, planning, flashcards or a lab, assessment and debrief. Find supporting guides in `references/`, reusable layouts in `templates/` and checks in `scripts/`.
+For publication combine research, reporting, citations, writing and verification. For applications consult `references/funding-sources.md` and `templates/funding-tracker.md`, then use the writing guide, open the citations guide when citing literature, check every bibliography with `scripts/cite_check.py` and run `scripts/grant_check.py` before applicant review and submission. For exam prep combine tutoring, planning, flashcards or a lab, assessment and debrief. Find supporting guides in `references/`, reusable layouts in `templates/` and checks in `scripts/`.
 
 ## 2. Core Rules (Everywhere)
 

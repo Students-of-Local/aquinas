@@ -14,12 +14,28 @@ class RouterTests(unittest.TestCase):
         routes = {lane: task.lower() for task, lane in re.findall(
             r"^\| ([^|]+) \| `skills/([\w-]+)/SKILL.md`", table, re.MULTILINE)}
         expected = set("research research-report citations presentations writing grants-scholarships open-sources tutor assignment teach code course-project project notes assess lab print flashcards game memory-hooks study-plan find-media video make-video debrief progress teacher verify model-tiers".split())
+        for lane, task in {
+            "research": "database searches",
+            "research-report": "policy and technical briefs",
+            "citations": "bibliography",
+            "presentations": "defenses",
+            "writing": "rebuttals",
+            "grants-scholarships": "eligibility",
+            "open-sources": "atlases",
+            "tutor": "enrolled",
+            "assignment": "graded",
+            "flashcards": "anki",
+            "make-video": "narrated",
+            "video": "playlist",
+        }.items():
+            self.assertIn(task, routes[lane], lane)
+        self.assertIn("check every bibliography with `scripts/cite_check.py`", table)
         self.assertEqual(set(routes), expected)
         for lane in expected:
             self.assertTrue((ROOT / "skills" / lane / "SKILL.md").is_file(), lane)
         self.assertIn("graded", routes["assignment"])
         self.assertIn("fellowship", routes["grants-scholarships"])
-        self.assertIn("writing guide, check citations only when citing literature", table)
+        self.assertIn("open the citations guide when citing literature", table)
         self.assertIn("scripts/grant_check.py", table)
 
     def test_entry_budget(self):
