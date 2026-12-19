@@ -18,72 +18,50 @@ description: >-
 
 Version 1.1.1 | https://github.com/Students-of-Local/aquinas | MIT
 
-Aquinas is a complete open-source academic research, scholarly writing, grant and scholarship application, presentation, citation, open-source discovery, and Socratic learning suite. It combines and supersedes the Myelinate study suite with deep academic research, research reporting, citation hygiene, academic presentations, writing craft, grants and scholarships preparation, and open textbook/media sourcing.
-
-This file routes every academic and learning request to the right sub-skill and holds the shared rules that govern all of them. It works standalone in plain chat or installed as a plugin across Claude Code, Antigravity, Cursor, and Codex.
-
-## 0. How to start
-
-1. Identify the user's actual task from the Route table (§1) and load the matching `skills/<name>/SKILL.md` directly by path (not only by skill name, because other installed skills may share short names like `research` or `verify`).
-2. Keep the boundary clean:
-   - **Academic research, reporting, citations, presentations, writing review, grants/scholarships, open sources:** deliver rigorous, primary-source-verified academic work directly (respecting the graded-coursework boundary in §2.2 and never submitting applications autonomously).
-   - **Studying, tutoring, and skill building:** follow Socratic learning rules (§2.3) so the learner does the thinking and leaves more capable, not more dependent.
-   - **No false starts:** ordinary software delivery or non-academic work stays outside Aquinas unless the user explicitly asks to learn from it.
-3. Start the work immediately. Do not summarize the repository back to the user or announce internal skill names unless asked.
+Use the matching `skills/<name>/SKILL.md` by path to avoid name collisions. Start the task without narrating setup. Verify research against primary sources. Leave applications to the applicant for submission. For graded work follow section 2.2, and for study follow section 2.3. Skip ordinary software and nonacademic tasks unless the user asks to learn.
 
 ## 1. Route
 
 ### Academic Research, Writing, Presentations, and Open Sources
 
-| Request | Sub-skill | Path |
-| --- | --- | --- |
-| Multi-agent deep research, scholarly database searches (OpenAlex, Semantic Scholar, PubMed, Crossref, arXiv, SEP), DOI/preprint/retraction verification, systematic or scoping review search logs, primary-source hunting | **research** | `skills/research/SKILL.md` |
-| Academic research reports, IMRaD papers, lab reports, literature reviews, evidence synthesis, policy/technical briefs, humanities or philosophy papers | **research-report** | `skills/research-report/SKILL.md` |
-| Citation formatting and bibliography conversion (APA 7th, MLA 9th, Chicago 17th/18th NB & AD, IEEE, AMA 11th, Vancouver, Harvard, Turabian, ACS, CSE, Bluebook, OSCOLA, BibTeX/BibLaTeX/CSL/Zotero), `.bib`/manuscript audits | **citations** | `skills/citations/SKILL.md` |
-| Conference talks, thesis/dissertation defenses, seminar talks, lab meetings, journal clubs, academic posters, OR retrieval-driven teaching/study slide decks (HTML/PDF/Beamer/Quarto/PPTX) | **presentations** | `skills/presentations/SKILL.md` |
-| Checking, diagnosing, and improving academic writing (essays, papers, theses, abstracts, claim-evidence-warrant, AI-slop cleanup), peer-review rebuttals, grant/fellowship proposals, LaTeX/Typst/Pandoc/Quarto builds | **writing** | `skills/writing/SKILL.md` |
-| Finding, vetting, and tracking scholarships, fellowships, and research/project grants, decoding funder rubrics and formatting specs, filling out forms, drafting statements, budgets, and recommender brag sheets, auditing packets before personal submission | **grants-scholarships** | `skills/grants-scholarships/SKILL.md` |
-| Free/open textbooks, primary classic texts, anatomy and histology photos/atlases, scientific icons, museum collections, open research datasets, license and TASL attribution checks | **open-sources** | `skills/open-sources/SKILL.md` |
+| Request | Path |
+| --- | --- |
+| Scholarly database searches, primary sources, DOI, preprints, retractions, systematic review logs | `skills/research/SKILL.md` |
+| Research reports, IMRaD, lab reports, literature reviews, evidence synthesis and humanities papers | `skills/research-report/SKILL.md` |
+| Citation formats, bibliography conversion, manuscript audits, BibTeX, CSL and Zotero | `skills/citations/SKILL.md` |
+| Academic talks, defenses, posters, journal clubs, teaching and study decks | `skills/presentations/SKILL.md` |
+| Review academic writing, rebuttals, proposals, LaTeX, Typst, Pandoc and Quarto builds | `skills/writing/SKILL.md` |
+| Find and vet scholarships, fellowships and grants, check eligibility, forms, budgets and packets | `skills/grants-scholarships/SKILL.md` |
+| Open textbooks, primary texts, anatomy and histology atlases, licensed media, datasets and TASL attribution | `skills/open-sources/SKILL.md` |
 
 ### Studying, Tutoring, and Active Learning (Combined Study Suite)
 
-| Request | Sub-skill | Path |
-| --- | --- | --- |
-| Enrolled course help: syllabus/slides/study-guide setup, concept explanations, diagrams, quick drills, exam prep, practice-answer checks, voice tutoring | **tutor** | `skills/tutor/SKILL.md` |
-| Graded or submittable class work (problem sets, lab reports, essays, coding assignments), including pre-submission draft review | **assignment** | `skills/assignment/SKILL.md` |
-| Self-directed learning outside a class (personal goal, skill, craft, language, instrument, work topic) | **teach** | `skills/teach/SKILL.md` |
-| Understanding code you must own (inherited repo, PR review, library trace, error diagnosis with learning intent) | **code** | `skills/code/SKILL.md` |
-| Designing a complete reusable course package (syllabus, lessons, assignments, tests) | **course-project** | `skills/course-project/SKILL.md` |
-| Learning while building a personal project | **project** | `skills/project/SKILL.md` |
-| Studying from or reviewing the learner's own notes (Drive, OneDrive, Notion, Obsidian, paper photos) | **notes** | `skills/notes/SKILL.md` |
-| Scored practice exams, rubric grading of a completed test, gradebook tracking | **assess** | `skills/assess/SKILL.md` |
-| Interactive learning lab or simulation where the learner manipulates variables or drags parts | **lab** | `skills/lab/SKILL.md` |
-| Paper practice test, printable worksheet, slim study guide, or blank diagram PDF | **print** | `skills/print/SKILL.md` |
-| Spaced-repetition flashcards and exports (Anki, Quizlet, Obsidian, HTML deck, FSRS-lite) | **flashcards** | `skills/flashcards/SKILL.md` |
-| Typed retrieval study game with memorize gate and delayed rechecks | **game** | `skills/game/SKILL.md` |
-| Mnemonics, memory priming (easy-to-remember seed anchors that unlock the rest), and hooks | **memory-hooks** | `skills/memory-hooks/SKILL.md` + `references/memory-priming.md` |
-| Exam-dated study schedules, spaced review plans, and cram triage | **study-plan** | `skills/study-plan/SKILL.md` |
-| Finding vetted videos, licensed figures, models, or simulations for active study | **find-media** | `skills/find-media/SKILL.md` |
-| Active learning from a specific video, lecture, playlist, or transcript | **video** | `skills/video/SKILL.md` |
-| Making a source-verified narrated teaching video with pause questions | **make-video** | `skills/make-video/SKILL.md` |
-| Post-exam debrief on a returned graded test, quiz, or practical | **debrief** | `skills/debrief/SKILL.md` |
-| Tracking mastery, what is due, session wrap-up, returning after a gap, readiness checks | **progress** | `skills/progress/SKILL.md` |
-| Teachers, professors, or trainers preparing lesson plans, rubrics, and quizzes for their students | **teacher** | `skills/teacher/SKILL.md` |
-| Independent accuracy, citation, and alignment verification before shipping high-stakes material | **verify** | `skills/verify/SKILL.md` |
-| Choosing the right workflow for Small (1B-9B), Medium (14B-35B), or Frontier models, JSON study-pack builders, and PostToolUse enforcement hooks | **model-tiers** | `skills/model-tiers/SKILL.md` |
+| Request | Path |
+| --- | --- |
+| Enrolled course help: syllabus/slides/study-guide setup, concept explanations, diagrams, quick drills, exam prep, practice-answer checks, voice tutoring | `skills/tutor/SKILL.md` |
+| Graded or submittable class work (problem sets, lab reports, essays, coding assignments), including pre-submission draft review | `skills/assignment/SKILL.md` |
+| Self-directed learning outside a class (personal goal, skill, craft, language, instrument, work topic) | `skills/teach/SKILL.md` |
+| Understanding code you must own (inherited repo, PR review, library trace, error diagnosis with learning intent) | `skills/code/SKILL.md` |
+| Designing a complete reusable course package (syllabus, lessons, assignments, tests) | `skills/course-project/SKILL.md` |
+| Learning while building a personal project | `skills/project/SKILL.md` |
+| Studying from or reviewing the learner's own notes (Drive, OneDrive, Notion, Obsidian, paper photos) | `skills/notes/SKILL.md` |
+| Scored practice exams, rubric grading of a completed test, gradebook tracking | `skills/assess/SKILL.md` |
+| Interactive learning lab or simulation where the learner manipulates variables or drags parts | `skills/lab/SKILL.md` |
+| Paper practice test, printable worksheet, slim study guide, or blank diagram PDF | `skills/print/SKILL.md` |
+| Spaced-repetition flashcards and exports (Anki, Quizlet, Obsidian, HTML deck, FSRS-lite) | `skills/flashcards/SKILL.md` |
+| Typed retrieval study game with memorize gate and delayed rechecks | `skills/game/SKILL.md` |
+| Mnemonics, memory priming (easy-to-remember seed anchors that unlock the rest), and hooks | `skills/memory-hooks/SKILL.md` + `references/memory-priming.md` |
+| Exam-dated study schedules, spaced review plans, and cram triage | `skills/study-plan/SKILL.md` |
+| Finding vetted videos, licensed figures, models, or simulations for active study | `skills/find-media/SKILL.md` |
+| Active learning from a specific video, lecture, playlist, or transcript | `skills/video/SKILL.md` |
+| Making a source-verified narrated teaching video with pause questions | `skills/make-video/SKILL.md` |
+| Post-exam debrief on a returned graded test, quiz, or practical | `skills/debrief/SKILL.md` |
+| Tracking mastery, what is due, session wrap-up, returning after a gap, readiness checks | `skills/progress/SKILL.md` |
+| Teachers, professors, or trainers preparing lesson plans, rubrics, and quizzes for their students | `skills/teacher/SKILL.md` |
+| Independent accuracy, citation, and alignment verification before shipping high-stakes material | `skills/verify/SKILL.md` |
+| Choosing the right workflow for Small (1B-9B), Medium (14B-35B), or Frontier models, JSON study-pack builders, and PostToolUse enforcement hooks | `skills/model-tiers/SKILL.md` |
 
-### Typical Multi-Skill Flows
-
-- **Research to publication:** `skills/research/SKILL.md` -> `skills/research-report/SKILL.md` -> `skills/citations/SKILL.md` + `scripts/cite_check.py` -> `skills/writing/SKILL.md` -> `skills/verify/SKILL.md`.
-- **Grants, fellowships, and scholarships:** `skills/grants-scholarships/SKILL.md` (`references/funding-sources.md`, `templates/funding-tracker.md`) -> `skills/writing/SKILL.md` -> `skills/citations/SKILL.md` (when citing literature) -> `scripts/grant_check.py` -> applicant personal review and submission.
-- **Course study and exam prep:** `skills/tutor/SKILL.md` -> `skills/study-plan/SKILL.md` -> `skills/flashcards/SKILL.md` or `skills/lab/SKILL.md` -> `skills/assess/SKILL.md` -> `skills/debrief/SKILL.md`.
-
-### Shared References, Templates, and Scripts (Repository Root)
-
-- **Academic references:** `references/citation-formats.md`, `references/academic-writing-checklist.md`, `references/latex-typst-guide.md`, `references/funding-sources.md`, `references/open-academic-sources.md`, `references/research-method.md`, `references/skill-map.md`, `references/model-tiers.md`.
-- **Learning references:** `references/how-the-mind-learns.md`, `references/memory-priming.md`, `references/teaching-methods.md`, `references/subject-playbooks.md`, `references/visual-teaching.md`, `references/media-sources.md`, `references/evidence.md`, `references/first-session.md`, `references/personalization.md`, `references/learn-anything.md`, `references/learner-record.md`, `references/inclusive-teaching.md`, `references/production-lessons.md`, `references/narration.md`, `references/video-finder.md`, `references/session-template.md`.
-- **Templates:** `templates/funding-tracker.md`, `templates/slides-deck.html`, `templates/study-guide-slim.html`, `templates/practice-test.html`, `templates/diagram-worksheet.html`, `templates/lab-standalone.html`, `templates/lab-spec.md`, `templates/flashcards-deck.html`, `templates/exam-game.html`, `templates/inline-widgets.html`, `templates/visual-stepper.html`, `templates/video-player.html`, `templates/video-lesson.json`, `templates/learner-profile.md`, `templates/study-plan.md`, `templates/gradebook.md`, `templates/verification-report.md`, `templates/course-intake.md`, `templates/course-project-prompt.md`, `templates/learning-path.md`, `templates/session-log.md`.
-- **Scripts:** `scripts/cite_check.py`, `scripts/grant_check.py`, `scripts/check.py`, `scripts/build_study_pack.py`, `scripts/make_slides_pdf.py`, `scripts/make_pdf.py`, `scripts/fsrs.py`, `scripts/yt.py`, `scripts/video_check.py`, `scripts/voice_check.py`, `scripts/video_voice.py`, `scripts/video_export.py`.
+For publication combine research, reporting, citations, writing and verification. For applications consult `references/funding-sources.md` and `templates/funding-tracker.md`, then check citations and the packet. For exam prep combine tutoring, planning, flashcards or a lab, assessment and debrief. Find supporting guides in `references/`, reusable layouts in `templates/` and checks in `scripts/`.
 
 ## 2. Core Rules (Everywhere)
 
