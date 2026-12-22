@@ -4,6 +4,7 @@ import io
 import json
 from pathlib import Path
 import random
+import re
 import sys
 import unittest
 from unittest import mock
@@ -64,6 +65,16 @@ class Teaching(unittest.TestCase):
         self.assertIsNone(yt.best_clip(overlapping, ['false negative'], 60, 60))
         self.assertIsNone(yt.best_clip(transcript('empty'), ['recall'], 60, None))
 
+    def test_last_fractional_cue_and_complete_phrase(self):
+        tr = transcript('testlecture', (117, 118, 'false'), (118.1, 120.8, 'negative'))
+        for duration in (None, 120.8):
+            clip = yt.best_clip(tr, ['false negative'], 60, duration)
+            self.assertEqual(clip['hits'], {'false negative': 1})
+            self.assertEqual(clip['distinct'], 1)
+            self.assertLessEqual(clip['length'], 60)
+            self.assertEqual(clip['end'], 120.8)
+        self.assertIsNone(yt.best_clip(tr, ['false negative'], 60, 120.6))
+
     def test_best_clip_matches_exhaustive_search_for_whole_cues(self):
         rng = random.Random(31)
         terms = ['alpha', 'beta', 'gamma']
@@ -95,11 +106,21 @@ class Teaching(unittest.TestCase):
                 self.assertEqual(err.exception.code, 2)
             search.assert_not_called()
 
+    def test_explicit_max_cannot_disable_the_cap(self):
+        with mock.patch.object(yt, 'search', return_value=[]) as search, redirect_stderr(io.StringIO()):
+            for value in ('nan', 'inf', '0', '-0.5'):
+                with self.subTest(value=value), self.assertRaises(SystemExit) as err:
+                    self.run_scan('--max-minutes', value)
+                self.assertEqual(err.exception.code, 2)
+            search.assert_not_called()
+
     def test_teaching_route_and_worked_budget(self):
-        for doc in ['SKILL.md', 'skills/teach/SKILL.md', 'skills/video/SKILL.md', 'skills/find-media/SKILL.md']:
-            self.assertIn('references/teach-with-media.md', (ROOT / doc).read_text())
+        for doc in ['SKILL.md', 'skills/aquinas/SKILL.md', 'skills/teach/SKILL.md', 'skills/video/SKILL.md', 'skills/find-media/SKILL.md']:
+            page = ROOT / doc
+            links = re.findall(r'\[teach with media\]\(([^)]+)\)', page.read_text())
+            base = ROOT if doc == 'skills/aquinas/SKILL.md' else page.parent
+            self.assertEqual([(base / link).resolve() for link in links], [ROOT / 'references/teach-with-media.md'])
         guide = (ROOT / 'references/teach-with-media.md').read_text()
-        import re
         minutes = [int(x) for x in re.findall(r'^- (\d+) min ', guide, re.M)]
         self.assertEqual(sum(minutes), 30)
         self.assertGreaterEqual(len(minutes), 4)

@@ -1025,8 +1025,8 @@ def best_clip(tr, terms, seconds, duration):
     these intervals instead of rescanning the transcript for every second.
     """
     cues = tr['cues']
-    last = math.floor(duration or max((c['end'] for c in cues), default=0))
-    length = min(seconds, last)
+    last = duration if duration is not None else max((c['end'] for c in cues), default=0)
+    length = min(seconds, math.ceil(last))
     if length <= 0:
         return None
     hits = find_hits(cues, terms)
@@ -1036,8 +1036,8 @@ def best_clip(tr, terms, seconds, duration):
         if h['last_cue'] != h['cue']:
             h['end'] = max(c['end'] for c in cues[h['cue']:h['last_cue'] + 1])
         left = max(0, math.ceil(h['end']) - length)
-        right = min(last - length, math.floor(h['time']))
-        if left <= right and h['end'] > h['time']:
+        right = min(math.ceil(last) - length, math.floor(h['time']))
+        if left <= right and h['time'] < h['end'] <= last:
             events[left].append((h['term'], 1))
             events[right + 1].append((h['term'], -1))
     active = Counter()
@@ -1053,7 +1053,7 @@ def best_clip(tr, terms, seconds, duration):
             best, start = len(active), (pos + stop - 1) // 2
     if start is None:
         return None
-    end = start + length
+    end = min(start + length, last)
     inside = [c for c in cues if start <= c['start'] < c['end'] <= end]
     matched = [h for h in hits if start <= h['time'] < h['end'] <= end]
     return segment(tr['id'], inside, terms, start, end, matched)
@@ -1178,6 +1178,8 @@ def main(argv=None):
     s.add_argument('file', help='a .txt or .md file; turn a PDF into text first')
     s.add_argument('text', help='the quote: one unbroken stretch of at least four words, copied from the file')
     a = p.parse_args(argv)
+    if a.cmd == 'scan' and (not math.isfinite(a.max_minutes) or a.max_minutes <= 0):
+        p.error('--max-minutes must be finite and positive')
     if a.cmd == 'scan' and a.clip_minutes is not None and a.clip_minutes < 1:
         p.error('--clip-minutes must be a positive integer')
     if a.cmd != 'course' and not shutil.which('yt-dlp'):
