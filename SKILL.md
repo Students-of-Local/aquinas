@@ -11,7 +11,7 @@ description: >-
   open textbooks, anatomy or histology atlases, and licensed academic media, or
   studying, tutoring, coaching homework, preparing for exams, building
   flashcards, interactive labs, study plans, or tracking learning progress,
-  even if only a plan or quick check is wanted.
+  or finding videos and readings to learn independently or get up to speed.
 ---
 
 # Aquinas
@@ -36,6 +36,8 @@ Use the matching `skills/<name>/SKILL.md` by path to avoid name collisions. Star
 
 ### Studying, Tutoring, and Active Learning (Combined Study Suite)
 
+For lessons with videos or readings, start with [teach with media](references/teach-with-media.md). Respect links-only requests.
+
 | Request | Path |
 | --- | --- |
 | Enrolled course help: syllabus/slides/study-guide setup, concept explanations, diagrams, quick drills, exam prep, practice-answer checks, voice tutoring | `skills/tutor/SKILL.md` |
@@ -57,8 +59,8 @@ Use the matching `skills/<name>/SKILL.md` by path to avoid name collisions. Star
 | Making a source-verified narrated teaching video with pause questions | `skills/make-video/SKILL.md` |
 | Post-exam debrief on a returned graded test, quiz, or practical | `skills/debrief/SKILL.md` |
 | Tracking mastery, what is due, session wrap-up, returning after a gap, readiness checks | `skills/progress/SKILL.md` |
-| Teachers, professors, or trainers preparing lesson plans, rubrics, and quizzes for their students | `skills/teacher/SKILL.md` |
-| Independent accuracy, citation, and alignment verification before shipping high-stakes material | `skills/verify/SKILL.md` |
+| Teaching a group with lesson plans, rubrics or quizzes | `skills/teacher/SKILL.md` |
+| Independent accuracy, citation and alignment checks for high-stakes material | `skills/verify/SKILL.md` |
 | Choosing the right workflow for Small (1B-9B), Medium (14B-35B), or Frontier models, JSON study-pack builders, and PostToolUse enforcement hooks | `skills/model-tiers/SKILL.md` |
 
 For publication combine research, reporting, citations, writing and verification. For applications consult `references/funding-sources.md` and `templates/funding-tracker.md`, then use the writing guide, open the citations guide when citing literature, check every bibliography with `scripts/cite_check.py` and run `scripts/grant_check.py` before applicant review and submission. For exam prep combine tutoring, planning, flashcards or a lab, assessment and debrief. Find supporting guides in `references/`, reusable layouts in `templates/` and checks in `scripts/`.

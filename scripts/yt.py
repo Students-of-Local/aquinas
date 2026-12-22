@@ -25,6 +25,8 @@ pdftotext is installed), 3 yt-dlp missing,
 """
 import argparse
 import html
+import math
+from collections import Counter, defaultdict
 import json
 import os
 import re
@@ -1016,6 +1018,47 @@ def cmd_find(a):
 KIND_RANK = {'manual': 0, 'auto': 1, 'translated': 2}
 
 
+def best_clip(tr, terms, seconds, duration):
+    """Maximize distinct terms fully inside one playable interval, at whole-second starts.
+
+    A hit from a to b counts for starts in [ceil(b)-length, floor(a)]. Sweep
+    these intervals instead of rescanning the transcript for every second.
+    """
+    cues = tr['cues']
+    last = math.floor(duration or max((c['end'] for c in cues), default=0))
+    length = min(seconds, last)
+    if length <= 0:
+        return None
+    hits = find_hits(cues, terms)
+    events = defaultdict(list)
+    for h in hits:
+        # Adjacent captions can overlap. A phrase must fit all of its cues.
+        if h['last_cue'] != h['cue']:
+            h['end'] = max(c['end'] for c in cues[h['cue']:h['last_cue'] + 1])
+        left = max(0, math.ceil(h['end']) - length)
+        right = min(last - length, math.floor(h['time']))
+        if left <= right and h['end'] > h['time']:
+            events[left].append((h['term'], 1))
+            events[right + 1].append((h['term'], -1))
+    active = Counter()
+    start, best = None, 0
+    points = sorted(events)
+    for pos, stop in zip(points, points[1:]):
+        for term, delta in events[pos]:
+            active[term] += delta
+            if not active[term]:
+                del active[term]
+        if len(active) > best:
+            # Leave context on both sides where several starts have the same score.
+            best, start = len(active), (pos + stop - 1) // 2
+    if start is None:
+        return None
+    end = start + length
+    inside = [c for c in cues if start <= c['start'] < c['end'] <= end]
+    matched = [h for h in hits if start <= h['time'] < h['end'] <= end]
+    return segment(tr['id'], inside, terms, start, end, matched)
+
+
 def scan_rank(row):
     """Coverage, then the best segment's distinct terms, caption kind, embeddable, shorter segment.
     Videos that failed come after, and videos with no captions (cannot vet) come last."""
@@ -1032,7 +1075,7 @@ def cmd_scan(a):
     dropped, keep = [], []
     for r in found:
         why = ('short' if r['short'] else 'live' if r['live_status'] in ('is_live', 'is_upcoming')
-               else f'over {a.max_minutes} min' if r['duration'] and r['duration'] > a.max_minutes * 60 else None)
+               else f'over {a.max_minutes} min' if not a.clip_minutes and r['duration'] and r['duration'] > a.max_minutes * 60 else None)
         (dropped if why else keep).append((r, why))
     rows, streak, stopped = [], 0, None
     for r, _ in keep:  # one video at a time; run() waits VIDEO_PAUSE before each request
@@ -1047,7 +1090,13 @@ def cmd_scan(a):
                 dropped.append((r, 'live'))
                 continue
             tr = get_transcript(r['id'], a.lang)
-            res = find_segments(tr, terms)
+            if a.clip_minutes:
+                clip = best_clip(tr, terms, a.clip_minutes * 60, row['duration'])
+                res = {'segments': [clip] if clip else [], 'not_heard': clip['missing'] if clip else terms,
+                       'coverage': round(clip['distinct'] / len(terms), 3) if clip else 0.0}
+                row['coverage_scope'] = 'clip'
+            else:
+                res = find_segments(tr, terms)
             row.update({'kind': tr['kind'], 'track': tr['label'], 'coverage': res['coverage'],
                         'not_heard': res['not_heard'], 'segments': res['segments'][:2]})
             streak = 0
@@ -1065,6 +1114,8 @@ def cmd_scan(a):
     if a.json:
         return print(json.dumps(out, indent=1))
     print(f'scan "{a.query}" for: {", ".join(terms)}')
+    if a.clip_minutes:
+        print('Coverage counts only complete terms in one clip. Read the passage before recommending it.')
     for k, row in enumerate(rows, 1):
         print(f"\n{k}. {row['title']} | {row['channel']} | {row.get('upload_date') or '?'} | {clock(row.get('duration'))}")
         print(f"   {row['url']}")
@@ -1114,7 +1165,9 @@ def main(argv=None):
     s.add_argument('--terms', required=True, help='comma-separated must-say terms')
     s.add_argument('--n', type=int, default=8, help='search results to consider (default 8)')
     s.add_argument('--lang', default='en', help='caption language (default en)')
-    s.add_argument('--max-minutes', type=float, default=90, help='drop longer videos (default 90)')
+    limit = s.add_mutually_exclusive_group()
+    limit.add_argument('--max-minutes', type=float, default=90, help='drop longer videos (default 90)')
+    limit.add_argument('--clip-minutes', type=int, help='scan even long lectures for one excerpt of at most this many whole minutes')
     s = add('quote', 'Confirm words are said in the video within 20 seconds of a time; prints the words to show.')
     s.add_argument('video', help='URL or 11-character id')
     s.add_argument('text', help='the quote: one unbroken stretch of at least four words, copied from the transcript')
@@ -1125,6 +1178,8 @@ def main(argv=None):
     s.add_argument('file', help='a .txt or .md file; turn a PDF into text first')
     s.add_argument('text', help='the quote: one unbroken stretch of at least four words, copied from the file')
     a = p.parse_args(argv)
+    if a.cmd == 'scan' and a.clip_minutes is not None and a.clip_minutes < 1:
+        p.error('--clip-minutes must be a positive integer')
     if a.cmd != 'course' and not shutil.which('yt-dlp'):
         print(MISSING, file=sys.stderr)
         return 3

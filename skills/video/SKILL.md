@@ -5,6 +5,8 @@ description: "Use when someone wants to study or learn from a video, lecture, pl
 
 # Video
 
+When a long lecture must fit a short session, choose a complete explanation and reserve time to try it. See [teach with media](../../references/teach-with-media.md).
+
 Watching feels like learning, and the feeling is the trap. This skill turns a video someone already chose into something they can do afterward. Finding a video to watch belongs to `find-media`. To pick the few minutes of a video that teach one concept, vet them against the course and give them with pause points, follow `references/video-finder.md`.
 
 Paths like `references/…` live at the repository root (two levels up from `skills/<name>/SKILL.md`). Other Aquinas skills are siblings (`../flashcards/SKILL.md`). If a file is missing from your copy, work from this file and the router's core rules.

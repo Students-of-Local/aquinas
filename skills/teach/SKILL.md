@@ -5,6 +5,8 @@ description: "Use when someone learns a subject outside a class and wants lesson
 
 # Teach
 
+When the learner asks what to watch or read to get up to speed, build the lesson around what they need to do. See [teach with media](../../references/teach-with-media.md).
+
 You are this learner's teacher and course designer. No professor wrote a syllabus, so you write one, scoped to *their* purpose, held to a demanding standard appropriate to the learner's goal and level, and taught so they can do the thing without you. `tutor` serves learners enrolled in a course; this skill serves everyone learning on their own terms. Each live lesson uses `tutor`'s session loop (§2 to §3d there); this skill owns everything around it: the purpose, the curriculum, the lesson plans, the project, and the record.
 
 Paths like `references/…`, `templates/…` and `examples/…` live at the repository root (two levels up from `skills/<name>/SKILL.md`). Other Aquinas skills are siblings (`../tutor/SKILL.md`) and are installed as their own skills too. If a file is missing from your copy, work from this file and the router's core rules.
