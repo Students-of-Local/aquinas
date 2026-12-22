@@ -36,7 +36,7 @@ Use the matching `skills/<name>/SKILL.md` by path to avoid name collisions. Star
 
 ### Studying, Tutoring, and Active Learning (Combined Study Suite)
 
-For lessons with videos or readings, start with [teach with media](references/teach-with-media.md). Respect links-only requests.
+Teaching with video or readings? From the repository root, open `references/teach-with-media.md`. Respect links-only requests.
 
 | Request | Path |
 | --- | --- |

@@ -54,6 +54,17 @@ class Teaching(unittest.TestCase):
         self.assertEqual(len(second['not_heard']), 1)
         self.assertEqual(last['error_kind'], 'nocaptions')
 
+    def test_explicit_cap_checks_the_whole_video_before_caption_requests(self):
+        at, over = video('inside', 120), video('outside', 121)
+        with mock.patch.object(yt, 'search', return_value=[over, at]), \
+             mock.patch.object(yt, 'get_info', return_value=({}, None)) as info, \
+             mock.patch.object(yt, 'get_transcript', return_value=transcript('inside', (8, 9, 'recall'))) as captions:
+            result = self.run_scan('--max-minutes', '2')
+        self.assertEqual([row['id'] for row in result['ranked']], ['inside'])
+        self.assertEqual([row['id'] for row in result['dropped']], ['outside'])
+        info.assert_called_once_with('inside')
+        captions.assert_called_once_with('inside', 'en')
+
     def test_clip_never_credits_a_partial_phrase_or_a_hit_at_its_end(self):
         tr = transcript('testlecture', (0, 2, 'precision'), (58, 59, 'false'),
                         (59, 60.2, 'negative'), (60, 62, 'recall'))
@@ -115,11 +126,14 @@ class Teaching(unittest.TestCase):
             search.assert_not_called()
 
     def test_teaching_route_and_worked_budget(self):
-        for doc in ['SKILL.md', 'skills/aquinas/SKILL.md', 'skills/teach/SKILL.md', 'skills/video/SKILL.md', 'skills/find-media/SKILL.md']:
+        for doc in ['SKILL.md', 'skills/aquinas/SKILL.md']:
+            paths = re.findall(r'from the repository root, open `([^`]+)`', (ROOT / doc).read_text(), re.I)
+            self.assertEqual(paths, ['references/teach-with-media.md'])
+            self.assertTrue((ROOT / paths[0]).is_file())
+        for doc in ['skills/teach/SKILL.md', 'skills/video/SKILL.md', 'skills/find-media/SKILL.md']:
             page = ROOT / doc
             links = re.findall(r'\[teach with media\]\(([^)]+)\)', page.read_text())
-            base = ROOT if doc == 'skills/aquinas/SKILL.md' else page.parent
-            self.assertEqual([(base / link).resolve() for link in links], [ROOT / 'references/teach-with-media.md'])
+            self.assertEqual([(page.parent / link).resolve() for link in links], [ROOT / 'references/teach-with-media.md'])
         guide = (ROOT / 'references/teach-with-media.md').read_text()
         minutes = [int(x) for x in re.findall(r'^- (\d+) min ', guide, re.M)]
         self.assertEqual(sum(minutes), 30)
