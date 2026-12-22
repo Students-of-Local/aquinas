@@ -5,6 +5,8 @@ description: "Use when a learner wants an existing video, licensed figure, model
 
 # Find Media
 
+When the learner needs a lesson, choose the passage that demonstrates the difficult step. See [teach with media](../../references/teach-with-media.md).
+
 Media earns its place when it shows something words cannot: spatial layout, a process unfolding, a structure in 3D, a real specimen, a quantity changing. It wastes time or harms learning when it is decoration, when it is wrong, or when watching replaces doing. This skill finds existing outside media for learning, checks its legal use and accuracy, and makes the learner use it actively. Stock or decorative images for websites or marketing, and diagrams for work deliverables, belong outside Aquinas. Requests to draw or show a new teaching diagram or concept map belong to `tutor` for a class or `teach` for self-directed learning, using `references/visual-teaching.md`.
 
 Paths like `references/…`, `templates/…` and `examples/…` live at the repository root (two levels up from `skills/<name>/SKILL.md`). Other Aquinas skills are siblings (`../tutor/SKILL.md`) and are installed as their own skills too. If a file is missing from your copy, work from this file and the router's core rules.
