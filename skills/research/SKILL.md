@@ -54,6 +54,7 @@ Paths like `references/...` and `scripts/...` live at the repository root (two l
    - **Interested or conflicted**: note industry funding, author conflicts of interest, or advocacy sponsorship without dismissing solid methodology out of hand.
    - **Same-origin echoing**: ten articles repeating one press release or one underlying dataset count as one source, not ten independent confirmations. Trace back to the original study or dataset.
    - **Abstract-only limit**: if paywalls prevent reading the full text, label the source "abstract only" and never infer methods, sample breakdown, or subgroup results from the abstract.
+   - **Counterevidence**: search for evidence against the idea as deliberately as evidence for it.
 2. For systematic or scoping reviews (PRISMA / JBI standards): record exact database names, search dates, boolean queries, inclusion and exclusion criteria, duplicate removal counts (including preprint vs published), and screening counts. Never claim systematic coverage from an informal search.
 3. **Done when** every candidate claim has a source-quality verdict and any systematic review has a reproducible search log.
 

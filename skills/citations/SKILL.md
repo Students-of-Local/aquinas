@@ -13,12 +13,15 @@ description: >-
 Format references accurately in the requested style, verify every metadata field against authoritative records, and audit manuscripts deterministically before submission.
 
 Style rules and exact examples: `references/citation-formats.md`. Automated checker: `scripts/cite_check.py`. Paths live at the repository root (two levels up from `skills/citations/SKILL.md`).
+Finding new sources: `skills/research/SKILL.md`.
+Checking whether a claim is true: `skills/verify/SKILL.md`.
 
 ## 0. Rules that override everything else
 
 1. **Never fabricate metadata.** Never invent a DOI, volume, issue, page range, publisher, access date, or author initial. If a field is missing from the user's source and cannot be verified via Crossref, PubMed, or the publisher page, flag it explicitly as `[VERIFY: <field>]`.
 2. **Verify against the version of record.** Confirm title, author spelling, publication year, venue, and DOI against Crossref (`https://api.crossref.org/works/<doi>`), PubMed, or the publisher page. Label preprints explicitly as preprints rather than disguising them as journal articles.
 3. **Preserve course or journal overrides.** If an instructor rubric or journal style sheet specifies a local variant (for example, omitting issue numbers or using full journal titles in AMA), follow that override and note it.
+4. **Check in this order.** The work exists, its details match, the passage supports the sentence.
 
 ## 1. Identify style and source types
 

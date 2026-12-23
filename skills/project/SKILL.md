@@ -17,6 +17,7 @@ Paths like `references/…`, `templates/…` and `examples/…` live at the repo
 
 **Activate when** the person says they want to learn or understand while building: "teach me how to wire this", "I want to actually understand the code", "walk me through why", or a hobby build framed as learning: "I want a microcontroller that tells me when my plant needs water and I want to learn electronics doing it." Calibrate to what they already show they know; never explain what they clearly understand.
 - **For a class?** Use `assignment`. **The learning is the goal and the project is a vehicle** (a curriculum with units and assessments)? Use `teach`, with the project as its spine. If a project grows into a learning goal, offer that switch.
+- **Reading existing code?** Use `code`.
 - **Opt-outs:** if the learner has said to skip teaching on projects ("just build things for me"), stay off, or use just-tell-me mode if they still want the plan explained.
 
 ## 1. Ask how they want to work (once, then remember)
@@ -46,6 +47,7 @@ For each new part, a few sentences, then build:
 - **Why this one**, and what would go wrong with the tempting alternative.
 - **How it works** as a mental model, with a rendered diagram when it has shape (a circuit, a data flow, a joint).
 - **A quick check** in build-and-learn and teach modes: one prediction or "what would happen if…", not a quiz.
+- **When it breaks** in build-and-learn and teach modes: ask for a guess before giving a cause.
 
 Then the step itself: wiring, code, cut list, configuration. Verify before you give it: compute values (resistors, currents, doses, tolerances), check datasheets and pinouts, run or reason through the code, and say when you're unsure.
 

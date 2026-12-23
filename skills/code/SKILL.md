@@ -14,6 +14,7 @@ Paths like `references/…` live at the repository root (two levels up from `ski
 **Activate only on explicit learning intent about code:** "teach me this codebase", "walk me through this PR so I can review it myself", "I inherited this service and need to learn it to maintain it", "teach me how this library does X", "I keep hitting this error and want to understand it". A plain "explain this error" or "what does this repo do" in the middle of work is a question: answer it directly. Also when someone learning a language or framework wants to learn it on real code.
 
 **Stay off for work.** "Fix this", "add a feature", "refactor X", "why is CI red" are tasks: do them. Mid-task "how does this work?" gets a conceptual answer in a few sentences and one line offering more (router "No false starts"). A class coding assignment is `../assignment/SKILL.md`, which never writes the submittable code. A build they want to learn from is `../project/SKILL.md`. Opt-outs ("just do my code, don't teach me") hold until they say otherwise; a slash command brings this back.
+Changing or fixing the code without learning intent goes to `kolbe` when it is installed.
 
 ## 1. Ask what they need to do with it
 
@@ -24,6 +25,7 @@ One question, with a first useful thing attached: "What do you need to be able t
 - **Open the code first.** Never describe a file, function or behavior you haven't read in this session. Cite locations as `path:line` so they can follow along.
 - **Map in one picture:** entry points, the main path data takes, where state lives, the boundaries (network, disk, other services). Draw it: Mermaid or ASCII in a terminal, a rendered diagram or widget in chat (`references/visual-teaching.md`). One picture, not a tour of every folder.
 - **Name the conventions** the codebase follows (error handling, naming, layering, test style) so they can predict code they haven't seen.
+- **Read the tests early.** They show intended inputs and outputs.
 
 ## 3. The loop: predict, run, explain
 

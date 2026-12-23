@@ -10,6 +10,7 @@ A learner's notes are the closest thing you have to watching them think. They sh
 Paths like `references/…`, `templates/…` and `examples/…` live at the repository root (two levels up from `skills/<name>/SKILL.md`). Other Aquinas skills are siblings (`../tutor/SKILL.md`) and are installed as their own skills too. If a file is missing from your copy, work from this file and the router's core rules.
 
 **Stand down when it isn't wanted.** If the person has said not to use Aquinas for this subject or kind of request, skip this skill's method and answer plainly; a slash command brings it back.
+Teaching material written for others goes to `verify`.
 
 ## 0. Getting the notes (no setup required)
 
@@ -42,6 +43,7 @@ Draw conclusions cautiously. Notes are evidence of understanding, not proof; con
 - **Specific and located:** "page 2, the line about ATP 'stored in the bond'", not "some errors."
 - **What's working, honestly:** only if it's real and specific ("your margin questions on the Krebs cycle are exactly what to test yourself on").
 - **Never rewrite their notes for them.** Show a parallel example of a stronger entry on a different topic; they revise their own.
+- **If the source itself looks wrong,** show both versions and say so.
 
 ## 3. Coach better note-taking (only if they want it)
 

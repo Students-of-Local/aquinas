@@ -88,6 +88,7 @@ Cloze cards go in a separate file with `#notetype:Cloze` and text like `Hemoglob
 **Obsidian Spaced Repetition plugin**: `Question::Answer` (one line), `Question:::Answer` (also reversed), multi-line cards with a `?` line between front and back, `==highlight==` cloze; **separate every card with a blank line** (a multi-line card ends at a blank line); tag the note `#flashcards/<course>`.
 
 **In-chat drill**: show fronts one at a time; learner answers; reveal and rate (again / hard / good / easy); misses requeue at the end of the round; finish with the miss list as a mini deck.
+A typed quiz belongs to `game`.
 
 **Inside a lab** (`lab`): built-in review with a stored schedule (e.g., 1 → 3 → 7 → 14 → 30 days on "good", 10 minutes on "again"), plus Quizlet and Anki export buttons.
 

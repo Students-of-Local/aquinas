@@ -10,6 +10,7 @@ The moments around the learning decide whether it continues: stopping, returning
 Other Aquinas skills are siblings (`../tutor/SKILL.md`). Paths like `references/…` are relative to this skill's folder. If a file is missing, work from this file and the router's core rules.
 
 **Stand down when it isn't wanted.** If the person has said not to use Aquinas here, answer plainly.
+For one returned exam, use `../debrief/SKILL.md`.
 
 ## Done for today
 
@@ -36,6 +37,7 @@ Read what's available: their record, what they've shown in this conversation, wh
 5. **One change to make and one next step.** Not a list.
 
 No percentages they didn't earn. No score prediction. No comment on what time of night they study unless they ask. A topic that went from wrong to hinted has moved, but it isn't learned, so don't call it progress without saying that. If you have no record, say what you can see, and offer to start one. No emoji and no scoreboard.
+If they keep a record, note their confidence beside the result. High confidence with a wrong answer needs attention first.
 
 ## Am I ready?
 
