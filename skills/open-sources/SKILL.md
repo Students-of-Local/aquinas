@@ -40,6 +40,7 @@ Before embedding, adapting, or publishing any resource, verify all six items:
    - **CC BY-SA (ShareAlike):** derivatives must be released under the same compatible ShareAlike license.
    - **CC BY-NC / CC BY-NC-SA:** non-commercial use only (plus ShareAlike if `-SA`); check extra terms (for example, Michigan Histology explicitly bars commercial AI training).
    - **Proprietary / Link-only / "Reprinted with permission":** link to the source page; do not copy, mirror, or redistribute the file.
+   - **No license stated:** assume all rights are reserved; ask or choose another item.
 2. **Third-party figure check inside open books:** an open textbook (OpenStax, NCBI Bookshelf, LibreTexts) can contain individual photos or diagrams marked "used with permission" or carrying a stricter license than the book itself. Check the caption/credit line of every specific figure.
 3. **Modification disclosure:** if you crop, recolor, translate, or mask labels for a quiz, note "Adapted from..." or "Labels masked by..." in the credit line (and verify the license is not `-ND`, NoDerivatives).
 4. **Build the exact TASL attribution string:**

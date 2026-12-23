@@ -6,6 +6,7 @@ description: "Use when someone asks for an interactive learning lab or simulatio
 # Lab
 
 A lab is a page that makes the learner **think with the idea**: predict, manipulate, explain, apply, and then proves what they can do without help. The learner changes a variable, drags parts or explores a model and sees the result. A plain diagram or concept map to understand a topic belongs to `tutor` or `teach` with `references/visual-teaching.md`. A beautiful page that the learner reads and clicks through is not a lab; it's a brochure. Every element must either (a) make the learner generate something, (b) give feedback on what they generated, or (c) carry a variable of the concept.
+A recall quiz belongs to `game`.
 
 Paths like `references/…`, `templates/…` and `examples/…` live at the repository root (two levels up from `skills/<name>/SKILL.md`). Other Aquinas skills are siblings (`../tutor/SKILL.md`) and are installed as their own skills too. If a file is missing from your copy, work from this file and the router's core rules.
 
@@ -53,8 +54,10 @@ Open later sessions with 2 to 3 retrieval items from earlier labs (spaced, inter
 
 - **Model the real mechanism.** Use the actual equation (Hill, Henderson-Hasselbalch, Michaelis-Menten, Nernst/GHK, kinematics, logistic growth, Hardy-Weinberg). State parameters and sources in a "Model notes" disclosure; label approximations. Compute expected values in a script and check the sim reproduces them.
 - **Constrain ranges to the productive region.** Every slider value should teach something; no physically meaningless extremes.
+- **Small time step.** Use one small enough that halving it does not visibly change the result.
 - **Linked representations, up and down the ladder of abstraction** (Victor): one concrete instance (a tetramer with 0 to 4 O₂), the trajectory/curve, and the whole parameter sweep. Changing one updates all.
 - **Label on the diagram, not in a legend.** Color ties a control to its effect.
+- **Show units** on every control and output.
 - **Every visual element encodes a variable.** No particles, mascots, background music, trivia boxes (seductive details lower learning; Sundararajan & Adesope 2020).
 - **Learner-paced.** Start paused; scrubbable timelines, step buttons, slow motion; small multiples beside any process animation. Never auto-play complex dynamics (Tversky 2002).
 - **Run their wrong model.** When the learner's prediction is wrong, show what reality would look like if they were right, next to what actually happens. That's the most powerful feedback a lab can give.

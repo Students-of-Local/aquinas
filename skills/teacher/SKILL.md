@@ -35,6 +35,7 @@ Build in retrieval of earlier lessons at the start of most periods, worked examp
 ## 2. A lesson
 
 Same logic, smaller: the target, a retrieval opener, the explicit teaching with its example, guided practice, an independent attempt, and an exit check with a decision rule. Give minutes. Name the one place students will most likely get stuck, and the question that helps.
+Reserve time for transitions: about 5 minutes in a 50 minute class.
 
 ## 3. A rubric
 

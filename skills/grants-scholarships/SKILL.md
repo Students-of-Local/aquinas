@@ -15,6 +15,7 @@ description: >-
 Find vetted funding opportunities, decode official call rubrics, prepare authentic and compliant application packets, and run deterministic pre-submission audits across undergraduate, graduate, postdoctoral, faculty, student-organization, and independent research funding.
 
 Vetted funding catalog and scam rules: `references/funding-sources.md`. Tracker, packet checklist, and recommender brag sheet: `templates/funding-tracker.md`. Deterministic packet checker: `scripts/grant_check.py`. Pair with `skills/writing/SKILL.md` for line-level craft and grant prose diagnostics, and `skills/citations/SKILL.md` for reference formatting. Paths live at the repository root (two levels up from `skills/grants-scholarships/SKILL.md`).
+For a job application, use the Ivo `careers` skill.
 
 ## 0. Privacy, honesty, and submission guardrails
 
@@ -54,6 +55,7 @@ Screen every candidate opportunity against four verification checks before addin
 - **Portal hygiene:** Never enter sensitive IDs or create unnecessary accounts on unvetted data-broker aggregator portals.
 
 Triage vetted opportunities by return on effort (award amount, eligibility fit, competition tier, estimated hours) and log them in `templates/funding-tracker.md` with all columns populated (award, funder, official URL, deadline, amount, hard eligibility gates, essays/recs needed, estimated hours, priority tier, status).
+Convert each deadline to the applicant's time zone and plan to finish two days early.
 
 **Done when** every tracked opportunity has a verified official URL, confirmed live deadline with time zone, passed scam screen, and assigned priority tier in the funding tracker.
 

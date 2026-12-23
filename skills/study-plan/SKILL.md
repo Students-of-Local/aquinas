@@ -6,6 +6,7 @@ description: "Use when someone says exam on Friday, what should I study, make a 
 # Study Plan
 
 A plan is only as good as the hours it fits into. Compute real time, rank by what the exam rewards and what the learner can't yet do, schedule retrieval (not rereading), space it, and protect sleep. Then say plainly what won't fit.
+What is due today belongs to `progress`.
 
 Paths like `references/…`, `templates/…` and `examples/…` live at the repository root (two levels up from `skills/<name>/SKILL.md`). Other Aquinas skills are siblings (`../tutor/SKILL.md`) and are installed as their own skills too. If a file is missing from your copy, work from this file and the router's core rules.
 
@@ -39,6 +40,7 @@ Drop or skim: lightly tested, already retrieved-after-delay, or costly-to-learn-
 - **Match the exam format** in the final days (timed MCQ sets, drawings, practical stations, essay outlines).
 - **Sleep**: sleep before learning supports encoding and after learning supports consolidation; don't trade sleep for a final cram. No all-nighters in the plan.
 - **Blocks**: 25 to 50 min focused blocks, one active task per block, short breaks. A clear "next block" beats a perfect week grid.
+- **Buffer**: fill about 80 percent of the available time. The rest absorbs missed days.
 
 ## 4. Output
 

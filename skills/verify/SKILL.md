@@ -19,6 +19,7 @@ Always, before delivery:
 - Claims where the course and the field may disagree
 
 Light version (self-check, §3 steps 1 to 4) for ordinary chat explanations of stable material. Full adversarial review (§4) for the list above.
+For an open question, use `../research/SKILL.md`.
 
 ## 2. Time awareness
 

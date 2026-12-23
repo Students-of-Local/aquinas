@@ -16,6 +16,7 @@ Paths like `references/…`, `templates/…` and `examples/…` live at the repo
 - An assistant-run course (`teach`, `course-project`): end-of-unit quizzes, midterms and finals, and grading of the assignments the assistant set.
 - A course learner (`tutor`) who wants a practice test given and graded, or a photo of a practice test checked.
 - Anyone who asks for a formal scored test or grading against a written rubric. "Quiz me" as a quick live drill belongs to `tutor` for a class or `teach` outside one.
+- Learning from a returned exam belongs to `debrief`.
 
 Graded coursework from a real class is not graded-to-perfect here: give feedback the way `assignment` does (locate, explain, let them fix), because the submission must stay theirs.
 
@@ -40,15 +41,18 @@ For an enrolled course, inspect shared materials first and ask once for the miss
 
 1. **Key first, every item.** Your verdict comes from the key and rubric, not from their confidence or a later argument; change a grade only for a real error in the key or a valid alternative answer, and say so (`tutor` §3c).
 2. **Partial credit by the rubric,** stated per item. Don't round up.
+   Do not deduct twice for one mistake. Carry the error forward and credit the method.
 3. **Feedback per missed item:** what was right, the specific gap, why the tempting wrong answer tempts, and the fix. Group misses by misconception.
 4. **Essays, lab reports and code:** score each rubric criterion with a located example from their work. Lead with the biggest issue.
 5. **Photos of handwritten work:** read it fully; say which parts you couldn't read instead of guessing.
+6. **Several papers:** score one question across all of them before the next question.
 
 ## 4. Report it
 
 - **Score** (points and percent) and, for an assistant-run course, the letter grade on the scale you announced in advance.
 - **By objective:** each target as *Not checked · Needs support · Independent this session · Retrieved after delay · Transferred* (`tutor` §8). A test is the best evidence for "retrieved after delay" when enough time has passed; say how long.
 - **What next:** a reteach plan for the weak objectives, a retake with fresh items after relearning, and the next review date.
+- **Blank, wrong and unscored items:** report them separately.
 
 ## 5. Bonus work
 

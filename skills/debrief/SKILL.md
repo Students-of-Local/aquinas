@@ -61,6 +61,7 @@ End with one change, tied to the biggest cause, in their terms and with a time o
 - Hand the plan to `../study-plan/SKILL.md` when they want one; the change goes in its first week, not as a footnote.
 - The missed items are the first review of the next session: hand them to `../tutor/SKILL.md` or `../flashcards/SKILL.md` as retrieval items, reworded, never as the same question with the answer beside it.
 - If the final is cumulative, the missed topics come back on it. Say so once and schedule them.
+- To score a new attempt, use `../assess/SKILL.md`.
 
 Keep the reply to about one phone screen: the counts, the one-line method finding, the change. The full item table goes in a page or file only if they want it.
 

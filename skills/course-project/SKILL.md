@@ -14,6 +14,7 @@ Paths like `references/…`, `templates/…` and `examples/…` live at the repo
 - When the learner asks for a complete course package to run later: syllabus, lessons, assignments and tests.
 - When the learner wants reusable teacher instructions and assessments across sessions.
 - Offer it in one line; don't push. Some people prefer to keep learning in their usual chats, and `teach` works there too.
+- A single class session for a teacher to run goes to `teacher`.
 
 ## 1. Learn the learner (briefly)
 
@@ -39,6 +40,7 @@ Produce four files the learner keeps (as files or documents they can download):
 4. **Project instructions** (`templates/course-project-prompt.md` filled in): the teacher.
 
 Before delivering, check the files against each other: every syllabus objective appears in the lesson plan and is assessed at least once.
+Write the final assessment first, then the lessons that make it passable.
 
 ## 4. The project instructions
 

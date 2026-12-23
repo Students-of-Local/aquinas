@@ -32,3 +32,5 @@ Aquinas adapts its workflow to the active model's capability tier while keeping 
 ## Medium & Frontier Escalation
 
 See `references/model-tiers.md` for full multi-pass rubrics, hook installation (`hooks/hooks.json`), and Frontier-to-Small delegation patterns.
+For a general model evaluation, use `kolbe-ai-ml` in [Kolbe](https://github.com/Students-of-Local/kolbe).
+For engineering tasks, use `model-tiers` in [Dunstan](https://github.com/Students-of-Local/dunstan).

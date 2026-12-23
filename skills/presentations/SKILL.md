@@ -18,6 +18,7 @@ Template: `templates/slides-deck.html`. Sample teaching deck: `examples/slides-s
 
 - **Mode A (Academic talk or poster):** conference presentation, thesis or dissertation defense, seminar talk, lab meeting, journal club, or research poster. Goal: defend a claim clearly to peers or a committee within a hard time budget.
 - **Mode B (Teaching or study deck):** lecture slides or self-study slide deck viewed in a browser or printed to PDF. Goal: paced retrieval prompts with just enough exposition between them.
+- **Business decision deck:** use the Ivo `presentations` skill instead.
 
 ## 1. Mode A: Academic Talks, Defenses, and Posters
 
@@ -31,6 +32,7 @@ Template: `templates/slides-deck.html`. Sample teaching deck: `examples/slides-s
 
 ### 1b. Build slides or poster with exact evidence
 1. **Data graphics:** every plot shows axis labels, units, exact denominators (`n = ...`), uncertainty intervals or error bars, and a short source citation at the bottom corner. Highlight the one comparison the headline states; mute background series.
+   - When speaking, explain the axes of a figure before its result.
 2. **Legibility from the back row:**
    - Projected slides: body text at least 18pt (24pt preferred), headings 28pt to 40pt, figure labels readable without squinting.
    - Academic posters (typically 36x48 in or A0): title 72pt+, section headings 36pt+, body 24pt+, figure labels 18pt+; 30 to 40% open whitespace; numbered reading flow (top-to-bottom columns) with a clear takeaway banner at top.
