@@ -40,6 +40,11 @@ VALID_BIB = """\
 
 
 class TestRepoCheck(unittest.TestCase):
+    def test_local_search_has_a_plain_chat_route(self):
+        guide = (REPO_ROOT / "skills/research/SKILL.md").read_text()
+        self.assertRegex(guide, r"If .*LSS.*is installed.*lss --json search.*Otherwise.*Crossref")
+        self.assertIn("--sources papers,datasets,books,archives", (REPO_ROOT / "references/memory-priming.md").read_text())
+
     def test_real_repo_passes(self) -> None:
         errors = repo_check.validate_repo(REPO_ROOT)
         self.assertEqual(errors, [], f"Expected zero errors, got: {errors}")
