@@ -3,14 +3,14 @@
 An open-source academic research, scholarly writing, citation, presentation, open-source discovery, and Socratic learning skill suite for AI coding and chat assistants.
 
 
-## 1-Minute Install & Default Tooling (LSS / LSB / LSC)
+## 1-Minute Install & Default Tooling (LSS / LSU)
 
 ```sh
 npx skills add Students-of-Local/aquinas
 ```
 
 Model floor: `DeepSeek-V4.1-Flash-1214` through frontier models (`<=3B` local models live in [project-90-public](https://github.com/Students-of-Local/project-90-public)).
-Default stack: **LSS** ([local-studio-search](https://github.com/Students-of-Local/local-studio-search)) for primary papers/open textbooks, **LSB / LSC** ([local-studio-use](https://github.com/Students-of-Local/local-studio-use)) for rendered slide/HTML verification.
+Use **LSS** (Local Studio Search) to find primary papers and open textbooks. Inspect rendered slides and HTML with [LSU (Local Studio Use)](https://github.com/Students-of-Local/local-studio-use) in the browser or desktop app.
 
 ### 6-Saint Cross-Hops
 - **Creative media & documentaries** -> [Hildegard (Creative)](https://github.com/Students-of-Local/hildegard)
