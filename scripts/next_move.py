@@ -1,0 +1,73 @@
+"""Suggest one teaching move from an audited history for one objective."""
+import json
+import sys
+
+REPAIR = {"barrier": "adapt", "missing": "probe_prerequisite",
+          "reason": "contrast", "slip": "retry"}
+
+
+def require(ok):
+    if not ok:
+        raise ValueError("invalid history")
+
+
+def unique(pairs):
+    record = dict(pairs)
+    require(len(record) == len(pairs))
+    return record
+
+
+def choose(data):
+    require(type(data) is dict and data.keys() == {"attempts", "key", "void"})
+    rows, key, void = data["attempts"], data["key"], data["void"]
+    require(key in ("checked", "conflict", "unchecked"))
+    require(type(rows) is list and type(void) is list)
+    require(all(type(i) is int and i > 0 for i in void))
+    revoked = set(void)
+    require(len(revoked) == len(void))
+    seen, evidence = set(), []
+    action = "probe"
+    for row in rows:
+        require(type(row) is dict and row.keys() == {"item", "outcome", "aid", "changed", "gap"})
+        item, outcome, aid = row["item"], row["outcome"], row["aid"]
+        require(type(item) is int and item > 0)
+        require(type(row["gap"]) is bool and type(row["changed"]) is bool)
+        require(aid in ("none", "access", "hint", "shown"))
+        require(type(outcome) is str and (outcome == "pass" or outcome in REPAIR))
+        fresh = item not in seen
+        seen.add(item)
+        if item in revoked:
+            action = "fresh_item"
+        elif outcome in REPAIR:
+            action = REPAIR[outcome]
+            if outcome != "barrier":
+                evidence.clear()  # Start a new run after a demonstrated error.
+        elif aid in ("hint", "shown"):
+            action = "fade"
+        elif not fresh:
+            action = "fresh_item"
+        else:
+            evidence.append(dict(item=item, delayed=bool(evidence) and row["gap"],
+                                 transfer=bool(evidence) and row["changed"]))
+            action = "compare"
+    require(revoked <= seen)
+    if key != "checked":
+        return dict(next="verify", evidence=[])
+    if action == "compare":
+        if not any(e["transfer"] for e in evidence):
+            action = "change_context"
+        elif not any(e["delayed"] for e in evidence):
+            action = "return_later"
+        else:
+            action = "advance"
+    return dict(next=action, evidence=evidence)
+
+
+if __name__ == "__main__":
+    try:
+        raw = sys.stdin.buffer.read(65537)
+        require(len(raw) <= 65536)
+        print(json.dumps(choose(json.loads(raw.decode("utf-8"), object_pairs_hook=unique))))
+    except (ValueError, RecursionError):
+        print('{"error": "invalid history"}')
+        sys.exit(2)

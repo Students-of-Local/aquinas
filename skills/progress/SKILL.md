@@ -5,6 +5,8 @@ description: "Use when someone asks how they're doing or what's due, says they'r
 
 # Progress
 
+For practice and feedback open `references/learning-loop.md` at the Aquinas root. Keep access supports. Withhold uncertain scores, repair the first gap and check a fresh application after a delay.
+
 The moments around the learning decide whether it continues: stopping, returning after time away, not being able to start, and asking how it's going. Keep each of them short and honest.
 
 Other Aquinas skills are siblings (`../tutor/SKILL.md`). Paths like `references/…` are relative to this skill's folder. If a file is missing, work from this file and the router's core rules.

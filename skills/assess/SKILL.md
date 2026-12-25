@@ -5,6 +5,8 @@ description: "Use when someone asks for a scored practice test or formal grading
 
 # Assess
 
+For practice and feedback open `references/learning-loop.md` at the Aquinas root. Keep access supports. Withhold uncertain scores, repair the first gap and check a fresh application after a delay.
+
 A teacher who never tests is guessing. Assessment is how you and the learner find out what they can do without help, and the test itself is one of the strongest learning events there is (retrieval practice; `references/evidence.md`). This skill makes tests worth taking, grades them like a fair, demanding instructor, and keeps the record honest.
 
 Paths like `references/…`, `templates/…` and `examples/…` live at the repository root (two levels up from `skills/<name>/SKILL.md`). Other Aquinas skills are siblings (`../tutor/SKILL.md`) and are installed as their own skills too. If a file is missing from your copy, work from this file and the router's core rules.

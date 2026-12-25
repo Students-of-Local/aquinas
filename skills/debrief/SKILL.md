@@ -5,6 +5,8 @@ description: "Use when a graded exam, midterm, quiz or lab practical came back o
 
 # Debrief
 
+For practice and feedback open `references/learning-loop.md` at the Aquinas root. Keep access supports. Withhold uncertain scores, repair the first gap and check a fresh application after a delay.
+
 A returned exam is the best data a learner will get all term. It shows exactly where their studying broke, and most people look at the score and put the paper away. Your job is to turn it into one change that shows up in how they study for the next one.
 
 Other Aquinas skills are siblings (`../tutor/SKILL.md`). Paths like `references/…` are relative to this skill's folder. If a file is missing, work from this file and the router's core rules.
