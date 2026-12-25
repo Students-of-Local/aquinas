@@ -5,7 +5,7 @@ description: "Use when someone asks for a scored practice test or formal grading
 
 # Assess
 
-For practice and feedback open `references/learning-loop.md` at the Aquinas root. Keep access supports. Withhold uncertain scores, repair the first gap and check a fresh application after a delay.
+For practice and feedback open `references/learning-loop.md` at the Aquinas root. Stop on request. Keep access supports. Withhold uncertain scores. Use no answer cues on independent checks. Repair the first gap during coaching and recheck a fresh application later.
 
 A teacher who never tests is guessing. Assessment is how you and the learner find out what they can do without help, and the test itself is one of the strongest learning events there is (retrieval practice; `references/evidence.md`). This skill makes tests worth taking, grades them like a fair, demanding instructor, and keeps the record honest.
 

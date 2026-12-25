@@ -2,7 +2,7 @@
 import json
 import sys
 
-REPAIR = {"barrier": "adapt", "missing": "probe_prerequisite",
+REPAIR = {"guess": "check_reason", "barrier": "adapt", "missing": "probe_prerequisite",
           "reason": "contrast", "slip": "retry"}
 
 
@@ -40,7 +40,7 @@ def choose(data):
             action = "fresh_item"
         elif outcome in REPAIR:
             action = REPAIR[outcome]
-            if outcome != "barrier":
+            if outcome not in ("barrier", "guess"):
                 evidence.clear()  # Start a new run after a demonstrated error.
         elif aid in ("hint", "shown"):
             action = "fade"

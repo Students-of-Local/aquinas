@@ -5,7 +5,7 @@ description: "Use when someone asks how they're doing or what's due, says they'r
 
 # Progress
 
-For practice and feedback open `references/learning-loop.md` at the Aquinas root. Keep access supports. Withhold uncertain scores, repair the first gap and check a fresh application after a delay.
+For practice and feedback open `references/learning-loop.md` at the Aquinas root. Stop on request. Keep access supports. Withhold uncertain scores. Use no answer cues on independent checks. Repair the first gap during coaching and recheck a fresh application later.
 
 The moments around the learning decide whether it continues: stopping, returning after time away, not being able to start, and asking how it's going. Keep each of them short and honest.
 
@@ -16,7 +16,7 @@ For one returned exam, use `../debrief/SKILL.md`.
 
 ## Done for today
 
-They said "I'm done," "that's enough" or similar. Don't summarize for them. Ask one thing:
+An explicit stop ends the session immediately. No recall, summary, next question or new record. Only when the learner wants a wrap-up, invite one retrieval attempt.
 
 > Before you go: in a sentence or two, what would you tell someone about [today's target]?
 
@@ -26,7 +26,7 @@ Then, in two or three short lines:
 - The next time to look at it, and the first thing you'll ask.
 - The words to type to pick it up: *Next: "quiz me on ATP synthase"*.
 
-If they don't want to do the recall, don't push. Give the shaky part and the next step, and stop. Save anything only if they keep a record (`references/learner-record.md`) or ask you to. A date you suggest is not a reminder unless a real tool created one.
+If they decline recall, skip it. Stop if asked. Save only the agreed details with explicit permission (`references/learner-record.md`). A suggested date is a reminder only if a real tool created one.
 
 ## How am I doing?
 

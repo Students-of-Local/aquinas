@@ -43,6 +43,12 @@ class NextMove(unittest.TestCase):
             self.assertEqual(plan(event(1), a, event(5, changed=True, gap=True))["next"],
                              "change_context" if outcome != "barrier" else "advance")
 
+    def test_guess_is_exposure_only(self):
+        a, b = event(1), event(2, "guess", changed=True, gap=True)
+        self.assertEqual(plan(a, b), dict(next="check_reason", evidence=plan(a)["evidence"]))
+        self.assertEqual(plan(a, b, event(2))["next"], "fresh_item")
+        self.assertEqual(plan(a, b, event(2))["evidence"], plan(a)["evidence"])
+
     def test_revoke_and_recompute(self):
         a, b, c = event(1), event(2, changed=True, gap=True), event(3)
         for status in ("conflict", "unchecked"):
@@ -52,6 +58,20 @@ class NextMove(unittest.TestCase):
         self.assertEqual(plan(a, b, c, void=[2])["next"], "change_context")
         self.assertEqual(plan(a, b, void=[2])["next"], "fresh_item")
         self.assertEqual(plan(a, b, void=[1, 2])["evidence"], [])
+
+    def test_documented_cli_and_byte_limit(self):
+        text = (ROOT / "references/learning-loop.md").read_text(encoding="utf-8")
+        raw = text.split("<<'JSON'\n", 1)[1].split("\nJSON", 1)[0]
+        expected = dict(next="return_later", evidence=[
+            dict(item=1, delayed=False, transfer=False),
+            dict(item=2, delayed=False, transfer=True)])
+        for size in (len(raw), 65536, 65537):
+            result = subprocess.run([sys.executable, "-IB", "scripts/next_move.py"],
+                                    cwd=ROOT, input=raw.encode().ljust(size), capture_output=True)
+            valid = size <= 65536
+            self.assertEqual(result.returncode, 0 if valid else 2)
+            self.assertEqual(json.loads(result.stdout), expected if valid else {"error": "invalid history"})
+            self.assertEqual(result.stderr, b"")
 
     def test_bad_evidence_fails_closed(self):
         for edit in (dict(item=True), dict(item=-1), dict(item=1.0), dict(changed="no"),
@@ -63,7 +83,7 @@ class NextMove(unittest.TestCase):
                 plan(event(1), void=ids)
         for raw in ('{"key":"conflict","key":"checked","attempts":[],"void":[]}',
                     '{}', '[]', 'null', '{"key":"unknown","attempts":[],"void":[]}',
-                    '{"key":"checked","attempts":[{}],"void":[]}', '[' * 2000, ' ' * 65537):
+                    '{"key":"checked","attempts":[{}],"void":[]}', '[' * 2000):
             result = subprocess.run([sys.executable, "-IB", "scripts/next_move.py"],
                                     input=raw, cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(result.returncode, 2)
