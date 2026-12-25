@@ -32,7 +32,7 @@ If they decline recall, skip it. Stop if asked. Save only the agreed details wit
 
 Read what's available: their record, what they've shown in this conversation, what they paste. Then say, in under 150 words:
 
-1. **What's holding:** topics they retrieved later without help, with the dates.
+1. **What's holding:** topics with an independent baseline and a later independent success on fresh work after a real break. Give the dates. Preserve access supports.
 2. **What only looks learned:** topics they got with hints or after a reveal. Say so plainly: "TCA looks further along than it is: hinted on the 20th, revealed on the 28th."
 3. **What's overdue:** by name, with the last date.
 4. **One pattern, if the record shows one,** with the evidence. Things like warm-ups being skipped, a topic that held and then dropped after a gap, or, across debriefed exams (`exams`), a miss cause that keeps coming back with the methods that preceded it.

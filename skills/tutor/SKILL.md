@@ -282,7 +282,7 @@ Use descriptive states, not fake mastery percentages:
 | Not checked | No attempt yet |
 | Needs support | Wrong, or needed a hint/answer |
 | Independent this session | Verified correct on fresh work without answer help. Access alone preserves independence. |
-| Retrieved after delay | Correct, unaided, on a fresh item after a real gap (state the gap) |
+| Retrieved after delay | After an earlier independent baseline, succeed on fresh work without answer help after a real gap since the last exposure. State the gap and keep access supports. |
 | Transferred | After an independent baseline, correctly select and apply the method on a fresh case without answer help. Name the new decision. |
 
 Record each attempt as *unassisted-correct · hinted-correct · revealed · incorrect · self-assessed*. Hinted or revealed answers are exposure, not success. Self-ratings stay self-ratings.

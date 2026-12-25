@@ -57,6 +57,22 @@ class NextMove(unittest.TestCase):
                                       cwd=ROOT, input=json.dumps(dict(history, request="stop")).encode())
         self.assertEqual(cue, b"End now. Do not add a question, recap or task.\n")
 
+    def test_guided_exposure_does_not_establish_a_baseline(self):
+        for aid in ("hint", "shown"):
+            assisted = event(2, help_used=aid, changed=True, gap=True)
+            first = event(3, help_used="access", changed=True, gap=True)
+            self.assertEqual(plan(assisted, first)["evidence"],
+                             [dict(item=3, delayed=False, transfer=False)])
+            self.assertEqual(plan(event(1), assisted),
+                             dict(next="fade", evidence=plan(event(1))["evidence"]))
+            self.assertEqual(plan(event(1), assisted, event(3))["next"], "change_context")
+
+    def test_status_table_requires_prior_evidence(self):
+        table = (ROOT / "skills/tutor/SKILL.md").read_text(encoding="utf-8")
+        row = next(line for line in table.splitlines() if line.startswith("| Retrieved after delay |"))
+        for criterion in ("earlier independent baseline", "fresh", "real gap", "without answer help"):
+            self.assertIn(criterion, row)
+
     def test_guess_is_exposure_only(self):
         a, b = event(1), event(2, "guess", changed=True, gap=True)
         self.assertEqual(plan(a, b), dict(next="check_reason", evidence=plan(a)["evidence"]))

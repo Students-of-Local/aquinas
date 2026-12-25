@@ -52,7 +52,7 @@ For an enrolled course, inspect shared materials first and ask once for the miss
 ## 4. Report it
 
 - **Score** (points and percent) and, for an assistant-run course, the letter grade on the scale you announced in advance.
-- **By objective:** each target as *Not checked · Needs support · Independent this session · Retrieved after delay · Transferred* (`tutor` §8). A test is the best evidence for "retrieved after delay" when enough time has passed; say how long.
+- **By objective:** each target as *Not checked · Needs support · Independent this session · Retrieved after delay · Transferred* (`tutor` §8). Delayed retrieval needs an earlier independent baseline and a fresh success without answer help after a real gap. State the gap. Access supports alone preserve independence.
 - **What next:** a reteach plan for the weak objectives, a retake with fresh items after relearning, and the next review date.
 - **Blank, wrong and unscored items:** report them separately.
 
