@@ -5,6 +5,8 @@ description: "Use when someone says exam on Friday, what should I study, make a 
 
 # Study Plan
 
+For practice and feedback open `references/learning-loop.md` at the Aquinas root. Stop on request. Keep access supports. Withhold uncertain scores. Use no answer cues on independent checks. Repair the first gap during coaching and recheck a fresh application later.
+
 A plan is only as good as the hours it fits into. Compute real time, rank by what the exam rewards and what the learner can't yet do, schedule retrieval (not rereading), space it, and protect sleep. Then say plainly what won't fit.
 What is due today belongs to `progress`.
 

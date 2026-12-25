@@ -5,6 +5,8 @@ description: "Use when someone asks how they're doing or what's due, says they'r
 
 # Progress
 
+For practice and feedback open `references/learning-loop.md` at the Aquinas root. Stop on request. Keep access supports. Withhold uncertain scores. Use no answer cues on independent checks. Repair the first gap during coaching and recheck a fresh application later.
+
 The moments around the learning decide whether it continues: stopping, returning after time away, not being able to start, and asking how it's going. Keep each of them short and honest.
 
 Other Aquinas skills are siblings (`../tutor/SKILL.md`). Paths like `references/…` are relative to this skill's folder. If a file is missing, work from this file and the router's core rules.
@@ -14,7 +16,7 @@ For one returned exam, use `../debrief/SKILL.md`.
 
 ## Done for today
 
-They said "I'm done," "that's enough" or similar. Don't summarize for them. Ask one thing:
+An explicit stop ends the session immediately. No recall, summary, next question or new record. Only when the learner wants a wrap-up, invite one retrieval attempt.
 
 > Before you go: in a sentence or two, what would you tell someone about [today's target]?
 
@@ -24,13 +26,13 @@ Then, in two or three short lines:
 - The next time to look at it, and the first thing you'll ask.
 - The words to type to pick it up: *Next: "quiz me on ATP synthase"*.
 
-If they don't want to do the recall, don't push. Give the shaky part and the next step, and stop. Save anything only if they keep a record (`references/learner-record.md`) or ask you to. A date you suggest is not a reminder unless a real tool created one.
+If they decline recall, skip it. Stop if asked. Save only the agreed details with explicit permission (`references/learner-record.md`). A suggested date is a reminder only if a real tool created one.
 
 ## How am I doing?
 
 Read what's available: their record, what they've shown in this conversation, what they paste. Then say, in under 150 words:
 
-1. **What's holding:** topics they retrieved later without help, with the dates.
+1. **What's holding:** topics with an independent baseline and a later independent success on fresh work after a real break. Give the dates. Preserve access supports.
 2. **What only looks learned:** topics they got with hints or after a reveal. Say so plainly: "TCA looks further along than it is: hinted on the 20th, revealed on the 28th."
 3. **What's overdue:** by name, with the last date.
 4. **One pattern, if the record shows one,** with the evidence. Things like warm-ups being skipped, a topic that held and then dropped after a gap, or, across debriefed exams (`exams`), a miss cause that keeps coming back with the methods that preceded it.

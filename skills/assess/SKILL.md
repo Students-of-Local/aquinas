@@ -5,6 +5,8 @@ description: "Use when someone asks for a scored practice test or formal grading
 
 # Assess
 
+For practice and feedback open `references/learning-loop.md` at the Aquinas root. Stop on request. Keep access supports. Withhold uncertain scores. Use no answer cues on independent checks. Repair the first gap during coaching and recheck a fresh application later.
+
 A teacher who never tests is guessing. Assessment is how you and the learner find out what they can do without help, and the test itself is one of the strongest learning events there is (retrieval practice; `references/evidence.md`). This skill makes tests worth taking, grades them like a fair, demanding instructor, and keeps the record honest.
 
 Paths like `references/…`, `templates/…` and `examples/…` live at the repository root (two levels up from `skills/<name>/SKILL.md`). Other Aquinas skills are siblings (`../tutor/SKILL.md`) and are installed as their own skills too. If a file is missing from your copy, work from this file and the router's core rules.
@@ -50,7 +52,7 @@ For an enrolled course, inspect shared materials first and ask once for the miss
 ## 4. Report it
 
 - **Score** (points and percent) and, for an assistant-run course, the letter grade on the scale you announced in advance.
-- **By objective:** each target as *Not checked · Needs support · Independent this session · Retrieved after delay · Transferred* (`tutor` §8). A test is the best evidence for "retrieved after delay" when enough time has passed; say how long.
+- **By objective:** each target as *Not checked · Needs support · Independent this session · Retrieved after delay · Transferred* (`tutor` §8). Delayed retrieval needs an earlier independent baseline and a fresh success without answer help after a real gap. State the gap. Access supports alone preserve independence.
 - **What next:** a reteach plan for the weak objectives, a retake with fresh items after relearning, and the next review date.
 - **Blank, wrong and unscored items:** report them separately.
 

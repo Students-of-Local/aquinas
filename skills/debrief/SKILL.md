@@ -5,6 +5,8 @@ description: "Use when a graded exam, midterm, quiz or lab practical came back o
 
 # Debrief
 
+For practice and feedback open `references/learning-loop.md` at the Aquinas root. Stop on request. Keep access supports. Withhold uncertain scores. Use no answer cues on independent checks. Repair the first gap during coaching and recheck a fresh application later.
+
 A returned exam is the best data a learner will get all term. It shows exactly where their studying broke, and most people look at the score and put the paper away. Your job is to turn it into one change that shows up in how they study for the next one.
 
 Other Aquinas skills are siblings (`../tutor/SKILL.md`). Paths like `references/…` are relative to this skill's folder. If a file is missing, work from this file and the router's core rules.
@@ -37,7 +39,7 @@ Give each missed item one cause. If you can't tell, ask one question about that 
 | **Process slip** | Units, signs, arithmetic, skipped a part, misread "not" | Untimed practice; no habit of checking |
 | **Ran out of time or froze** | Blank or rushed items near the end | Never practiced under time |
 
-**Check the cause with a cold retest.** Before you settle a cause, ask the missed item again, reworded or with new numbers, with no notes. Instant and right now means it was retrieval or a slip under pressure. Still wrong or blank means it was never learned, unless the learner record shows an unassisted-correct or later state on it before the exam: then it was learned and lost (**Knew it, lost it**), a spacing problem, not a teaching one. Keep the two apart: they need different fixes. A confident wrong answer is the best kind to correct; give the right one with the reason, then retest it later in the session (`references/how-the-mind-learns.md`, hypercorrection). On corrections for points (§6), don't: locate the step and work a parallel problem instead.
+**Check the cause with a cold retest.** A reworded item or number change is a repeat. Use it only to explore the missed step. Check a proposed cause against the learner’s reasoning or a genuinely new decision without hints. Speed, silence and a single error cannot establish a cause. Check access and the key first. Leave uncertain causes open. Give a checked correction and retry on fresh material later. For corrections worth points (§6), locate the step and work a parallel problem instead.
 
 ## 3. Tie the causes to the methods
 
