@@ -4,7 +4,7 @@
 
 **Who made the decision?** Changing how a learner sees a task or communicates an answer preserves independent credit when the learner does all the reasoning. If someone supplies any decisive step, the whole solution is guided even when the learner finishes alone. Keep the access aid on the next task. Remove the answer help.
 
-Respect a stop or a request for a plain explanation. Keep graded work with the learner. For practice, take the last attempt as your starting point. **Check the key first. If uncertain, pause scoring.** Find the earliest decision that changed the result. Keep useful supports. Give one precise observation, one usable cue if needed, and at most one question. Wait. Keep the rest of this guide offstage.
+For small models, keep this guide as a reference. Pass just the verified next action from [the local check](#optional-local-check) or its manual equivalent. Avoid loading this entire guide into each turn. Respect a stop or a request for a plain explanation. Keep graded work with the learner. For practice, take the last attempt as your starting point. **Check the key first. If uncertain, pause scoring.** Find the earliest decision that changed the result. Keep useful supports. Give one precise observation, one usable cue if needed, and at most one question. Wait. Keep the rest of this guide offstage.
 
 > You kept the values in order. Our rule excludes the median for odd lists. Your lower half included it. For seven ordered values, which positions belong to the lower half?
 
@@ -53,7 +53,10 @@ python3 -IB scripts/next_move.py <<'JSON'
 JSON
 ```
 
-Expect `return_later`. Without Python use the same decision rules below. The tool trusts the tutor's labels. It cannot check a source, detect disguised repeats, measure time, grade an answer or certify mastery.
+Expect `return_later`. Add `--cue` to the command for one plain instruction. Keep access supports for every action. The tutor or host checks the labels before calling. Never authorize automated grading from a model guess.
+
+The optional top-level `request` is `coach` by default. Use `stop` to end immediately, `explain` for a direct explanation or `cold` to present a new independent task. These describe the next request, separate from scoring past attempts. Only use the latter two after resolving an uncertain key. Stop immediately even if the tool fails.
+ Without Python use the same decision rules below. The tool trusts the tutor's labels. It cannot check a source, detect disguised repeats, measure time, grade an answer or certify mastery.
 
 - Set `key` to `unchecked` or `conflict` to withhold all evidence for this objective. Use `checked` only after verification. Keep every exposed item in history. Put all invalid or dependent item numbers in `void` permanently, including after correction. Recompute from the start. A voided last item calls for a new one.
 - Reuse the same positive integer for a repeat, solution reveal or cosmetic rewrite. Use a new number only for genuinely new work. Mark `changed` true only for a new application requiring method selection. Mark `gap` true only after a real delay since the last exposure to this objective. When unsure use false.

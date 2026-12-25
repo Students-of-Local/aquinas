@@ -6,6 +6,25 @@ REPAIR = {"guess": "check_reason", "barrier": "adapt", "missing": "probe_prerequ
           "reason": "contrast", "slip": "retry"}
 
 
+CUES = {
+    "stop": "End now. Do not add a question, recap or task.",
+    "explain": "Answer the request directly. No drill. Keep graded work with the learner.",
+    "cold": "Present one fresh independent problem. Give no hint or solution.",
+    "verify": "Withhold judgment and dependent scores. Resolve the evidence gap first.",
+    "adapt": "Remove the access barrier. Preserve the goal and retry without scoring the barrier.",
+    "check_reason": "A guess does not establish understanding. Check the reasoning, then use a fresh item.",
+    "probe": "Offer one small starting task. Leave demonstrated steps out.",
+    "probe_prerequisite": "Check the nearest missing prerequisite and return to the actual goal.",
+    "contrast": "Contrast a near miss with a valid case. Let the learner revise the faulty rule.",
+    "retry": "Point out the first mismatch and let the learner repair it.",
+    "fade": "This solution used answer help. Withdraw the cue and use a fresh case.",
+    "fresh_item": "This attempt cannot count. Use an unseen problem without answer help.",
+    "change_context": "Independent success observed. Test method selection in an unfamiliar situation.",
+    "return_later": "Transfer observed. Check later with fresh work after a real break.",
+    "advance": "Advance provisionally. Report the observations without certifying mastery.",
+}
+
+
 def require(ok):
     if not ok:
         raise ValueError("invalid history")
@@ -18,7 +37,9 @@ def unique(pairs):
 
 
 def choose(data):
-    require(type(data) is dict and data.keys() == {"attempts", "key", "void"})
+    require(type(data) is dict and data.keys() - {"request"} == {"attempts", "key", "void"})
+    request = data.get("request", "coach")
+    require(request in ("coach", "stop", "explain", "cold"))
     rows, key, void = data["attempts"], data["key"], data["void"]
     require(key in ("checked", "conflict", "unchecked"))
     require(type(rows) is list and type(void) is list)
@@ -51,6 +72,8 @@ def choose(data):
                                  transfer=bool(evidence) and row["changed"]))
             action = "compare"
     require(revoked <= seen)
+    if request == "stop":
+        return dict(next="stop", evidence=[])
     if key != "checked":
         return dict(next="verify", evidence=[])
     if action == "compare":
@@ -60,14 +83,19 @@ def choose(data):
             action = "return_later"
         else:
             action = "advance"
-    return dict(next=action, evidence=evidence)
+    return dict(next=action if request == "coach" else request, evidence=evidence)
 
 
 if __name__ == "__main__":
     try:
         raw = sys.stdin.buffer.read(65537)
         require(len(raw) <= 65536)
-        print(json.dumps(choose(json.loads(raw.decode("utf-8"), object_pairs_hook=unique))))
+        result = choose(json.loads(raw.decode("utf-8"), object_pairs_hook=unique))
+        require(sys.argv[1:] in ([], ["--cue"]))
+        if sys.argv[1:]:
+            print(CUES[result["next"]])
+        else:
+            print(json.dumps(result))
     except (ValueError, RecursionError):
         print('{"error": "invalid history"}')
         sys.exit(2)

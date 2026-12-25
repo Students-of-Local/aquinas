@@ -43,6 +43,20 @@ class NextMove(unittest.TestCase):
             self.assertEqual(plan(event(1), a, event(5, changed=True, gap=True))["next"],
                              "change_context" if outcome != "barrier" else "advance")
 
+    def test_learner_request_precedes_coaching(self):
+        history = dict(key="checked", void=[], attempts=[event(1, "reason")])
+        for mode in ("stop", "cold", "explain", "coach"):
+            result = choose(dict(history, request=mode))
+            self.assertEqual(result["next"], "contrast" if mode == "coach" else mode)
+        for mode in ("cold", "coach", "explain", "stop"):
+            result = choose(dict(history, key="conflict", request=mode))
+            self.assertEqual(result["next"], "stop" if mode == "stop" else "verify")
+        with self.assertRaises(ValueError):
+            choose(dict(history, request="other"))
+        cue = subprocess.check_output([sys.executable, "-IB", "scripts/next_move.py", "--cue"],
+                                      cwd=ROOT, input=json.dumps(dict(history, request="stop")).encode())
+        self.assertEqual(cue, b"End now. Do not add a question, recap or task.\n")
+
     def test_guess_is_exposure_only(self):
         a, b = event(1), event(2, "guess", changed=True, gap=True)
         self.assertEqual(plan(a, b), dict(next="check_reason", evidence=plan(a)["evidence"]))
