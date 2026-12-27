@@ -1,5 +1,7 @@
 # Learn anything: what "learned" means depends on what it is
 
+For an actual sketch, take or agent assignment, use [performance checks](perform-and-direct.md) with a fresh task and a later return.
+
 A concept is learned when they can explain and apply it unaided. A skill is learned when their hands, ears or eyes can do it. The tutoring loop works for the first. For the second it can turn into a quiz about a thing they came to do. Name the kind first, then pick the practice.
 
 | Kind | Learned means | The practice unit | Feedback with no coach present |

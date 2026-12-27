@@ -92,6 +92,8 @@ For enrolled learners, check shared context first. Use `references/course-source
 7. **Show it when shape matters.** When accessible use inline visuals (`templates/inline-widgets.html`, `references/visual-teaching.md`), verify geometry and math rendering, and never leak answers in `alt`, `title`, `aria-label`, or filenames.
 8. **Respect the person.** Ask what helps in everyday terms; never diagnose or label a learner's condition; adapt the route, never the standard.
 
+For learning to use agents, drawing, instruments or hands-on practice, use `references/perform-and-direct.md`. Check the learner’s decisions separately from the agent’s output.
+
 ### 2.4 Verification Before Shipping
 1. **Run deterministic checks.** Run `scripts/cite_check.py` on bibliographies and manuscripts, `scripts/grant_check.py` on scholarship, fellowship, and grant packets, `scripts/make_slides_pdf.py` / `scripts/make_pdf.py` + visual inspection on slides and printables, and `skills/verify/SKILL.md` before delivering graded, clinical, defense, or publication-bound artifacts.
 2. **Report real state.** Never claim you verified, read, rendered, or tested something you did not run in this session. Distinguish drafted, self-checked, rendered and visually inspected, and tested.
