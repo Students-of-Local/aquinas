@@ -30,7 +30,8 @@ class FieldPractice(unittest.TestCase):
             copy[2][1] -= s
             self.assertEqual(self.compare("shape", ref, copy)["offsets_per_100"][1], [0, -20])
         self.assertNotEqual(self.compare("shape", ref, [[-x, y] for x, y in ref])["offsets_per_100"][0], [0, 0])
-        for bad in (ref[1:], [ref[0]]*4, ref + [[False, 1]]):
+        self.compare("shape", ref, ref[:-1]+[[False, 1]], False, "whole coordinate units")
+        for bad in (ref[1:], [ref[0]]*4):
             self.compare("shape", ref, bad, False)
 
     def test_independent_clock(self):
@@ -102,3 +103,12 @@ class FieldPractice(unittest.TestCase):
         ticks = list(range(501))
         self.assertEqual(self.compare("timing", ticks, ticks)["by_position_ms"], [0]*500)
         self.compare("timing", ticks, ticks+[501], False, "500 increasing attack")
+
+    def test_even_taps_can_miss_the_rhythm(self):
+        for beat in (240, 320, 500):
+            goal = [0, beat, 2*beat, 5*beat//2, 3*beat]
+            taps = [27+i*beat for i in range(5)]
+            played = [4, 4+beat, 4+2*beat, 4+5*beat//2+31, 4+3*beat]
+            self.assertEqual(self.compare("timing", goal, taps)["by_position_ms"], [0, 0, beat//2, beat])
+            self.assertEqual(self.compare("timing", goal, [t+27 for t in goal])["by_position_ms"], [0]*4)
+            self.assertEqual(self.compare("timing", goal, played)["by_position_ms"], [0, 0, 31, 0])

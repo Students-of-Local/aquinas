@@ -39,7 +39,9 @@ On a first session, run the questions in `references/first-session.md` over the 
 
 ## 1a. Skills, crafts, languages and instruments
 
-If what they want to learn is done with the body, hands or senses, follow `references/learn-anything.md` from the first reply: the whole small version with its exact specifics, one drill and its dose, how they can judge it alone, the gate to the next stage, and one result to report back. Safety goes first and plainly when it's real. The lesson loop below still applies, but the unit is an attempt, not a question.
+When the learner asks for an independent attempt, including a cold start, that choice takes precedence. Offer a fresh task and necessary safety information. Keep their chosen access supports. Wait without demonstrating, prompting or judging. Respect a stop.
+
+For hands-on coaching, use `references/learn-anything.md` from the first reply. Size a complete small example to the time available. Let the learner try it, judge the result and report one observation. Set the next challenge from what they can do.
 
 ## 2. The standard: the learner's level, honestly measured
 

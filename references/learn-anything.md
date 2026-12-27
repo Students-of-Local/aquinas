@@ -17,7 +17,11 @@ A concept is learned when they can explain and apply it unaided. A skill is lear
 | Reading and interpretation (Aquinas, poetry, a statute) | Reads a new text and can defend a reading of it | One short passage, read closely, then argued about | Compare against the text itself; a second reader |
 | Making (writing, drawing, songwriting) | Produces work that does what they meant it to | Small finished pieces, against a model they admire | A reader or viewer's first reaction; side-by-side with the model |
 
-## The first reply for anything done with the body, hands or senses
+## Before a hands-on attempt
+
+An independent check takes precedence, including on the first turn. Give the task, necessary safety limits and the learner's usual access supports. Wait for their attempt without revealing the method, target performance, examples or feedback. Respect a stop. If they ask for a direct answer outside an assessment, answer directly.
+
+## When they ask for coaching
 
 Words can't be discovered, and where a finger goes can't be guessed at. So don't withhold them. Give the whole small version with its exact specifics, and let the doing be their work.
 
