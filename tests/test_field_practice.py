@@ -8,7 +8,7 @@ TOOL = Path(__file__).resolve().parents[1] / "scripts/field_practice.py"
 
 
 class FieldPractice(unittest.TestCase):
-    def compare(self, mode, ref, attempt, valid=True):
+    def compare(self, mode, ref, attempt, valid=True, reason=None):
         raw = json.dumps(dict(reference=ref, attempt=attempt)) if ref is not None else attempt
         p = subprocess.run([sys.executable, "-IB", str(TOOL), mode], input=raw,
                            capture_output=True, text=True, timeout=5)
@@ -19,6 +19,8 @@ class FieldPractice(unittest.TestCase):
         self.assertEqual(p.stdout, "")
         self.assertIn("Cannot compare", p.stderr)
         self.assertNotIn("Traceback", p.stderr)
+        if reason:
+            self.assertIn(reason, p.stderr)
 
     def test_landmarks(self):
         ref = [[1, 2], [4, 6], [5, 4], [3, 3]]
@@ -80,3 +82,23 @@ class FieldPractice(unittest.TestCase):
                       [["G", "include", 0], ["Z", "include", 0]])
         for part in ("Missing K.", "Unexpected Z.", "Recheck G.", "Keep on hold G."):
             self.assertIn(part, text)
+
+    def test_exact_total_and_abstention(self):
+        for units, cents in ((3, 70), (999_999_999, 999_999_999)):
+            ref = [["C", units, cents, "confirmed"], ["P", 1, None, "confirmed"]]
+            self.assertEqual(self.compare("orders", ref, []),
+                             dict(missing=["C", "P"], extra=[], recheck=[], on_hold=["P"]))
+            for error in (-1, 0, 1):
+                attempt = [["C", "include", units*cents+error], ["P", "hold", None]]
+                self.assertEqual(self.compare("orders", ref, attempt)["recheck"], ["C"] if error else [])
+        self.compare("orders", [], [], False, "Use 1 to 500 rows")
+
+    def test_exact_input_limits(self):
+        field = '[[0,0],[1,1],[2,2]]'
+        valid = '{"reference":' + field + ',"attempt":' + field + '}'
+        self.compare("shape", None, valid.ljust(65536))
+        self.compare("shape", None, valid.ljust(65537), False, "64 KiB")
+        self.compare("shape", None, valid[:-1] + ',"attempt":' + field + '}', False, "Repeated field")
+        ticks = list(range(501))
+        self.assertEqual(self.compare("timing", ticks, ticks)["by_position_ms"], [0]*500)
+        self.compare("timing", ticks, ticks+[501], False, "500 increasing attack")

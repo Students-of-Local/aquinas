@@ -30,7 +30,7 @@ The last two attacks fall 30 and 60 ms later relative to the count-in. Check the
 
 ## Teach someone to run an agent
 
-Ask the learner to choose the smallest reversible job worth handing off. Before showing an example, have them give the agent its inputs, scope and stop point. Reserve one acceptance check outside the prompt. Ask what would make a plausible result wrong. Have the learner inspect the actual output, reject one specific discrepancy and rerun only the affected step. For a team, give each worker a distinct responsibility within its permitted tier and have someone independently check the combined result against the original.
+Ask the learner to choose the smallest reversible job worth handing off. Before showing an example, have them give the agent its inputs, scope and stop point. Reserve one acceptance check outside the prompt. Ask what would make a plausible result wrong. Have the learner inspect the actual output. Accept it if the evidence supports it. If a discrepancy exists, identify the affected record, explain why it matters and rerun just that step. Use a separate faulty sample to practice rejection. For a team, give each worker a distinct responsibility within its permitted tier and have someone independently check the combined result against the original.
 
 A shop wants a draft packing report. Supply anonymous rows only. A short brief suitable for a small model follows.
 
@@ -46,7 +46,7 @@ For transfer give them an unfamiliar request, such as checking a volunteer roste
 
 ## Keep the evidence honest
 
-From the skill root run `python3 -IB scripts/field_practice.py shape < sample.json`, substituting `timing` or `orders` as needed. Use learner-approved local observations only. The tool reads up to 64 KiB and 500 entries per list. It measures supplied values. It cannot see, hear, authenticate or score a performance. Without Python compare the marked points, subtract each count-in or check each order by hand.
+From the skill root run `python3 -IB scripts/field_practice.py shape < sample.json`, substituting `timing` or `orders` as needed. Use learner-approved local observations only. The tool reads up to 64 KiB, with up to 500 landmarks, orders or attacks in each list. For timing, precede the attacks with one count-in mark. An empty order proposal flags every source row as missing. It measures supplied values. It cannot see, hear, authenticate or score a performance. Without Python compare the marked points, subtract each count-in or check each order by hand.
 
 After the attempt, add `--feedback` after the mode for a plain-language observation. Let the learner inspect the marked work alongside it. An assistant that loses an ID or changes a measurement should show the original comparison directly. If input is invalid, ask for the one missing observation, recheck and leave the result open until it agrees. Keep these reports off the learner’s screen during a cold check.
 

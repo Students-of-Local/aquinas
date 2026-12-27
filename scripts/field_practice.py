@@ -50,7 +50,7 @@ def timing(reference, attempt):
         require(type(data) is list and 1 < len(data) <= 501 and
                 all(integer(x) and x >= 0 for x in data) and
                 all(b > a for a, b in zip(data, data[1:])),
-                "Supply a count-in mark followed by increasing attack times in whole ms.")
+                "Supply a count-in mark and 1 to 500 increasing attack times in whole ms.")
         return [t-data[0] for t in data[1:]]
 
     expected, seen = track(reference), track(attempt)
@@ -84,7 +84,7 @@ def orders(reference, attempt):
             value = ("include", units*cents)
         expected[key] = value
     proposed = {}
-    for key, decision, total in rows(attempt, 3):
+    for key, decision, total in rows(attempt, 3, minimum=0):
         identity(key)
         require(key not in proposed, "Repeated proposal ID. Review each row once.")
         require(decision in ("include", "exclude", "hold") and
