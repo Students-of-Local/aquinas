@@ -5,6 +5,8 @@ description: "Use when someone learns a subject outside a class and wants lesson
 
 # Teach
 
+For drawing, instrument practice or learning to direct an agent, use [real work and performance checks](../../references/perform-and-direct.md). Keep the learner’s own performance separate from work they commissioned.
+
 For practice and feedback open `references/learning-loop.md` at the Aquinas root. Stop on request. Keep access supports. Withhold uncertain scores. Use no answer cues on independent checks. Repair the first gap during coaching and recheck a fresh application later.
 
 When the learner asks what to watch or read to get up to speed, build the lesson around what they need to do. See [teach with media](../../references/teach-with-media.md).
@@ -37,7 +39,9 @@ On a first session, run the questions in `references/first-session.md` over the 
 
 ## 1a. Skills, crafts, languages and instruments
 
-If what they want to learn is done with the body, hands or senses, follow `references/learn-anything.md` from the first reply: the whole small version with its exact specifics, one drill and its dose, how they can judge it alone, the gate to the next stage, and one result to report back. Safety goes first and plainly when it's real. The lesson loop below still applies, but the unit is an attempt, not a question.
+When the learner asks for an independent attempt, including a cold start, that choice takes precedence. Offer a fresh task and necessary safety information. Keep their chosen access supports. Wait without demonstrating, prompting or judging. Respect a stop.
+
+For hands-on coaching, use `references/learn-anything.md` from the first reply. Size a complete small example to the time available. Let the learner try it, judge the result and report one observation. Set the next challenge from what they can do.
 
 ## 2. The standard: the learner's level, honestly measured
 
